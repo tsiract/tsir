@@ -9,6 +9,7 @@ It guides AI coding agents in planning, architecting, implementing, reviewing, o
 - `skills/` - focused skill files.
 - `reference/` - shared principles and checklists.
 - `rfc/` - proposals for changing the project.
+- `docs/project-trees/` - project tree stubs.
 - `tools/check.sh` - validation script.
 
 ## How to use
@@ -25,4 +26,4 @@ bash tools/check.sh
 
 ## Status
 
-Phase: redefinition in progress. See `status.json`.
+Phase: complete. See `status.json`.
