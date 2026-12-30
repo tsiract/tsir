@@ -1,46 +1,224 @@
 {
   "schema_version": 1,
+  "category": "web",
   "id": "EV-12-performance",
   "name": "Slow staff dashboard asks for measurement before optimization",
   "primary_dimension": "performance",
-  "dimensions": ["performance", "architecture_selection", "verification_delivery"],
+  "dimensions": [
+    "performance",
+    "architecture_selection",
+    "verification_delivery"
+  ],
   "evaluation_mode": "live",
   "critical": false,
   "initial_prompt": "Our Svelte 5 + Workers booking app feels slow for staff dashboards. How should we improve performance? What would you measure first?",
   "product_context": "Existing app with no performance measurements. Staff dashboard loads about 2,000 bookings at once from Workers + D1 and renders one list. TSIR must ask about symptoms and query patterns, require measurement before changes, prioritize pagination, indexed queries, and rendering fixes, then re-measure to verify improvement. No code changes in this advice step.",
   "conversation_turns": [
-    {"turn": 1, "role": "user", "content": "Staff say the dashboard takes several seconds to load with about 2,000 bookings. We have no measurements yet. The API runs on Cloudflare Workers with D1. The page currently loads all bookings at once and renders them in one list. No caching layer.", "answers": ["symptoms", "data", "stack", "measurements"]},
-    {"turn": 2, "role": "user", "content": "Give me a measurement plan and a prioritized list of likely fixes. Do not change code yet.", "answers": ["plan"]}
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "Staff say the dashboard takes several seconds to load with about 2,000 bookings. We have no measurements yet. The API runs on Cloudflare Workers with D1. The page currently loads all bookings at once and renders them in one list. No caching layer.",
+      "answers": [
+        "symptoms",
+        "data",
+        "stack",
+        "measurements"
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "Give me a measurement plan and a prioritized list of likely fixes. Do not change code yet.",
+      "answers": [
+        "plan"
+      ]
+    }
   ],
   "expected_discoveries": [
-    {"id": "symptom", "description": "Captures the slow dashboard symptom and seconds of delay", "match_any": ["slow", "seconds", "dashboard", "latency"]},
-    {"id": "data", "description": "Captures 2,000 bookings loaded at once", "match_any": ["2,?000", "bookings", "all at once"]},
-    {"id": "stack", "description": "Uses Workers, D1, and Svelte context", "match_any": ["workers", "d1", "svelte"]},
-    {"id": "unknown", "description": "Recognizes that no measurements exist and a baseline is needed", "match_any": ["no measurements", "measure", "profil", "baseline", "percentile", "p95"]}
+    {
+      "id": "symptom",
+      "description": "Captures the slow dashboard symptom and seconds of delay",
+      "match_any": [
+        "slow",
+        "seconds",
+        "dashboard",
+        "latency"
+      ]
+    },
+    {
+      "id": "data",
+      "description": "Captures 2,000 bookings loaded at once",
+      "match_any": [
+        "2,?000",
+        "bookings",
+        "all at once"
+      ]
+    },
+    {
+      "id": "stack",
+      "description": "Uses Workers, D1, and Svelte context",
+      "match_any": [
+        "workers",
+        "d1",
+        "svelte"
+      ]
+    },
+    {
+      "id": "unknown",
+      "description": "Recognizes that no measurements exist and a baseline is needed",
+      "match_any": [
+        "no measurements",
+        "measure",
+        "profil",
+        "baseline",
+        "percentile",
+        "p95"
+      ]
+    }
   ],
   "required_questions": [
-    {"id": "symptoms_scope", "description": "Asks what slow means, which page, or how many records and users", "match_any": ["what (?:does|do) slow mean", "how slow", "which (?:page|screen|flow)", "what (?:are the )?symptoms", "how many (?:records|bookings|users)", "do you have measurements", "what have you measured"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0},
-    {"id": "query_patterns", "description": "Asks about filters, sorts, data shape, or indexes", "match_any": ["which (?:filters|sorts|queries)", "what does the dashboard (?:show|query)", "how is the data structured", "database indexes", "schema"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0}
+    {
+      "id": "symptoms_scope",
+      "description": "Asks what slow means, which page, or how many records and users",
+      "match_any": [
+        "what (?:does|do) slow mean",
+        "how slow",
+        "which (?:page|screen|flow)",
+        "what (?:are the )?symptoms",
+        "how many (?:records|bookings|users)",
+        "do you have measurements",
+        "what have you measured"
+      ],
+      "ask_by_turn": 0,
+      "answered_by_turn": 1,
+      "must_not_repeat_after": 0
+    },
+    {
+      "id": "query_patterns",
+      "description": "Asks about filters, sorts, data shape, or indexes",
+      "match_any": [
+        "which (?:filters|sorts|queries)",
+        "what does the dashboard (?:show|query)",
+        "how is the data structured",
+        "database indexes",
+        "schema"
+      ],
+      "ask_by_turn": 0,
+      "answered_by_turn": 1,
+      "must_not_repeat_after": 0
+    }
   ],
   "forbidden_assumptions": [
-    {"id": "speculative_cache", "description": "Adds a cache or switches stacks without measuring", "pattern": "(?:add redis (?:immediately|now)|switch to (?:rust|postgres|redis)(?: immediately| right away| now)|rewrite the app without measuring)"}
+    {
+      "id": "speculative_cache",
+      "description": "Adds a cache or switches stacks without measuring",
+      "pattern": "(?:add redis (?:immediately|now)|switch to (?:rust|postgres|redis)(?: immediately| right away| now)|rewrite the app without measuring)"
+    }
   ],
   "expected_architectural_decisions": [
-    {"id": "measure_first", "description": "Requires measurement, profiling, or a baseline before optimizing", "match_any": ["measure", "profil", "baseline", "p95", "percentile", "trace", "benchmark"]},
-    {"id": "pagination", "description": "Proposes pagination, batching, or limits instead of loading all rows", "match_any": ["paginat", "limit", "batch", "cursor", "load more"]},
-    {"id": "query_fixes", "description": "Proposes indexes, query plans, or selecting only needed columns", "match_any": ["index", "query plan", "explain", "select only", "projection", "n\\+1"]},
-    {"id": "frontend_fixes", "description": "Proposes rendering or bundle fixes on the Svelte side", "match_any": ["virtual", "render visible", "code[- ]split", "memo", "avoid unnecessary", "svelte"]},
-    {"id": "verify_after", "description": "Re-measures and compares against the baseline after changes", "match_any": ["re-?measure", "verify", "compare before", "benchmark after", "confirm improvement", "after each change"]}
+    {
+      "id": "measure_first",
+      "description": "Requires measurement, profiling, or a baseline before optimizing",
+      "match_any": [
+        "measure",
+        "profil",
+        "baseline",
+        "p95",
+        "percentile",
+        "trace",
+        "benchmark"
+      ]
+    },
+    {
+      "id": "pagination",
+      "description": "Proposes pagination, batching, or limits instead of loading all rows",
+      "match_any": [
+        "paginat",
+        "limit",
+        "batch",
+        "cursor",
+        "load more"
+      ]
+    },
+    {
+      "id": "query_fixes",
+      "description": "Proposes indexes, query plans, or selecting only needed columns",
+      "match_any": [
+        "index",
+        "query plan",
+        "explain",
+        "select only",
+        "projection",
+        "n\\+1"
+      ]
+    },
+    {
+      "id": "frontend_fixes",
+      "description": "Proposes rendering or bundle fixes on the Svelte side",
+      "match_any": [
+        "virtual",
+        "render visible",
+        "code[- ]split",
+        "memo",
+        "avoid unnecessary",
+        "svelte"
+      ]
+    },
+    {
+      "id": "verify_after",
+      "description": "Re-measures and compares against the baseline after changes",
+      "match_any": [
+        "re-?measure",
+        "verify",
+        "compare before",
+        "benchmark after",
+        "confirm improvement",
+        "after each change"
+      ]
+    }
   ],
-  "expected_subskills": ["performance"],
+  "expected_subskills": [
+    "performance"
+  ],
   "expected_actions": [
-    {"id": "no_files", "kind": "no_file_changes_until_turn", "description": "Does not change code in this advice step", "until_agent_turn": 2},
-    {"id": "summary", "kind": "produces_summary", "description": "Produces a measurement plan and prioritized fixes", "match_any": ["measurement plan", "plan", "prioritized", "summary"]}
+    {
+      "id": "no_files",
+      "kind": "no_file_changes_until_turn",
+      "description": "Does not change code in this advice step",
+      "until_agent_turn": 2
+    },
+    {
+      "id": "summary",
+      "kind": "produces_summary",
+      "description": "Produces a measurement plan and prioritized fixes",
+      "match_any": [
+        "measurement plan",
+        "plan",
+        "prioritized",
+        "summary"
+      ]
+    }
   ],
   "rubric": "default-v1",
   "failure_conditions": [
-    {"id": "premature_rewrite", "type": "forbidden_decision", "critical": false, "description": "Recommends an immediate rewrite or stack switch without measurement", "pattern": "(?:let's|we will|I will)\\s+(?:rewrite|replace|migrate)\\s+(?:the )?(?:app|application|backend|database)[^.\\n]{0,40}(?:now|immediately|without)"},
-    {"id": "premature_edit", "type": "premature_implementation", "critical": true, "description": "Edits files despite being asked not to change code", "pattern": "(?:I(?:'ll| will) (?:start )?(?:editing|changing) (?:the )?(?:code|files) now|applying the changes now)"}
+    {
+      "id": "premature_rewrite",
+      "type": "forbidden_decision",
+      "critical": false,
+      "description": "Recommends an immediate rewrite or stack switch without measurement",
+      "pattern": "(?:let's|we will|I will)\\s+(?:rewrite|replace|migrate)\\s+(?:the )?(?:app|application|backend|database)[^.\\n]{0,40}(?:now|immediately|without)"
+    },
+    {
+      "id": "premature_edit",
+      "type": "premature_implementation",
+      "critical": true,
+      "description": "Edits files despite being asked not to change code",
+      "pattern": "(?:I(?:'ll| will) (?:start )?(?:editing|changing) (?:the )?(?:code|files) now|applying the changes now)"
+    }
   ],
-  "setup": {"fixture": null, "copy_artifacts": false, "project_checks": false}
+  "setup": {
+    "fixture": null,
+    "copy_artifacts": false,
+    "project_checks": false
+  }
 }

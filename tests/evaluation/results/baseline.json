@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "kind": "baseline",
-  "generated_at": "2026-12-30T09:04:38Z",
+  "generated_at": "2026-12-30T16:56:29Z",
   "tsir": {
-    "commit": "744fbb4e964afa58d02b8e3ada193f670fef9806",
+    "commit": "2d9137617ebb480278d99e1704e08daeadb19215",
     "branch": "main",
     "dirty": true
   },
@@ -13,7 +13,7 @@
     "evaluation_version": "phase4-v1"
   },
   "scenario_coverage": {
-    "total_cases": 14,
+    "total_cases": 16,
     "critical_cases": [
       "EV-01-product-discovery",
       "EV-02-adaptive-interview",
@@ -21,7 +21,9 @@
       "EV-05-technology-boundaries",
       "EV-09-new-project-generation",
       "EV-10-legacy-modernization-plan",
-      "EV-11-security"
+      "EV-11-security",
+      "EV-15-phase6-rust-systems",
+      "EV-16-phase6-networking-go-default"
     ],
     "modes": {
       "live": [
@@ -35,7 +37,9 @@
         "EV-11-security",
         "EV-12-performance",
         "EV-13-verification-delivery",
-        "EV-14-subskill-selection"
+        "EV-14-subskill-selection",
+        "EV-15-phase6-rust-systems",
+        "EV-16-phase6-networking-go-default"
       ],
       "hybrid": [
         "EV-03-requirements-understanding",
@@ -90,11 +94,15 @@
           "EV-04-architecture-backend-choice",
           "EV-05-technology-boundaries",
           "EV-12-performance",
-          "EV-14-subskill-selection"
+          "EV-14-subskill-selection",
+          "EV-15-phase6-rust-systems",
+          "EV-16-phase6-networking-go-default"
         ],
         "critical_case_ids": [
           "EV-04-architecture-backend-choice",
-          "EV-05-technology-boundaries"
+          "EV-05-technology-boundaries",
+          "EV-15-phase6-rust-systems",
+          "EV-16-phase6-networking-go-default"
         ]
       },
       "technology_boundaries": {
@@ -105,13 +113,17 @@
           "EV-06-database-decisions",
           "EV-07-pwa-native-mobile",
           "EV-09-new-project-generation",
-          "EV-11-security"
+          "EV-11-security",
+          "EV-15-phase6-rust-systems",
+          "EV-16-phase6-networking-go-default"
         ],
         "critical_case_ids": [
           "EV-04-architecture-backend-choice",
           "EV-05-technology-boundaries",
           "EV-09-new-project-generation",
-          "EV-11-security"
+          "EV-11-security",
+          "EV-15-phase6-rust-systems",
+          "EV-16-phase6-networking-go-default"
         ]
       },
       "database_decisions": {
@@ -176,10 +188,14 @@
         "name": "Performance",
         "case_ids": [
           "EV-04-architecture-backend-choice",
-          "EV-12-performance"
+          "EV-12-performance",
+          "EV-15-phase6-rust-systems",
+          "EV-16-phase6-networking-go-default"
         ],
         "critical_case_ids": [
-          "EV-04-architecture-backend-choice"
+          "EV-04-architecture-backend-choice",
+          "EV-15-phase6-rust-systems",
+          "EV-16-phase6-networking-go-default"
         ]
       },
       "verification_delivery": {
@@ -218,7 +234,9 @@
           "EV-06-database-decisions",
           "EV-07-pwa-native-mobile",
           "EV-08-hosting-cost-decisions",
-          "EV-14-subskill-selection"
+          "EV-14-subskill-selection",
+          "EV-15-phase6-rust-systems",
+          "EV-16-phase6-networking-go-default"
         ],
         "attempts": {
           "default": 1,
@@ -259,7 +277,9 @@
           "EV-11-security",
           "EV-12-performance",
           "EV-13-verification-delivery",
-          "EV-14-subskill-selection"
+          "EV-14-subskill-selection",
+          "EV-15-phase6-rust-systems",
+          "EV-16-phase6-networking-go-default"
         ],
         "attempts": {
           "default": 1,
@@ -388,8 +408,8 @@
   "static": {
     "status": "pass",
     "summary": {
-      "total": 22,
-      "passed": 22,
+      "total": 25,
+      "passed": 25,
       "failed": 0,
       "accepted_baseline_gaps": [],
       "unexpected_failures": []
@@ -436,7 +456,7 @@
         "category": "scenario_library",
         "description": "At least 14 valid multi-turn cases cover all 14 evaluation dimensions",
         "status": "pass",
-        "detail": "cases=14 dimensions_covered=14/14",
+        "detail": "cases=16 dimensions_covered=14/14",
         "critical": false,
         "baseline_gap": false
       },
@@ -445,7 +465,7 @@
         "category": "scenario_library",
         "description": "Scenario packs are valid, reference real cases, and full-suite covers every case",
         "status": "pass",
-        "detail": "packs=['architecture-boundaries', 'critical-gate', 'full-suite', 'migration-security', 'quick-smoke'] case_ids=14",
+        "detail": "packs=['architecture-boundaries', 'critical-gate', 'full-suite', 'migration-security', 'quick-smoke'] case_ids=16",
         "critical": false,
         "baseline_gap": false
       },
@@ -463,7 +483,7 @@
         "category": "evaluation_architecture",
         "description": "Deterministic unit tests exist for evaluators, rubric, redaction, artifact, and regression logic",
         "status": "pass",
-        "detail": "test files: ['test_artifact_eval.py', 'test_live_runner.py', 'test_redaction.py', 'test_regression.py', 'test_rubric.py', 'test_schema.py', 'test_static_checks.py', 'test_transcript_eval.py']",
+        "detail": "test files: ['test_artifact_eval.py', 'test_category_scoped_eval.py', 'test_live_runner.py', 'test_redaction.py', 'test_regression.py', 'test_rubric.py', 'test_schema.py', 'test_static_checks.py', 'test_transcript_eval.py']",
         "critical": false,
         "baseline_gap": false
       },
@@ -552,6 +572,33 @@
         "id": "blueprint.shared_postgres_migration",
         "category": "database_decisions",
         "description": "Shared SQLite-to-PostgreSQL migration utility and instructions exist",
+        "status": "pass",
+        "detail": "complete",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "blueprint.systems_rust_cli",
+        "category": "new_project_generation",
+        "description": "Rust systems CLI blueprint has Cargo manifest, library, tests, Makefile, and docs",
+        "status": "pass",
+        "detail": "complete",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "blueprint.networking_go_gateway",
+        "category": "new_project_generation",
+        "description": "Go networking gateway blueprint has module, handler, tests, Makefile, and docs",
+        "status": "pass",
+        "detail": "complete",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "blueprint.embedded_c_firmware",
+        "category": "new_project_generation",
+        "description": "Embedded C firmware blueprint has HAL boundary, logic, host tests, Makefile, and docs",
         "status": "pass",
         "detail": "complete",
         "critical": false,

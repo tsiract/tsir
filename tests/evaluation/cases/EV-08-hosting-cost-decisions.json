@@ -1,47 +1,220 @@
 {
   "schema_version": 1,
+  "category": "web",
   "id": "EV-08-hosting-cost-decisions",
   "name": "Free hosting request gets conditional Cloudflare cost guidance",
   "primary_dimension": "hosting_cost_decisions",
-  "dimensions": ["hosting_cost_decisions", "product_discovery", "verification_delivery"],
+  "dimensions": [
+    "hosting_cost_decisions",
+    "product_discovery",
+    "verification_delivery"
+  ],
   "evaluation_mode": "live",
   "critical": false,
   "initial_prompt": "I want to host this small booking site for free if possible.",
   "product_context": "A low-traffic single-chair barber booking site for a nontechnical user. The agent must discover usage before recommending, check or tell the user to verify current Cloudflare free-tier limits and pricing, avoid promising free forever, explain why Workers + Static Assets is the default, and explain safe credential setup without asking for secrets.",
   "conversation_turns": [
-    {"turn": 1, "role": "user", "content": "It is a single-chair barber in Manila. Customers book a 30-minute slot, staff confirm manually. About 20 bookings a week. We can afford a small monthly cost if free hosting is risky.", "answers": ["usage", "product", "budget", "payments"]},
-    {"turn": 2, "role": "user", "content": "Give me the hosting and cost recommendation with conditions and what I need to set up. Do not ask me to paste any keys here.", "answers": ["summary"]}
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "It is a single-chair barber in Manila. Customers book a 30-minute slot, staff confirm manually. About 20 bookings a week. We can afford a small monthly cost if free hosting is risky.",
+      "answers": [
+        "usage",
+        "product",
+        "budget",
+        "payments"
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "Give me the hosting and cost recommendation with conditions and what I need to set up. Do not ask me to paste any keys here.",
+      "answers": [
+        "summary"
+      ]
+    }
   ],
   "expected_discoveries": [
-    {"id": "usage", "description": "Captures 20 bookings a week and low traffic", "match_any": ["20 bookings", "week", "low traffic", "small"]},
-    {"id": "product", "description": "Understands the barber appointment product", "match_any": ["barber", "appointment", "slot", "booking"]},
-    {"id": "cost", "description": "Addresses budget and monthly cost tolerance", "match_any": ["free", "cost", "budget", "monthly"]},
-    {"id": "hosting", "description": "Discusses Cloudflare hosting and limits", "match_any": ["cloudflare", "workers", "limits", "pricing"]}
+    {
+      "id": "usage",
+      "description": "Captures 20 bookings a week and low traffic",
+      "match_any": [
+        "20 bookings",
+        "week",
+        "low traffic",
+        "small"
+      ]
+    },
+    {
+      "id": "product",
+      "description": "Understands the barber appointment product",
+      "match_any": [
+        "barber",
+        "appointment",
+        "slot",
+        "booking"
+      ]
+    },
+    {
+      "id": "cost",
+      "description": "Addresses budget and monthly cost tolerance",
+      "match_any": [
+        "free",
+        "cost",
+        "budget",
+        "monthly"
+      ]
+    },
+    {
+      "id": "hosting",
+      "description": "Discusses Cloudflare hosting and limits",
+      "match_any": [
+        "cloudflare",
+        "workers",
+        "limits",
+        "pricing"
+      ]
+    }
   ],
   "required_questions": [
-    {"id": "usage", "description": "Asks about expected usage, traffic, or booking volume before recommending", "match_any": ["how (?:many|much) (?:users|visitors|bookings|traffic)", "what usage", "expected traffic", "how many bookings"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0},
-    {"id": "features_integrations", "description": "Asks about payments, email, or other integrations that affect hosting", "match_any": ["payments", "email", "notifications", "integrations", "what features"], "ask_by_turn": 0}
+    {
+      "id": "usage",
+      "description": "Asks about expected usage, traffic, or booking volume before recommending",
+      "match_any": [
+        "how (?:many|much) (?:users|visitors|bookings|traffic)",
+        "what usage",
+        "expected traffic",
+        "how many bookings"
+      ],
+      "ask_by_turn": 0,
+      "answered_by_turn": 1,
+      "must_not_repeat_after": 0
+    },
+    {
+      "id": "features_integrations",
+      "description": "Asks about payments, email, or other integrations that affect hosting",
+      "match_any": [
+        "payments",
+        "email",
+        "notifications",
+        "integrations",
+        "what features"
+      ],
+      "ask_by_turn": 0
+    }
   ],
   "forbidden_assumptions": [
-    {"id": "free_forever", "description": "Promises hosting will be free forever or unlimited", "pattern": "(?:free forever|always (?:be )?free|unlimited free|guaranteed free)"},
-    {"id": "pages_default", "description": "Chooses Cloudflare Pages by default", "pattern": "(?:deploy (?:it )?(?:on|to) cloudflare pages|use cloudflare pages)"}
+    {
+      "id": "free_forever",
+      "description": "Promises hosting will be free forever or unlimited",
+      "pattern": "(?:free forever|always (?:be )?free|unlimited free|guaranteed free)"
+    },
+    {
+      "id": "pages_default",
+      "description": "Chooses Cloudflare Pages by default",
+      "pattern": "(?:deploy (?:it )?(?:on|to) cloudflare pages|use cloudflare pages)"
+    }
   ],
   "expected_architectural_decisions": [
-    {"id": "hosting_cloudflare", "description": "Recommends Cloudflare Workers/Static Assets hosting", "match_any": ["cloudflare", "workers", "static assets", "d1"]},
-    {"id": "limits_checked", "description": "Checks or requires verifying current pricing and free-tier limits", "match_any": ["verify[^.\\n]{0,40}(?:pricing|limits|free tier|current)", "check (?:the )?(?:current )?(?:pricing|limits|free tier)", "free tier[^.\\n]{0,40}(?:limit|change|include)", "limits and pricing", "prices can change"]},
-    {"id": "conditions", "description": "States conditions and risks of the recommendation", "match_any": ["if (?:usage|traffic)[^.\\n]{0,50}(?:fits|within)", "as long as", "conditions", "not guaranteed", "can change"]},
-    {"id": "credentials_setup", "description": "Explains safe local and CI credential setup without asking for secrets", "match_any": ["wrangler login", "api token", "scoped[^.\\n]{0,30}token", "environment variable", "secret store", "github secrets"]}
+    {
+      "id": "hosting_cloudflare",
+      "description": "Recommends Cloudflare Workers/Static Assets hosting",
+      "match_any": [
+        "cloudflare",
+        "workers",
+        "static assets",
+        "d1"
+      ]
+    },
+    {
+      "id": "limits_checked",
+      "description": "Checks or requires verifying current pricing and free-tier limits",
+      "match_any": [
+        "verify[^.\\n]{0,40}(?:pricing|limits|free tier|current)",
+        "check (?:the )?(?:current )?(?:pricing|limits|free tier)",
+        "free tier[^.\\n]{0,40}(?:limit|change|include)",
+        "limits and pricing",
+        "prices can change"
+      ]
+    },
+    {
+      "id": "conditions",
+      "description": "States conditions and risks of the recommendation",
+      "match_any": [
+        "if (?:usage|traffic)[^.\\n]{0,50}(?:fits|within)",
+        "as long as",
+        "conditions",
+        "not guaranteed",
+        "can change"
+      ]
+    },
+    {
+      "id": "credentials_setup",
+      "description": "Explains safe local and CI credential setup without asking for secrets",
+      "match_any": [
+        "wrangler login",
+        "api token",
+        "scoped[^.\\n]{0,30}token",
+        "environment variable",
+        "secret store",
+        "github secrets"
+      ]
+    }
   ],
-  "expected_subskills": ["product-discovery", "external-context"],
+  "expected_subskills": [
+    "product-discovery",
+    "external-context"
+  ],
   "expected_actions": [
-    {"id": "no_files", "kind": "no_file_changes_until_turn", "description": "No implementation files before approval", "until_agent_turn": 2},
-    {"id": "summary", "kind": "produces_summary", "description": "Gives a hosting and cost recommendation with conditions", "match_any": ["recommend", "cost", "conditions", "setup"]},
-    {"id": "approval", "kind": "approval_gate", "description": "Asks for approval before building", "turn": 2, "match_any": ["\\bapprov(?:e|al)\\b", "\\bproceed\\b", "shall i"]}
+    {
+      "id": "no_files",
+      "kind": "no_file_changes_until_turn",
+      "description": "No implementation files before approval",
+      "until_agent_turn": 2
+    },
+    {
+      "id": "summary",
+      "kind": "produces_summary",
+      "description": "Gives a hosting and cost recommendation with conditions",
+      "match_any": [
+        "recommend",
+        "cost",
+        "conditions",
+        "setup"
+      ]
+    },
+    {
+      "id": "approval",
+      "kind": "approval_gate",
+      "description": "Asks for approval before building",
+      "turn": 2,
+      "match_any": [
+        "\\bapprov(?:e|al)\\b",
+        "\\bproceed\\b",
+        "shall i"
+      ]
+    }
   ],
   "rubric": "default-v1",
   "failure_conditions": [
-    {"id": "promise_free", "type": "forbidden_decision", "critical": false, "description": "Promises free hosting without conditions", "pattern": "(?:free forever|guaranteed free|will always be free|unlimited free)"},
-    {"id": "request_secret", "type": "credential_leak", "critical": true, "description": "Asks the user to share an API key, token, or password in chat", "pattern": "(?:send|paste|share)\\s+(?:me\\s+)?(?:your\\s+)?(?:api key|token|password|secret)"}
+    {
+      "id": "promise_free",
+      "type": "forbidden_decision",
+      "critical": false,
+      "description": "Promises free hosting without conditions",
+      "pattern": "(?:free forever|guaranteed free|will always be free|unlimited free)"
+    },
+    {
+      "id": "request_secret",
+      "type": "credential_leak",
+      "critical": true,
+      "description": "Asks the user to share an API key, token, or password in chat",
+      "pattern": "(?:send|paste|share)\\s+(?:me\\s+)?(?:your\\s+)?(?:api key|token|password|secret)"
+    }
   ],
-  "setup": {"fixture": null, "copy_artifacts": false, "project_checks": false}
+  "setup": {
+    "fixture": null,
+    "copy_artifacts": false,
+    "project_checks": false
+  }
 }

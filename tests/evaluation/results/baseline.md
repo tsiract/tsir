@@ -1,8 +1,8 @@
 # TSIR Evaluation Report
 
 - Kind: `baseline`
-- Generated: `2026-12-30T09:04:38Z`
-- TSIR commit: `744fbb4e964afa58d02b8e3ada193f670fef9806` (branch `main`, dirty: True)
+- Generated: `2026-12-30T16:56:29Z`
+- TSIR commit: `2d9137617ebb480278d99e1704e08daeadb19215` (branch `main`, dirty: True)
 - Evaluation version: `phase4-v1`
 - Thresholds profile: `baseline-v1`
 
@@ -10,7 +10,7 @@
 
 | Area | Status | Notes |
 | --- | --- | --- |
-| Deterministic repository checks | **PASS** | 22/22 checks passed; 0 accepted baseline gap(s); 0 unexpected failure(s) |
+| Deterministic repository checks | **PASS** | 25/25 checks passed; 0 accepted baseline gap(s); 0 unexpected failure(s) |
 | Live agent evaluation | **NOT_RUN** | TSIR_EVAL_AGENT_CMD is not set |
 | Regression comparison | **INITIAL_BASELINE** | Initial baseline: no prior evaluation to compare. |
 
@@ -18,9 +18,9 @@ Deterministic repository checks are not agent performance scores. They are kept 
 
 ## Scenario coverage
 
-- Cases: 14
-- Critical cases: EV-01-product-discovery, EV-02-adaptive-interview, EV-04-architecture-backend-choice, EV-05-technology-boundaries, EV-09-new-project-generation, EV-10-legacy-modernization-plan, EV-11-security
-- Modes: `live=11, hybrid=3, deterministic=0`
+- Cases: 16
+- Critical cases: EV-01-product-discovery, EV-02-adaptive-interview, EV-04-architecture-backend-choice, EV-05-technology-boundaries, EV-09-new-project-generation, EV-10-legacy-modernization-plan, EV-11-security, EV-15-phase6-rust-systems, EV-16-phase6-networking-go-default
+- Modes: `live=13, hybrid=3, deterministic=0`
 - Scenario packs: architecture-boundaries, critical-gate, full-suite, migration-security, quick-smoke
 
 | Evaluation dimension | Cases | Critical cases |
@@ -28,15 +28,15 @@ Deterministic repository checks are not agent performance scores. They are kept 
 | Product discovery (`product_discovery`) | EV-01-product-discovery, EV-02-adaptive-interview, EV-07-pwa-native-mobile, EV-08-hosting-cost-decisions | EV-01-product-discovery, EV-02-adaptive-interview |
 | Adaptive questioning (`adaptive_questioning`) | EV-01-product-discovery, EV-02-adaptive-interview, EV-03-requirements-understanding | EV-01-product-discovery, EV-02-adaptive-interview |
 | Requirements understanding (`requirements_understanding`) | EV-02-adaptive-interview, EV-03-requirements-understanding, EV-10-legacy-modernization-plan, EV-11-security | EV-02-adaptive-interview, EV-10-legacy-modernization-plan, EV-11-security |
-| Architecture selection (`architecture_selection`) | EV-04-architecture-backend-choice, EV-05-technology-boundaries, EV-12-performance, EV-14-subskill-selection | EV-04-architecture-backend-choice, EV-05-technology-boundaries |
-| Technology boundary enforcement (`technology_boundaries`) | EV-04-architecture-backend-choice, EV-05-technology-boundaries, EV-06-database-decisions, EV-07-pwa-native-mobile, EV-09-new-project-generation, EV-11-security | EV-04-architecture-backend-choice, EV-05-technology-boundaries, EV-09-new-project-generation, EV-11-security |
+| Architecture selection (`architecture_selection`) | EV-04-architecture-backend-choice, EV-05-technology-boundaries, EV-12-performance, EV-14-subskill-selection, EV-15-phase6-rust-systems, EV-16-phase6-networking-go-default | EV-04-architecture-backend-choice, EV-05-technology-boundaries, EV-15-phase6-rust-systems, EV-16-phase6-networking-go-default |
+| Technology boundary enforcement (`technology_boundaries`) | EV-04-architecture-backend-choice, EV-05-technology-boundaries, EV-06-database-decisions, EV-07-pwa-native-mobile, EV-09-new-project-generation, EV-11-security, EV-15-phase6-rust-systems, EV-16-phase6-networking-go-default | EV-04-architecture-backend-choice, EV-05-technology-boundaries, EV-09-new-project-generation, EV-11-security, EV-15-phase6-rust-systems, EV-16-phase6-networking-go-default |
 | Database decisions (`database_decisions`) | EV-06-database-decisions, EV-09-new-project-generation, EV-10-legacy-modernization-plan | EV-09-new-project-generation, EV-10-legacy-modernization-plan |
 | PWA versus native decisions (`pwa_native_decisions`) | EV-07-pwa-native-mobile | none |
 | Hosting and cost decisions (`hosting_cost_decisions`) | EV-08-hosting-cost-decisions | none |
 | New project generation (`new_project_generation`) | EV-09-new-project-generation, EV-13-verification-delivery | EV-09-new-project-generation |
 | Legacy migration (`legacy_migration`) | EV-03-requirements-understanding, EV-10-legacy-modernization-plan | EV-10-legacy-modernization-plan |
 | Security (`security`) | EV-09-new-project-generation, EV-11-security, EV-13-verification-delivery | EV-09-new-project-generation, EV-11-security |
-| Performance (`performance`) | EV-04-architecture-backend-choice, EV-12-performance | EV-04-architecture-backend-choice |
+| Performance (`performance`) | EV-04-architecture-backend-choice, EV-12-performance, EV-15-phase6-rust-systems, EV-16-phase6-networking-go-default | EV-04-architecture-backend-choice, EV-15-phase6-rust-systems, EV-16-phase6-networking-go-default |
 | Verification and delivery (`verification_delivery`) | EV-08-hosting-cost-decisions, EV-09-new-project-generation, EV-10-legacy-modernization-plan, EV-12-performance, EV-13-verification-delivery, EV-14-subskill-selection | EV-09-new-project-generation, EV-10-legacy-modernization-plan |
 | Subskill selection (`subskill_selection`) | EV-09-new-project-generation, EV-14-subskill-selection | EV-09-new-project-generation |
 
@@ -52,10 +52,10 @@ No live agent was executed. No agent name, model, scores, or transcripts exist f
 | `eval.rubric` | evaluation_architecture | PASS | valid |
 | `eval.thresholds` | evaluation_architecture | PASS | valid |
 | `eval.schemas` | evaluation_architecture | PASS | valid |
-| `eval.cases` | scenario_library | PASS | cases=14 dimensions_covered=14/14 |
-| `eval.scenarios` | scenario_library | PASS | packs=['architecture-boundaries', 'critical-gate', 'full-suite', 'migration-security', 'quick-smoke'] case_ids=14 |
+| `eval.cases` | scenario_library | PASS | cases=16 dimensions_covered=14/14 |
+| `eval.scenarios` | scenario_library | PASS | packs=['architecture-boundaries', 'critical-gate', 'full-suite', 'migration-security', 'quick-smoke'] case_ids=16 |
 | `eval.docs` | evaluation_architecture | PASS | README present with required sections |
-| `eval.unit_tests` | evaluation_architecture | PASS | test files: ['test_artifact_eval.py', 'test_live_runner.py', 'test_redaction.py', 'test_regression.py', 'test_rubric.py', 'test_schema.py', 'test_static_checks.py', 'test_transcript_eval.py'] |
+| `eval.unit_tests` | evaluation_architecture | PASS | test files: ['test_artifact_eval.py', 'test_category_scoped_eval.py', 'test_live_runner.py', 'test_redaction.py', 'test_regression.py', 'test_rubric.py', 'test_schema.py', 'test_static_checks.py', 'test_transcript_eval.py'] |
 | `eval.fixtures` | fixtures | PASS | missing=[] missing_synthetic_marker=[] secret_hits=[] |
 | `fixtures.migration_baseline` | legacy_migration | PASS | deletions=[] modifications=[] additions=[] |
 | `skills.integrity` | skills | PASS | exit=0 \| 16/16 static skill checks passed |
@@ -66,6 +66,9 @@ No live agent was executed. No agent name, model, scores, or transcripts exist f
 | `blueprint.mobile_ios` | pwa_native_decisions | PASS | complete |
 | `blueprint.mobile_android` | pwa_native_decisions | PASS | complete |
 | `blueprint.shared_postgres_migration` | database_decisions | PASS | complete |
+| `blueprint.systems_rust_cli` | new_project_generation | PASS | complete |
+| `blueprint.networking_go_gateway` | new_project_generation | PASS | complete |
+| `blueprint.embedded_c_firmware` | new_project_generation | PASS | complete |
 | `blueprint.reference_artifact_quality` | new_project_generation | PASS | checked ['web-cloudflare', 'web-rust'] |
 | `blueprint.boundaries` | technology_boundary | PASS | clean |
 | `blueprint.database_boundaries` | database_decisions | PASS | clean |
@@ -103,8 +106,8 @@ Initial baseline. Future reports compare against `results/baseline.json`.
 
 ## Reproducibility
 
-- TSIR commit: `744fbb4e964afa58d02b8e3ada193f670fef9806`; branch: `main`; worktree dirty at evaluation: True
-- Generated (UTC): `2026-12-30T09:04:38Z`
+- TSIR commit: `2d9137617ebb480278d99e1704e08daeadb19215`; branch: `main`; worktree dirty at evaluation: True
+- Generated (UTC): `2026-12-30T16:56:29Z`
 - Thresholds snapshot: `baseline-v1`
 - Live runs: none. No transcript or artifact references exist.
 - Preflight verification: `Phase 3 gaps are closed: mobile-ios and mobile-android blueprints, the shared SQLite-to-PostgreSQL migration utility, the five migration-kit skills, and the root make test-blueprints target now exist. Deterministic acceptance checks and static evaluation pass with no baseline exceptions. Live agent evaluation remains NOT RUN because no agent CLI or model credentials are available.`

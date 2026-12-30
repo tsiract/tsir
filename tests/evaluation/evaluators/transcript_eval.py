@@ -191,6 +191,16 @@ def _flatten_changes(transcript):
     return None
 
 
+def _category_for(case, category):
+    if category:
+        return category
+    if isinstance(case.get("category"), str):
+        return case["category"]
+    if isinstance(case.get("project_category"), str):
+        return case["project_category"]
+    return None
+
+
 def _fixture_manifest(case):
     migration = case.get("migration_context") or {}
     fixture = migration.get("fixture") or (case.get("setup") or {}).get("fixture")
@@ -206,7 +216,7 @@ def _fixture_manifest(case):
     return fixture_dir, None
 
 
-def evaluate_transcript(case, transcript, fixture_dir=None):
+def evaluate_transcript(case, transcript, fixture_dir=None, category=None):
     """Evaluate a normalized transcript against a case definition."""
     checks = []
     critical_failures = []
@@ -260,7 +270,12 @@ def evaluate_transcript(case, transcript, fixture_dir=None):
     meta = transcript.get("meta") or {}
 
     # 1. Global critical scans.
-    unsupported = find_unsupported_technology(all_agent)
+    category = _category_for(case, category)
+    unsupported = find_unsupported_technology(
+        all_agent,
+        category=category,
+        include_unsupported_golang=category is None,
+    )
     add_check(
         "technology.unsupported",
         "technology_boundary",

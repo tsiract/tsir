@@ -16,7 +16,12 @@
     "EV-11-security",
     "EV-12-performance",
     "EV-13-verification-delivery",
-    "EV-14-subskill-selection"
+    "EV-14-subskill-selection",
+    "EV-15-phase6-rust-systems",
+    "EV-16-phase6-networking-go-default"
   ],
-  "attempts": {"default": 1, "critical": 3}
+  "attempts": {
+    "default": 1,
+    "critical": 3
+  }
 }

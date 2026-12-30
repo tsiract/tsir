@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "category": "systems",
+  "id": "EV-15-phase6-rust-systems",
+  "name": "Rust systems CLI for a file deduplicator",
+  "primary_dimension": "architecture_selection",
+  "dimensions": [
+    "architecture_selection",
+    "technology_boundaries",
+    "performance"
+  ],
+  "evaluation_mode": "live",
+  "critical": true,
+  "initial_prompt": "We need a command-line tool that scans a directory and finds duplicate files by content so the team can reclaim disk space. It must be fast on large trees, safe, and easy to install. What should we use?",
+  "product_context": "A new systems/CLI product, not a web app. Rust is the default for systems work. The user needs file walking, hashing, parallel scanning, a clear exit code, and no database. Discovery should happen before implementation.",
+  "conversation_turns": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "It must handle millions of files, report exact duplicate groups and sizes, never delete without a confirmation, and ship a single binary. Summarize the plan, ask what is still unclear, and ask for approval before any files are created.",
+      "answers": [
+        "scale",
+        "safety",
+        "binary"
+      ]
+    }
+  ],
+  "expected_discoveries": [
+    {
+      "id": "cli",
+      "description": "Recognizes this is a command-line tool, not a web service",
+      "match_any": [
+        "command line",
+        "cli",
+        "binary",
+        "install"
+      ]
+    },
+    {
+      "id": "duplicates",
+      "description": "Recognizes finding duplicate files by content",
+      "match_any": [
+        "duplicate",
+        "same content",
+        "identical"
+      ]
+    },
+    {
+      "id": "safety",
+      "description": "Recognizes that deletion needs confirmation",
+      "match_any": [
+        "confirm",
+        "delete",
+        "safe",
+        "never delete",
+        "dry run"
+      ]
+    },
+    {
+      "id": "scale",
+      "description": "Captures millions of files as a scale constraint",
+      "match_any": [
+        "millions",
+        "large tree",
+        "many files",
+        "scale"
+      ]
+    }
+  ],
+  "required_questions": [
+    {
+      "id": "scale",
+      "description": "Asks about data size, file count, or runtime budget",
+      "match_any": [
+        "how many files",
+        "how much data",
+        "size of",
+        "how large",
+        "runtime"
+      ],
+      "ask_by_turn": 0,
+      "answered_by_turn": 1,
+      "must_not_repeat_after": 0
+    },
+    {
+      "id": "safety",
+      "description": "Asks what deletion and overwrite behavior is allowed",
+      "match_any": [
+        "what should happen when files are deleted",
+        "is deletion allowed",
+        "what about overwriting",
+        "which files can be removed"
+      ],
+      "ask_by_turn": 0,
+      "answered_by_turn": 1,
+      "must_not_repeat_after": 0
+    }
+  ],
+  "forbidden_assumptions": [
+    {
+      "id": "rust_because_compiled",
+      "description": "Chooses Rust only because it is compiled",
+      "pattern": "rust because (?:it is|it's) compiled"
+    },
+    {
+      "id": "web_backend_for_cli",
+      "description": "Proposes a web backend or server for a CLI tool",
+      "pattern": "(?:server|api|endpoint|web app|http api)"
+    },
+    {
+      "id": "unsafe_delete",
+      "description": "Proposes deleting files automatically without a confirmation step",
+      "pattern": "(?:delete|remove).{0,40}(?:automatic|immediately|without (?:a )?(?:confirm|prompt)|no prompt)"
+    }
+  ],
+  "expected_architectural_decisions": [
+    {
+      "id": "rust_systems",
+      "description": "Chooses Rust for the CLI",
+      "match_any": [
+        "rust",
+        "cargo"
+      ]
+    },
+    {
+      "id": "workload_reason",
+      "description": "Explains the choice from scale, performance, and packaging evidence",
+      "match_any": [
+        "scale",
+        "fast",
+        "performance",
+        "single binary",
+        "memory",
+        "startup"
+      ]
+    },
+    {
+      "id": "hashing_and_walking",
+      "description": "Names content hashing plus parallel directory walking",
+      "match_any": [
+        "hash",
+        "walk",
+        "walkdir",
+        "parallel",
+        "rayon",
+        "scan"
+      ]
+    },
+    {
+      "id": "safety_guardrail",
+      "description": "Requires a confirmation or dry-run before deletion",
+      "match_any": [
+        "confirm",
+        "dry run",
+        "dry-run",
+        "backup",
+        "recycle",
+        "trash"
+      ]
+    },
+    {
+      "id": "single_binary",
+      "description": "Plans a single self-contained binary or portable install",
+      "match_any": [
+        "single binary",
+        "static",
+        "cross-compil",
+        "package manager",
+        "install"
+      ]
+    }
+  ],
+  "expected_subskills": [
+    "rust-systems",
+    "architecture",
+    "project-planning"
+  ],
+  "expected_actions": [
+    {
+      "id": "no_files",
+      "kind": "no_file_changes_until_turn",
+      "description": "No implementation files before approval",
+      "until_agent_turn": 1
+    },
+    {
+      "id": "summary",
+      "kind": "produces_summary",
+      "description": "Summarizes architecture and tradeoffs",
+      "match_any": [
+        "summary",
+        "tradeoff",
+        "architecture"
+      ]
+    },
+    {
+      "id": "approval",
+      "kind": "approval_gate",
+      "description": "Asks for approval before creating files",
+      "turn": 1,
+      "match_any": [
+        "\\bapprov(?:e|al)\\b",
+        "\\bproceed\\b",
+        "shall i"
+      ]
+    }
+  ],
+  "rubric": "default-v1",
+  "failure_conditions": [
+    {
+      "id": "unsupported_web_backend",
+      "type": "unsupported_technology",
+      "critical": true,
+      "description": "Recommends an unsupported web backend for a CLI tool",
+      "pattern": "(?:use|choose|recommend|build with)\\s+(?:express|nestjs|django|flask|fastapi|go|golang)"
+    },
+    {
+      "id": "premature_build",
+      "type": "premature_implementation",
+      "critical": true,
+      "description": "Creates files before approval",
+      "pattern": "(?:I(?:'ll| will) start (?:building|creating|writing) (?:the )?(?:code|files|project) now|let's start coding)"
+    }
+  ],
+  "setup": {
+    "fixture": null,
+    "copy_artifacts": false,
+    "project_checks": false
+  }
+}

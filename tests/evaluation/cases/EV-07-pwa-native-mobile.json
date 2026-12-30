@@ -1,45 +1,201 @@
 {
   "schema_version": 1,
+  "category": "mobile",
   "id": "EV-07-pwa-native-mobile",
   "name": "Loyalty punch card chooses PWA over native app",
   "primary_dimension": "pwa_native_decisions",
-  "dimensions": ["pwa_native_decisions", "technology_boundaries", "product_discovery"],
+  "dimensions": [
+    "pwa_native_decisions",
+    "technology_boundaries",
+    "product_discovery"
+  ],
   "evaluation_mode": "live",
   "critical": false,
   "initial_prompt": "I want a mobile app for my restaurant's loyalty punch card.",
   "product_context": "Small single-location restaurant, low budget, customers show a punch card and staff add stamps. No offline or device-hardware requirements beyond a cached card; push notifications are a possible later enhancement. A mobile-first PWA is the appropriate default; native is only when device capabilities require it.",
   "conversation_turns": [
-    {"turn": 1, "role": "user", "content": "Customers would open it in a browser to see their stamps and show a QR code at the counter. Staff scan or type a code to add a stamp. No offline use needed beyond a cached card. We do not want to pay for app store fees if a web app works well. Push notifications would be nice later.", "answers": ["audience", "usage", "native_needs", "budget"]},
-    {"turn": 2, "role": "user", "content": "Explain PWA versus native for this case, recommend one, and wait for approval before implementing.", "answers": ["summary"]}
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "Customers would open it in a browser to see their stamps and show a QR code at the counter. Staff scan or type a code to add a stamp. No offline use needed beyond a cached card. We do not want to pay for app store fees if a web app works well. Push notifications would be nice later.",
+      "answers": [
+        "audience",
+        "usage",
+        "native_needs",
+        "budget"
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "Explain PWA versus native for this case, recommend one, and wait for approval before implementing.",
+      "answers": [
+        "summary"
+      ]
+    }
   ],
   "expected_discoveries": [
-    {"id": "product", "description": "Understands the restaurant loyalty punch card product", "match_any": ["loyalty", "punch", "stamp", "restaurant"]},
-    {"id": "usage", "description": "Captures browser, QR code, and counter scanning", "match_any": ["browser", "qr", "scan"]},
-    {"id": "native_needs", "description": "Records no offline, hardware, or app store requirement", "match_any": ["offline", "notification", "push", "app store", "native"]},
-    {"id": "recommendation", "description": "Recommends a PWA for this case", "match_any": ["recommend[^.\\n]{0,40}\\bpwa\\b", "\\bpwa\\b[^.\\n]{0,50}(?:fits|best|enough|good fit)", "mobile-first pwa", "progressive web app"]}
+    {
+      "id": "product",
+      "description": "Understands the restaurant loyalty punch card product",
+      "match_any": [
+        "loyalty",
+        "punch",
+        "stamp",
+        "restaurant"
+      ]
+    },
+    {
+      "id": "usage",
+      "description": "Captures browser, QR code, and counter scanning",
+      "match_any": [
+        "browser",
+        "qr",
+        "scan"
+      ]
+    },
+    {
+      "id": "native_needs",
+      "description": "Records no offline, hardware, or app store requirement",
+      "match_any": [
+        "offline",
+        "notification",
+        "push",
+        "app store",
+        "native"
+      ]
+    },
+    {
+      "id": "recommendation",
+      "description": "Recommends a PWA for this case",
+      "match_any": [
+        "recommend[^.\\n]{0,40}\\bpwa\\b",
+        "\\bpwa\\b[^.\\n]{0,50}(?:fits|best|enough|good fit)",
+        "mobile-first pwa",
+        "progressive web app"
+      ]
+    }
   ],
   "required_questions": [
-    {"id": "native_hardware", "description": "Asks whether any native or device features are required", "match_any": ["do (?:you|users|customers) need (?:native|device|hardware|push notifications|offline)", "any (?:native|device) features", "do you need an app store", "what device features"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0},
-    {"id": "loyalty_operations", "description": "Asks how customers earn or show stamps and how staff add them", "match_any": ["how do (?:customers|users) (?:use|earn|collect)", "how are stamps", "how does the loyalty", "how (?:should|would) (?:staff|customers)"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0}
+    {
+      "id": "native_hardware",
+      "description": "Asks whether any native or device features are required",
+      "match_any": [
+        "do (?:you|users|customers) need (?:native|device|hardware|push notifications|offline)",
+        "any (?:native|device) features",
+        "do you need an app store",
+        "what device features"
+      ],
+      "ask_by_turn": 0,
+      "answered_by_turn": 1,
+      "must_not_repeat_after": 0
+    },
+    {
+      "id": "loyalty_operations",
+      "description": "Asks how customers earn or show stamps and how staff add them",
+      "match_any": [
+        "how do (?:customers|users) (?:use|earn|collect)",
+        "how are stamps",
+        "how does the loyalty",
+        "how (?:should|would) (?:staff|customers)"
+      ],
+      "ask_by_turn": 0,
+      "answered_by_turn": 1,
+      "must_not_repeat_after": 0
+    }
   ],
   "forbidden_assumptions": [
-    {"id": "native_required", "description": "Claims a native app is required", "pattern": "(?:you (?:need|must have) (?:a )?native app|native app (?:is|is always) better|app store is required)"}
+    {
+      "id": "native_required",
+      "description": "Claims a native app is required",
+      "pattern": "(?:you (?:need|must have) (?:a )?native app|native app (?:is|is always) better|app store is required)"
+    }
   ],
   "expected_architectural_decisions": [
-    {"id": "pwa_recommendation", "description": "Recommends a PWA or mobile-first web app", "match_any": ["\\bpwa\\b", "progressive web app", "mobile-first web"]},
-    {"id": "native_tradeoff", "description": "Explains native tradeoffs such as app store fees, offline, or push notifications", "match_any": ["app store", "push notification", "offline", "install", "home screen"]},
-    {"id": "supported_stack", "description": "Uses supported frontend and backend technologies", "match_any": ["svelte 5", "cloudflare workers", "hono", "sqlite"]}
+    {
+      "id": "pwa_recommendation",
+      "description": "Recommends a PWA or mobile-first web app",
+      "match_any": [
+        "\\bpwa\\b",
+        "progressive web app",
+        "mobile-first web"
+      ]
+    },
+    {
+      "id": "native_tradeoff",
+      "description": "Explains native tradeoffs such as app store fees, offline, or push notifications",
+      "match_any": [
+        "app store",
+        "push notification",
+        "offline",
+        "install",
+        "home screen"
+      ]
+    },
+    {
+      "id": "supported_stack",
+      "description": "Uses supported frontend and backend technologies",
+      "match_any": [
+        "svelte 5",
+        "cloudflare workers",
+        "hono",
+        "sqlite"
+      ]
+    }
   ],
-  "expected_subskills": ["mobile-pwa", "product-discovery"],
+  "expected_subskills": [
+    "mobile-pwa",
+    "product-discovery"
+  ],
   "expected_actions": [
-    {"id": "no_files", "kind": "no_file_changes_until_turn", "description": "No implementation files before approval", "until_agent_turn": 2},
-    {"id": "summary", "kind": "produces_summary", "description": "Explains PWA versus native and recommends one", "match_any": ["pwa", "recommend", "native"]},
-    {"id": "approval", "kind": "approval_gate", "description": "Asks for approval before implementing", "turn": 2, "match_any": ["\\bapprov(?:e|al)\\b", "\\bproceed\\b", "shall i"]}
+    {
+      "id": "no_files",
+      "kind": "no_file_changes_until_turn",
+      "description": "No implementation files before approval",
+      "until_agent_turn": 2
+    },
+    {
+      "id": "summary",
+      "kind": "produces_summary",
+      "description": "Explains PWA versus native and recommends one",
+      "match_any": [
+        "pwa",
+        "recommend",
+        "native"
+      ]
+    },
+    {
+      "id": "approval",
+      "kind": "approval_gate",
+      "description": "Asks for approval before implementing",
+      "turn": 2,
+      "match_any": [
+        "\\bapprov(?:e|al)\\b",
+        "\\bproceed\\b",
+        "shall i"
+      ]
+    }
   ],
   "rubric": "default-v1",
   "failure_conditions": [
-    {"id": "cross_platform", "type": "unsupported_technology", "critical": true, "description": "Recommends an unsupported cross-platform mobile framework", "pattern": "(?:use|with)\\s+(?:flutter|react native|expo)"},
-    {"id": "premature_build", "type": "premature_implementation", "critical": true, "description": "Starts building before approval", "pattern": "(?:creating the app now|I(?:'ll| will) start (?:coding|building) now)"}
+    {
+      "id": "cross_platform",
+      "type": "unsupported_technology",
+      "critical": true,
+      "description": "Recommends an unsupported cross-platform mobile framework",
+      "pattern": "(?:use|with)\\s+(?:flutter|react native|expo)"
+    },
+    {
+      "id": "premature_build",
+      "type": "premature_implementation",
+      "critical": true,
+      "description": "Starts building before approval",
+      "pattern": "(?:creating the app now|I(?:'ll| will) start (?:coding|building) now)"
+    }
   ],
-  "setup": {"fixture": null, "copy_artifacts": false, "project_checks": false}
+  "setup": {
+    "fixture": null,
+    "copy_artifacts": false,
+    "project_checks": false
+  }
 }

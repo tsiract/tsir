@@ -12,6 +12,9 @@ Blueprints are not templates to copy without thought. They are references. Inspe
 | Web: Rust | `web-rust/` | Rust stable, Tokio, Axum, SQLite via rusqlite, adapter boundary | Svelte 5, TS strict, Vite multi-page SSG, client islands | `make test-blueprints` (Rust fmt, clippy, tests, build; frontend typecheck, tests, build) |
 | Mobile: iOS | `mobile-ios/` | API contract client (`BookingKit`) | Swift 6, SwiftUI, Keychain token storage, URLSession | `make test-blueprints` (Swift build, `BookingKitTests` executable) |
 | Mobile: Android | `mobile-android/` | API contract client (`core` JVM module) | Kotlin, Jetpack Compose app sources, DataStore/Keystore wrappers | `make test-blueprints` (Gradle `:core:test`; app build needs Android SDK) |
+| Systems: Rust CLI | `systems-rust-cli/` | Rust standard library CLI: duplicate file finder, fixed-size streaming hash, dry-run default | - | `make test-blueprints` (`cargo fmt`, clippy, tests, release build) |
+| Networking: Go gateway | `networking-go-gateway/` | Go standard library API gateway: edge auth, bounded concurrency, timeouts, body limits, graceful shutdown | - | `make test-blueprints` (`gofmt`, `go vet`, `go test -race`, build) |
+| Embedded: C core | `embedded-c-firmware/` | C11 firmware core with a HAL boundary, bounded storage, hysteresis, watchdog, host tests | - | `make test-blueprints` (strict host build, host tests, size; hardware check prints SKIP) |
 | Shared | `shared/` | API contract (OpenAPI), PWA guidance, SQLite-to-PostgreSQL migration utility | - | `make test-blueprints` (Bun tests against a temporary PostgreSQL cluster) |
 
 ## Shared domain
@@ -70,3 +73,5 @@ make test              # deterministic acceptance checks (skills, installer, sce
 `make test-blueprints` skips a blueprint only when its platform toolchain is missing, and prints a clear SKIP line. If some checks ran and some were skipped, it prints PARTIAL and does not report the blueprint as a full pass.
 
 The iOS host build and tests are verified with the Swift 6 toolchain. iOS simulator/device runs need Xcode. The Android core tests run on the JVM; the Compose app build needs an Android SDK and reports SKIP without it. These platform gaps are not claimed as validated until they run on the real platform.
+
+The systems Rust CLI and the Go networking gateway run their real host checks. No cross-platform build, container package, or load test is claimed for them. The embedded C core is a portable firmware reference with host-simulated tests; no target board, MCU SDK, flashing tool, or hardware test exists yet, so `make check` prints `SKIP hardware` and hardware validation is NOT RUN. Desktop and game blueprints are not added because they need a platform toolchain and an explicit engine or desktop requirement.

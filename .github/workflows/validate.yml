@@ -30,9 +30,6 @@ jobs:
       - name: Validate version metadata
         run: make check-version
 
-      - name: Run deterministic evaluation and baseline comparison
-        run: make eval-report
-
       - name: Build release archive
         run: make release-archive
 
@@ -66,3 +63,7 @@ jobs:
           name: tsir-release-archive
           path: dist/tsir-*.tar.gz*
           retention-days: 14
+
+      # Runs last because it rewrites tracked result files with a fresh timestamp.
+      - name: Run deterministic evaluation and baseline comparison
+        run: make eval-report

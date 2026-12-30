@@ -15,11 +15,11 @@ class SchemaValidationTests(unittest.TestCase):
     def test_all_definitions_are_valid(self):
         errors, summary = validate_all(EVAL_ROOT)
         self.assertEqual(errors, [])
-        self.assertEqual(summary["cases"], 14)
+        self.assertEqual(summary["cases"], 16)
         self.assertEqual(summary["dimensions_covered"], 14)
         self.assertEqual(summary["dimensions_total"], 14)
         self.assertIn("full-suite", summary["scenario_packs"])
-        self.assertEqual(len(set(summary["case_ids"])), 14)
+        self.assertEqual(len(set(summary["case_ids"])), 16)
 
     def test_every_case_is_multi_turn(self):
         for case in load_cases(EVAL_ROOT / "cases"):

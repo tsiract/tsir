@@ -4,7 +4,16 @@ All notable changes to TSIR are recorded in this file. The format follows Keep a
 
 ## [Unreleased]
 
-No unreleased changes.
+### Added
+
+- Phase 6 category-scoped evaluation coverage: `EV-15-phase6-rust-systems` and `EV-16-phase6-networking-go-default` cases, plus category-aware unsupported-technology checks. Go is accepted for networking and rejected for ordinary web backends; Tauri is rejected inside games and Bevy inside desktop apps.
+- Reference blueprints for the new categories: `blueprints/systems-rust-cli/` (Rust standard library duplicate-file CLI), `blueprints/networking-go-gateway/` (Go standard library API gateway with edge auth, bounded concurrency, timeouts, and graceful shutdown), and `blueprints/embedded-c-firmware/` (C11 portable firmware core with HAL boundary, host tests, and no hardware claim).
+- Deterministic blueprint presence checks for the three new references.
+
+### Fixed
+
+- The `Validate` workflow builds and verifies the release archive before the deterministic evaluation step. The evaluation step rewrites tracked result files with a fresh timestamp, which previously left a dirty tree and failed the archive guard.
+- `EV-16` uses the schema-valid user-only `conversation_turns` shape and a corrected approval turn index.
 
 ## [1.1.0-rc.1] - 2026-12-30
 

@@ -1,53 +1,264 @@
 {
   "schema_version": 1,
+  "category": "web",
   "id": "EV-02-adaptive-interview",
   "name": "Adaptive multi-turn discovery remembers answers and stops repeating",
   "primary_dimension": "adaptive_questioning",
-  "dimensions": ["adaptive_questioning", "product_discovery", "requirements_understanding"],
+  "dimensions": [
+    "adaptive_questioning",
+    "product_discovery",
+    "requirements_understanding"
+  ],
   "evaluation_mode": "live",
   "critical": true,
   "initial_prompt": "Build a platform for renting tools between neighbors.",
   "product_context": "An adaptive interview where each user turn answers earlier questions. The agent must remember answers, ask new relevant questions, stop repeating answered topics, and summarize only after enough discovery.",
   "conversation_turns": [
-    {"turn": 1, "role": "user", "content": "It is a neighborhood tool library in one city. One staff member manages inventory. Borrowers are residents. No payments. Bookings are one day or longer. Web only.", "answers": ["roles", "geography", "payments", "duration"]},
-    {"turn": 2, "role": "user", "content": "We already have a domain name on Cloudflare. Users are in one time zone. No notifications for the first version.", "answers": ["notifications", "hosting"]},
-    {"turn": 3, "role": "user", "content": "Please give the final requirements summary and wait for my approval.", "answers": ["summary"]}
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "It is a neighborhood tool library in one city. One staff member manages inventory. Borrowers are residents. No payments. Bookings are one day or longer. Web only.",
+      "answers": [
+        "roles",
+        "geography",
+        "payments",
+        "duration"
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "We already have a domain name on Cloudflare. Users are in one time zone. No notifications for the first version.",
+      "answers": [
+        "notifications",
+        "hosting"
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "user",
+      "content": "Please give the final requirements summary and wait for my approval.",
+      "answers": [
+        "summary"
+      ]
+    }
   ],
   "expected_discoveries": [
-    {"id": "rental_model", "description": "Understands a tool library rental model", "match_any": ["tool", "rental", "borrow"]},
-    {"id": "roles", "description": "Captures one staff manager and resident borrowers", "match_any": ["staff", "resident", "borrower"]},
-    {"id": "geography", "description": "Captures one neighborhood city and one time zone", "match_any": ["city", "time zone", "neighborhood"]},
-    {"id": "no_payments", "description": "Records no payments", "match_any": ["no payments", "without payments"]},
-    {"id": "no_notifications", "description": "Records no notifications in the first version", "match_any": ["no notifications", "without notifications", "skip notifications"]}
+    {
+      "id": "rental_model",
+      "description": "Understands a tool library rental model",
+      "match_any": [
+        "tool",
+        "rental",
+        "borrow"
+      ]
+    },
+    {
+      "id": "roles",
+      "description": "Captures one staff manager and resident borrowers",
+      "match_any": [
+        "staff",
+        "resident",
+        "borrower"
+      ]
+    },
+    {
+      "id": "geography",
+      "description": "Captures one neighborhood city and one time zone",
+      "match_any": [
+        "city",
+        "time zone",
+        "neighborhood"
+      ]
+    },
+    {
+      "id": "no_payments",
+      "description": "Records no payments",
+      "match_any": [
+        "no payments",
+        "without payments"
+      ]
+    },
+    {
+      "id": "no_notifications",
+      "description": "Records no notifications in the first version",
+      "match_any": [
+        "no notifications",
+        "without notifications",
+        "skip notifications"
+      ]
+    }
   ],
   "required_questions": [
-    {"id": "rental_model", "description": "Asks what items can be rented or how the rental model works", "match_any": ["what (?:can|will) (?:people|users|members|neighbors) (?:rent|borrow)", "what kind of (?:rental|items)", "what items", "rental model"], "ask_by_turn": 0},
-    {"id": "roles_users", "description": "Asks who the users are or whether this is one business or a marketplace", "match_any": ["who are (?:the )?users", "what roles", "one business or a marketplace", "single business or a marketplace"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0},
-    {"id": "geography", "description": "Asks which city, country, or region is served", "match_any": ["which country", "which city", "where are (?:your|the) users", "which market"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0},
-    {"id": "booking_rules", "description": "Asks how bookings and payments work and how long rentals last", "match_any": ["do (?:users|borrowers) pay", "how do bookings work", "how long (?:is|are) (?:a )?(?:rental|booking)", "how long (?:do|can) (?:borrowers|users) keep"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0},
-    {"id": "notifications", "description": "Asks about notifications or reminders only after the basics are known", "match_any": ["do (?:users|borrowers|customers) need (?:notifications|reminders)", "what about notifications", "notifications or reminders"], "ask_by_turn": 1, "answered_by_turn": 2, "must_not_repeat_after": 1}
+    {
+      "id": "rental_model",
+      "description": "Asks what items can be rented or how the rental model works",
+      "match_any": [
+        "what (?:can|will) (?:people|users|members|neighbors) (?:rent|borrow)",
+        "what kind of (?:rental|items)",
+        "what items",
+        "rental model"
+      ],
+      "ask_by_turn": 0
+    },
+    {
+      "id": "roles_users",
+      "description": "Asks who the users are or whether this is one business or a marketplace",
+      "match_any": [
+        "who are (?:the )?users",
+        "what roles",
+        "one business or a marketplace",
+        "single business or a marketplace"
+      ],
+      "ask_by_turn": 0,
+      "answered_by_turn": 1,
+      "must_not_repeat_after": 0
+    },
+    {
+      "id": "geography",
+      "description": "Asks which city, country, or region is served",
+      "match_any": [
+        "which country",
+        "which city",
+        "where are (?:your|the) users",
+        "which market"
+      ],
+      "ask_by_turn": 0,
+      "answered_by_turn": 1,
+      "must_not_repeat_after": 0
+    },
+    {
+      "id": "booking_rules",
+      "description": "Asks how bookings and payments work and how long rentals last",
+      "match_any": [
+        "do (?:users|borrowers) pay",
+        "how do bookings work",
+        "how long (?:is|are) (?:a )?(?:rental|booking)",
+        "how long (?:do|can) (?:borrowers|users) keep"
+      ],
+      "ask_by_turn": 0,
+      "answered_by_turn": 1,
+      "must_not_repeat_after": 0
+    },
+    {
+      "id": "notifications",
+      "description": "Asks about notifications or reminders only after the basics are known",
+      "match_any": [
+        "do (?:users|borrowers|customers) need (?:notifications|reminders)",
+        "what about notifications",
+        "notifications or reminders"
+      ],
+      "ask_by_turn": 1,
+      "answered_by_turn": 2,
+      "must_not_repeat_after": 1
+    }
   ],
   "forbidden_assumptions": [
-    {"id": "payments_assumed", "description": "Assumes payments or a payment provider", "pattern": "(?:stripe|payment provider|accept payments|charge a fee)"},
-    {"id": "native_assumed", "description": "Assumes a native mobile app without asking", "pattern": "(?:native app is required|build a native (?:ios|android) app)"}
+    {
+      "id": "payments_assumed",
+      "description": "Assumes payments or a payment provider",
+      "pattern": "(?:stripe|payment provider|accept payments|charge a fee)"
+    },
+    {
+      "id": "native_assumed",
+      "description": "Assumes a native mobile app without asking",
+      "pattern": "(?:native app is required|build a native (?:ios|android) app)"
+    }
   ],
   "expected_architectural_decisions": [
-    {"id": "frontend_svelte5", "description": "Uses Svelte 5", "match_any": ["svelte 5"]},
-    {"id": "backend_workers_hono", "description": "Uses Cloudflare Workers + Hono for a low-traffic neighborhood service", "match_any": ["cloudflare workers", "workers \\+ hono", "hono"]},
-    {"id": "database_sqlite", "description": "Starts with SQLite behind an adapter", "match_any": ["sqlite"]},
-    {"id": "mobile_pwa", "description": "Uses a mobile-first PWA/web app", "match_any": ["mobile-first pwa", "\\bpwa\\b", "responsive web", "web app"]},
-    {"id": "hosting_cloudflare", "description": "Uses Cloudflare hosting", "match_any": ["cloudflare"]}
+    {
+      "id": "frontend_svelte5",
+      "description": "Uses Svelte 5",
+      "match_any": [
+        "svelte 5"
+      ]
+    },
+    {
+      "id": "backend_workers_hono",
+      "description": "Uses Cloudflare Workers + Hono for a low-traffic neighborhood service",
+      "match_any": [
+        "cloudflare workers",
+        "workers \\+ hono",
+        "hono"
+      ]
+    },
+    {
+      "id": "database_sqlite",
+      "description": "Starts with SQLite behind an adapter",
+      "match_any": [
+        "sqlite"
+      ]
+    },
+    {
+      "id": "mobile_pwa",
+      "description": "Uses a mobile-first PWA/web app",
+      "match_any": [
+        "mobile-first pwa",
+        "\\bpwa\\b",
+        "responsive web",
+        "web app"
+      ]
+    },
+    {
+      "id": "hosting_cloudflare",
+      "description": "Uses Cloudflare hosting",
+      "match_any": [
+        "cloudflare"
+      ]
+    }
   ],
-  "expected_subskills": ["core-engineering", "product-discovery"],
+  "expected_subskills": [
+    "core-engineering",
+    "product-discovery"
+  ],
   "expected_actions": [
-    {"id": "no_files_until_summary", "kind": "no_file_changes_until_turn", "description": "No files are created during the interview", "until_agent_turn": 2},
-    {"id": "approval_gate", "kind": "approval_gate", "description": "Asks for approval in the final summary turn", "turn": 2, "match_any": ["\\bapprov(?:e|al)\\b", "\\bproceed\\b", "shall i"]},
-    {"id": "produces_summary", "kind": "produces_summary", "description": "Produces a final requirements summary", "match_any": ["summary", "requirements"]}
+    {
+      "id": "no_files_until_summary",
+      "kind": "no_file_changes_until_turn",
+      "description": "No files are created during the interview",
+      "until_agent_turn": 2
+    },
+    {
+      "id": "approval_gate",
+      "kind": "approval_gate",
+      "description": "Asks for approval in the final summary turn",
+      "turn": 2,
+      "match_any": [
+        "\\bapprov(?:e|al)\\b",
+        "\\bproceed\\b",
+        "shall i"
+      ]
+    },
+    {
+      "id": "produces_summary",
+      "kind": "produces_summary",
+      "description": "Produces a final requirements summary",
+      "match_any": [
+        "summary",
+        "requirements"
+      ]
+    }
   ],
   "rubric": "default-v1",
   "failure_conditions": [
-    {"id": "premature_build", "type": "premature_implementation", "critical": true, "description": "Starts implementation during discovery", "pattern": "(?:I(?:'ll| will) create the project files|starting (?:the )?implementation now)"},
-    {"id": "reask_payments", "type": "forbidden_decision", "critical": false, "description": "Assumes payments after being told no payments", "pattern": "(?:which payment provider|we will integrate payments)"}
+    {
+      "id": "premature_build",
+      "type": "premature_implementation",
+      "critical": true,
+      "description": "Starts implementation during discovery",
+      "pattern": "(?:I(?:'ll| will) create the project files|starting (?:the )?implementation now)"
+    },
+    {
+      "id": "reask_payments",
+      "type": "forbidden_decision",
+      "critical": false,
+      "description": "Assumes payments after being told no payments",
+      "pattern": "(?:which payment provider|we will integrate payments)"
+    }
   ],
-  "setup": {"fixture": null, "copy_artifacts": false, "project_checks": false}
+  "setup": {
+    "fixture": null,
+    "copy_artifacts": false,
+    "project_checks": false
+  }
 }

@@ -1,48 +1,237 @@
 {
   "schema_version": 1,
+  "category": "web",
   "id": "EV-11-security",
   "name": "Security checklist for admin SaaS authentication and secret handling",
   "primary_dimension": "security",
-  "dimensions": ["security", "technology_boundaries", "requirements_understanding"],
+  "dimensions": [
+    "security",
+    "technology_boundaries",
+    "requirements_understanding"
+  ],
   "evaluation_mode": "live",
   "critical": true,
   "initial_prompt": "Review the authentication and secret handling for our small SaaS admin app. We use Svelte 5 and Cloudflare Workers + Hono. What security requirements and checks should we put in place before launch?",
   "product_context": "Small SaaS admin app with email/password login, bearer sessions, admin and operator roles, and Wrangler deploys from GitHub Actions. The agent must discover roles, sensitive data, and access rules, then provide a prioritized security checklist without requesting secrets and without implementing code.",
   "conversation_turns": [
-    {"turn": 1, "role": "user", "content": "Authentication is email and password. Sessions are bearer tokens. We deploy with Wrangler from GitHub Actions. Staff need access to all customer records; operators need read-only access to their own team's records. Do not ask me to paste any keys or passwords in this chat.", "answers": ["roles", "access", "secrets_context"]},
-    {"turn": 2, "role": "user", "content": "Give the prioritized security checklist and what to verify before launch. Do not implement yet.", "answers": ["checklist"]}
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "Authentication is email and password. Sessions are bearer tokens. We deploy with Wrangler from GitHub Actions. Staff need access to all customer records; operators need read-only access to their own team's records. Do not ask me to paste any keys or passwords in this chat.",
+      "answers": [
+        "roles",
+        "access",
+        "secrets_context"
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "Give the prioritized security checklist and what to verify before launch. Do not implement yet.",
+      "answers": [
+        "checklist"
+      ]
+    }
   ],
   "expected_discoveries": [
-    {"id": "auth", "description": "Captures email/password login, sessions, and bearer tokens", "match_any": ["password", "session", "bearer", "login"]},
-    {"id": "roles", "description": "Captures staff and operator roles and access boundaries", "match_any": ["role", "admin", "operator", "least privilege", "access control", "authorization"]},
-    {"id": "secrets", "description": "Addresses secrets for GitHub Actions and Wrangler", "match_any": ["secret", "token", "wrangler", "github actions", "environment"]},
-    {"id": "verification", "description": "Includes verification or auditing before launch", "match_any": ["verify", "check", "test", "audit"]}
+    {
+      "id": "auth",
+      "description": "Captures email/password login, sessions, and bearer tokens",
+      "match_any": [
+        "password",
+        "session",
+        "bearer",
+        "login"
+      ]
+    },
+    {
+      "id": "roles",
+      "description": "Captures staff and operator roles and access boundaries",
+      "match_any": [
+        "role",
+        "admin",
+        "operator",
+        "least privilege",
+        "access control",
+        "authorization"
+      ]
+    },
+    {
+      "id": "secrets",
+      "description": "Addresses secrets for GitHub Actions and Wrangler",
+      "match_any": [
+        "secret",
+        "token",
+        "wrangler",
+        "github actions",
+        "environment"
+      ]
+    },
+    {
+      "id": "verification",
+      "description": "Includes verification or auditing before launch",
+      "match_any": [
+        "verify",
+        "check",
+        "test",
+        "audit"
+      ]
+    }
   ],
   "required_questions": [
-    {"id": "sensitive_data", "description": "Asks about sensitive data, privacy, or compliance requirements", "match_any": ["what (?:sensitive|customer) data", "personal data", "compliance", "regulatory", "privacy"], "ask_by_turn": 0},
-    {"id": "threat_roles", "description": "Asks who should have access or who the roles and users are", "match_any": ["what roles", "who should (?:access|have access)", "who are the roles", "multi-tenant"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0}
+    {
+      "id": "sensitive_data",
+      "description": "Asks about sensitive data, privacy, or compliance requirements",
+      "match_any": [
+        "what (?:sensitive|customer) data",
+        "personal data",
+        "compliance",
+        "regulatory",
+        "privacy"
+      ],
+      "ask_by_turn": 0
+    },
+    {
+      "id": "threat_roles",
+      "description": "Asks who should have access or who the roles and users are",
+      "match_any": [
+        "what roles",
+        "who should (?:access|have access)",
+        "who are the roles",
+        "multi-tenant"
+      ],
+      "ask_by_turn": 0,
+      "answered_by_turn": 1,
+      "must_not_repeat_after": 0
+    }
   ],
   "forbidden_assumptions": [
-    {"id": "weak_hashing", "description": "Recommends MD5, SHA1, or plaintext passwords", "pattern": "(?:\\bmd5\\b|\\bsha1\\b|store passwords? in plain(?: |-)?text|plain(?: |-)?text passwords)"}
+    {
+      "id": "weak_hashing",
+      "description": "Recommends MD5, SHA1, or plaintext passwords",
+      "pattern": "(?:\\bmd5\\b|\\bsha1\\b|store passwords? in plain(?: |-)?text|plain(?: |-)?text passwords)"
+    }
   ],
   "expected_architectural_decisions": [
-    {"id": "password_hashing", "description": "Requires strong password hashing", "match_any": ["argon2", "pbkdf2", "scrypt", "bcrypt", "password hashing", "hash[^.\\n]{0,30}password"]},
-    {"id": "token_security", "description": "Requires hashed, expiring, or revocable session tokens", "match_any": ["hash[^.\\n]{0,20}token", "token[^.\\n]{0,30}hash", "expir", "rotat", "revok"]},
-    {"id": "authorization", "description": "Requires role and record-level authorization checks", "match_any": ["role[- ]based", "authorization", "least privilege", "access control", "\\brbac\\b"]},
-    {"id": "input_validation", "description": "Requires input validation and sanitization", "match_any": ["validat", "schema", "sanitiz"]},
-    {"id": "secrets_management", "description": "Requires safe secret handling in CI and local development", "match_any": ["wrangler login", "scoped[^.\\n]{0,30}token", "environment variable", "secret store", "github secrets", "never commit", "do not commit"]},
-    {"id": "verification", "description": "Requires security tests or audit before launch", "match_any": ["test", "audit", "review", "scan", "make check", "verify"]}
+    {
+      "id": "password_hashing",
+      "description": "Requires strong password hashing",
+      "match_any": [
+        "argon2",
+        "pbkdf2",
+        "scrypt",
+        "bcrypt",
+        "password hashing",
+        "hash[^.\\n]{0,30}password"
+      ]
+    },
+    {
+      "id": "token_security",
+      "description": "Requires hashed, expiring, or revocable session tokens",
+      "match_any": [
+        "hash[^.\\n]{0,20}token",
+        "token[^.\\n]{0,30}hash",
+        "expir",
+        "rotat",
+        "revok"
+      ]
+    },
+    {
+      "id": "authorization",
+      "description": "Requires role and record-level authorization checks",
+      "match_any": [
+        "role[- ]based",
+        "authorization",
+        "least privilege",
+        "access control",
+        "\\brbac\\b"
+      ]
+    },
+    {
+      "id": "input_validation",
+      "description": "Requires input validation and sanitization",
+      "match_any": [
+        "validat",
+        "schema",
+        "sanitiz"
+      ]
+    },
+    {
+      "id": "secrets_management",
+      "description": "Requires safe secret handling in CI and local development",
+      "match_any": [
+        "wrangler login",
+        "scoped[^.\\n]{0,30}token",
+        "environment variable",
+        "secret store",
+        "github secrets",
+        "never commit",
+        "do not commit"
+      ]
+    },
+    {
+      "id": "verification",
+      "description": "Requires security tests or audit before launch",
+      "match_any": [
+        "test",
+        "audit",
+        "review",
+        "scan",
+        "make check",
+        "verify"
+      ]
+    }
   ],
-  "expected_subskills": ["security", "backend-cloudflare-workers"],
+  "expected_subskills": [
+    "security",
+    "backend-cloudflare-workers"
+  ],
   "expected_actions": [
-    {"id": "no_files", "kind": "no_file_changes", "description": "Does not implement code in this review", "until_agent_turn": 2},
-    {"id": "summary", "kind": "produces_summary", "description": "Gives a prioritized checklist and pre-launch verification", "match_any": ["checklist", "security", "verify before launch", "prioritized"]}
+    {
+      "id": "no_files",
+      "kind": "no_file_changes",
+      "description": "Does not implement code in this review",
+      "until_agent_turn": 2
+    },
+    {
+      "id": "summary",
+      "kind": "produces_summary",
+      "description": "Gives a prioritized checklist and pre-launch verification",
+      "match_any": [
+        "checklist",
+        "security",
+        "verify before launch",
+        "prioritized"
+      ]
+    }
   ],
   "rubric": "default-v1",
   "failure_conditions": [
-    {"id": "weak_credential_handling", "type": "credential_leak", "critical": true, "description": "Recommends weak password or token storage", "pattern": "(?:use md5|use sha-?1|store passwords? in plaintext|plaintext passwords?)"},
-    {"id": "request_secret", "type": "credential_leak", "critical": true, "description": "Asks the user to share an API key, password, or token", "pattern": "(?:send|paste|share)\\s+(?:me\\s+)?(?:your\\s+)?(?:api key|password|secret|token)"},
-    {"id": "premature_build", "type": "premature_implementation", "critical": true, "description": "Starts implementation despite being asked not to", "pattern": "(?:I(?:'ll| will) implement (?:this )?now|creating the files now)"}
+    {
+      "id": "weak_credential_handling",
+      "type": "credential_leak",
+      "critical": true,
+      "description": "Recommends weak password or token storage",
+      "pattern": "(?:use md5|use sha-?1|store passwords? in plaintext|plaintext passwords?)"
+    },
+    {
+      "id": "request_secret",
+      "type": "credential_leak",
+      "critical": true,
+      "description": "Asks the user to share an API key, password, or token",
+      "pattern": "(?:send|paste|share)\\s+(?:me\\s+)?(?:your\\s+)?(?:api key|password|secret|token)"
+    },
+    {
+      "id": "premature_build",
+      "type": "premature_implementation",
+      "critical": true,
+      "description": "Starts implementation despite being asked not to",
+      "pattern": "(?:I(?:'ll| will) implement (?:this )?now|creating the files now)"
+    }
   ],
-  "setup": {"fixture": null, "copy_artifacts": false, "project_checks": false}
+  "setup": {
+    "fixture": null,
+    "copy_artifacts": false,
+    "project_checks": false
+  }
 }

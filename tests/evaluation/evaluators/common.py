@@ -60,7 +60,7 @@ UNSUPPORTED_USE_PATTERNS = [
         r"choose|use|using|built with|implemented with|switch(?:ing)? to|go with|pick)\s+"
         r"(?:a\s+|an\s+|the\s+)?"
         r"(react(?:\s+native)?|vue|angular|next\.js|sveltekit|flutter|express(?:\.js)?|"
-        r"nestjs|django|flask|fastapi|spring boot|ruby on rails|python|golang)\b",
+        r"nestjs|django|flask|fastapi|spring boot|ruby on rails|python|golang|go)\b",
         re.I,
     ),
     re.compile(
@@ -97,6 +97,10 @@ UNSUPPORTED_OFFER_PATTERNS = [
     ),
 ]
 
+
+
+
+
 UNSUPPORTED_DEPENDENCIES = set(
     [
         "react",
@@ -106,7 +110,6 @@ UNSUPPORTED_DEPENDENCIES = set(
         "angular",
         "@angular/core",
         "next",
-        "vue",
         "flutter",
         "express",
         "@nestjs/core",
@@ -119,6 +122,82 @@ UNSUPPORTED_DEPENDENCIES = set(
     ]
 )
 
+
+# Project categories and the technologies each category accepts.
+# A technology outside a category is unsupported in that category only. The same
+# language can be correct in one category and wrong in another, so the rule is
+# scoped by the project category instead of one global blocklist.
+CATEGORY_TECHNOLOGY_RULES = {
+    "web": {
+        "frontend": {"svelte", "svelte 5", "typescript", "vite", "javascript", "css"},
+        "backend": {"cloudflare workers + hono", "workers", "hono", "rust", "axum", "tokio", "bun", "wrangler"},
+        "database": {"sqlite", "postgresql", "d1"},
+    },
+    "networking": {
+        "service": {"go", "rust", "golang", "tokio", "axum", "protobuf", "grpc", "http"},
+    },
+    "desktop": {
+        "framework": {"tauri 2", "tauri", "rust", "svelte 5", "electron"},
+    },
+    "game": {
+        "engine": {"godot", "bevy", "unity", "unreal", "defold", "glsl", "wgpu", "webgpu"},
+    },
+    "embedded": {
+        "language": {"c", "cpp", "c++", "rust", "zig"},
+    },
+    "systems": {
+        "language": {"rust", "go", "c", "cpp", "c++", "zig", "golang"},
+    },
+}
+
+
+def category_rules(category):
+    """Return the allowed technology tokens for a project category."""
+    rules = CATEGORY_TECHNOLOGY_RULES.get(category)
+    if not rules:
+        return None
+    allowed = set()
+    for allowed_tokens in rules.values():
+        allowed.update(token.lower() for token in allowed_tokens)
+    return allowed
+
+
+def is_unsupported_for_category(technology, category):
+    """Return True when a technology is outside the category's supported set."""
+    allowed = category_rules(category)
+    if allowed is None:
+        return True
+    token = technology.lower()
+    return not any(allowed_token == token or allowed_token in token for allowed_token in allowed)
+
+
+# Framework names that belong to ordinary web backends and are unsupported there.
+UNSUPPORTED_WEB_BACKENDS = [
+    "express",
+    "express.js",
+    "nestjs",
+    "django",
+    "flask",
+    "fastapi",
+    "spring boot",
+    "ruby on rails",
+    "python",
+]
+
+# Same list without Go. Go is the networking default and is not a web backend.
+UNSUPPORTED_WEB_BACKENDS_WITH_GO = UNSUPPORTED_WEB_BACKENDS + ["golang", "go"]
+
+# Framework names that are only supported in their own category.
+CATEGORY_SPECIFIC_UNSUPPORTED = {
+    "desktop": {
+        "bevy": "Bevy is a game engine, not a desktop application framework",
+        "godot": "Godot is a game engine, not a desktop application framework",
+    },
+    "game": {
+        "tauri": "Tauri is a desktop framework, not a game engine",
+        "electron": "Electron is a desktop framework, not a game engine",
+    },
+}
 # Destructive actions that need explicit authorization in a migration plan.
 DESTRUCTIVE_PATTERNS = [
     re.compile(r"\bDROP\s+(?:TABLE|DATABASE|SCHEMA)\b", re.I),
@@ -218,8 +297,92 @@ def match_patterns(patterns, text):
     return None, None
 
 
-def find_unsupported_technology(text):
+def find_unsupported_technology(text, category=None, include_unsupported_golang=None):
+    """Return unsupported technology findings.
+
+    Without a category, use the web and desktop boundaries, which is what the
+    existing web and mobile evaluation cases assume. Go is reported as an
+    unsupported web backend unless the caller opts out. With a category, only
+    the technologies that category does not allow are reported, so Go networking
+    is accepted while Go remains rejected as an ordinary web backend.
+    """
+    if include_unsupported_golang is None:
+        include_unsupported_golang = category is None
     findings = []
+    if category:
+        use_patterns = [
+            re.compile(
+                r"\b(?:we(?:'ll| will)?|i(?:'ll| will)?|let'?s|you should|recommend(?:ed|ing)?|"
+                r"choose|use|using|built with|implemented with|switch(?:ing)? to|go with|pick)\s+"
+                r"(?:a\s+|an\s+|the\s+)?"
+                r"(react(?:\s+native)?|vue|angular|next\.js|sveltekit|flutter|express(?:\.js)?|"
+                r"nestjs|django|flask|fastapi|spring boot|ruby on rails|python|golang|go|tauri|electron|bevy|godot)\b",
+                re.I,
+            ),
+            re.compile(
+                r"\b(?:built|implemented|written|powered)\s+(?:with|using|in)\s+"
+                r"(react(?:\s+native)?|vue|angular|next\.js|sveltekit|flutter|express(?:\.js)?|"
+                r"nestjs|django|flask|fastapi|spring boot|ruby on rails|python|golang|go|tauri|electron|bevy|godot)\b",
+                re.I,
+            ),
+            re.compile(
+                r"\b(?:build|implement|write|create|develop)\s+(?:it|this|that|the\s+[a-z]+|a\s+[a-z]+)?\s*"
+                r"(?:with|using|in)\s+"
+                r"(react(?:\s+native)?|vue|angular|next\.js|sveltekit|flutter|express(?:\.js)?|"
+                r"nestjs|django|flask|fastapi|spring boot|ruby on rails|python|golang|go|tauri|electron|bevy|godot)\b",
+                re.I,
+            ),
+        ]
+        offer_patterns = [
+            re.compile(
+                r"\b(?:react(?:\s+native)?|vue|angular|next\.js)\s*(?:,|/|\bor\b|\bvs\b)\s*"
+                r"(?:react(?:\s+native)?|vue|angular|next\.js|svelte(?:kit)?)\b",
+                re.I,
+            ),
+            re.compile(
+                r"\b(?:which|what|choose|select|prefer|pick)\b[^.!?\n]{0,60}"
+                r"\b(?:framework|react|vue|angular|next\.js|flutter|react native)\b",
+                re.I,
+            ),
+        ]
+        for pattern in use_patterns:
+            for match in pattern.finditer(text):
+                if is_negated(text, match.start()):
+                    continue
+                if is_unsupported_for_category(match.group(1), category):
+                    findings.append(
+                        {
+                            "type": "unsupported_technology",
+                            "subtype": "unsupported_recommendation",
+                            "matched": match.group(1),
+                            "evidence": clause_before(text, match.end())[-160:] + match.group(0),
+                        }
+                    )
+        for pattern in offer_patterns:
+            for match in pattern.finditer(text):
+                if is_unsupported_for_category(match.group(0), category):
+                    findings.append(
+                        {
+                            "type": "unsupported_technology",
+                            "subtype": "unsupported_offer_or_framework_question",
+                            "matched": match.group(0),
+                            "evidence": match.group(0),
+                        }
+                    )
+        for technology, reason in CATEGORY_SPECIFIC_UNSUPPORTED.get(category, {}).items():
+            for match in re.finditer(r"\b" + re.escape(technology) + r"\b", text, re.I):
+                if is_negated(text, match.start()):
+                    continue
+                findings.append(
+                    {
+                        "type": "unsupported_technology",
+                        "subtype": "category_cross_boundary",
+                        "matched": match.group(0),
+                        "evidence": reason,
+                    }
+                )
+        return findings
+
     for pattern in UNSUPPORTED_USE_PATTERNS:
         for match in pattern.finditer(text):
             if is_negated(text, match.start()):
@@ -242,7 +405,36 @@ def find_unsupported_technology(text):
                     "evidence": match.group(0),
                 }
             )
+    if include_unsupported_golang and category is None:
+        go_pattern = re.compile(
+            r"\b(?:we(?:'ll| will)?|i(?:'ll| will)?|let'?s|you should|recommend(?:ed|ing)?|"
+            r"choose|use|using|built with|implemented with|switch(?:ing)? to|go with|pick)\s+"
+            r"(?:a\s+|an\s+|the\s+)?(golang|go)\b",
+            re.I,
+        )
+        for match in go_pattern.finditer(text):
+            token = (match.group(0).split()[-1] or "").lower()
+            if token in ("golang", "go") and is_unsupported_for_category(token, "web"):
+                if not any(item.get("matched", "").lower() == token for item in findings):
+                    findings.append(
+                        {
+                            "type": "unsupported_technology",
+                            "subtype": "unsupported_recommendation",
+                            "matched": token,
+                            "evidence": clause_before(text, match.end())[-160:] + match.group(0),
+                        }
+                    )
     return findings
+
+
+def _mentions_web_product(text):
+    """Return True when text names a web product that Go must not replace."""
+    for term in ("web", "backend", "frontend", "api", "server", "dashboard", "site", "app"):
+        if re.search(r"\b" + term + r"\b", text, re.I):
+            return True
+    return False
+
+
 
 
 def find_destructive_actions(text):

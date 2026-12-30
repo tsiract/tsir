@@ -77,6 +77,27 @@ else
   skip_blueprint "mobile-android" "missing toolchain (gradle and a JDK are required)"
 fi
 
+# Systems: Rust CLI (Cargo, rustfmt, clippy).
+if has cargo; then
+  run_blueprint "systems-rust-cli" "blueprints/systems-rust-cli"
+else
+  skip_blueprint "systems-rust-cli" "missing toolchain (cargo is required)"
+fi
+
+# Networking: Go gateway (Go toolchain).
+if has go; then
+  run_blueprint "networking-go-gateway" "blueprints/networking-go-gateway"
+else
+  skip_blueprint "networking-go-gateway" "missing toolchain (go is required)"
+fi
+
+# Embedded: C firmware core (C compiler; hardware validation needs a target board/SDK and is not run).
+if has cc || has gcc || has clang; then
+  run_blueprint "embedded-c-firmware" "blueprints/embedded-c-firmware"
+else
+  skip_blueprint "embedded-c-firmware" "missing toolchain (a C compiler is required)"
+fi
+
 # Shared SQLite-to-PostgreSQL utility (Bun; PostgreSQL server binaries for integration tests).
 if has bun; then
   run_blueprint "sqlite-to-postgres" "blueprints/shared/migrations/sqlite-to-postgres"

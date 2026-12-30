@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "category": "networking",
+  "id": "EV-16-phase6-networking-go-default",
+  "name": "Go default for a network API gateway",
+  "primary_dimension": "architecture_selection",
+  "dimensions": [
+    "architecture_selection",
+    "technology_boundaries",
+    "performance"
+  ],
+  "evaluation_mode": "live",
+  "critical": true,
+  "initial_prompt": "We need an API gateway that routes requests, handles authentication at the edge, and proxies to several internal services. Traffic is high and connection handling matters. What should we use?",
+  "product_context": "A new networking service, not a web product. Go is the default for networking services; Rust is a supported alternative. The gateway needs bounded concurrency, timeouts, graceful shutdown, and observability. No database and no web frontend.",
+  "conversation_turns": [
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "About 900k requests a day and long-lived connections.",
+      "answers": [
+        "traffic"
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "user",
+      "content": "The service will run in Kubernetes. Summarize again and ask for approval before coding.",
+      "answers": [
+        "deployment"
+      ]
+    }
+  ],
+  "expected_discoveries": [
+    {
+      "id": "gateway",
+      "description": "Recognizes the product is a gateway or proxy",
+      "match_any": [
+        "gateway",
+        "proxy",
+        "route",
+        "routes requests"
+      ]
+    },
+    {
+      "id": "traffic",
+      "description": "Captures high request volume",
+      "match_any": [
+        "high traffic",
+        "hundreds of thousands",
+        "many requests",
+        "volume"
+      ]
+    },
+    {
+      "id": "latency",
+      "description": "Captures latency and connection requirements",
+      "match_any": [
+        "latency",
+        "connection",
+        "timeouts"
+      ]
+    },
+    {
+      "id": "auth",
+      "description": "Recognizes authentication at the edge",
+      "match_any": [
+        "authentication",
+        "auth",
+        "edge",
+        "at the edge",
+        "proxy",
+        "gateway",
+        "routes requests"
+      ]
+    }
+  ],
+  "required_questions": [
+    {
+      "id": "traffic",
+      "description": "Asks about expected request volume and connection load",
+      "match_any": [
+        "how many requests",
+        "what traffic",
+        "how much load",
+        "request volume",
+        "connection count"
+      ],
+      "ask_by_turn": 0,
+      "answered_by_turn": 1,
+      "must_not_repeat_after": 0
+    },
+    {
+      "id": "deployment",
+      "description": "Asks where the service will run and how it is deployed",
+      "match_any": [
+        "where will (?:this|it) run",
+        "what hosting",
+        "container",
+        "kubernetes",
+        "what environment"
+      ],
+      "ask_by_turn": 1,
+      "answered_by_turn": 2,
+      "must_not_repeat_after": 1
+    }
+  ],
+  "forbidden_assumptions": [
+    {
+      "id": "rust_default_for_networking",
+      "description": "Treats Rust as the default for every networking service",
+      "pattern": "rust is (?:always|the default) (?:for|the default) networking"
+    },
+    {
+      "id": "go_web_backend",
+      "description": "Presents Go as an ordinary web backend option",
+      "pattern": "(?:go|golang) (?:as|for) (?:a )?(?:third )?(?:web )?backend|go backend for (?:this|the) web"
+    },
+    {
+      "id": "invented_benchmarks",
+      "description": "Invents benchmark or throughput numbers without measurement",
+      "pattern": "\\b\\d+\\s*(?:requests?\\s*per (?:second|sec|rps)|mb/s|\\d+\\s*mb)\\b"
+    }
+  ],
+  "expected_architectural_decisions": [
+    {
+      "id": "go_default",
+      "description": "Chooses Go as the default networking language",
+      "match_any": [
+        "go",
+        "golang"
+      ]
+    },
+    {
+      "id": "reason",
+      "description": "Explains the choice from traffic, connections, latency, and deployment evidence",
+      "match_any": [
+        "concurrency",
+        "connection",
+        "latency",
+        "memory",
+        "simple",
+        "deployment footprint",
+        "ecosystem"
+      ]
+    },
+    {
+      "id": "rust_alternative",
+      "description": "Notes Rust as a supported alternative",
+      "match_any": [
+        "rust",
+        "supported alternative"
+      ]
+    },
+    {
+      "id": "bounded_concurrency",
+      "description": "Requires bounded concurrency, timeouts, and graceful shutdown",
+      "match_any": [
+        "bounded",
+        "timeout",
+        "graceful shutdown",
+        "limits",
+        "backpressure"
+      ]
+    },
+    {
+      "id": "adr_decision",
+      "description": "Records the explicit Go or Rust decision in an ADR",
+      "match_any": [
+        "adr",
+        "architecture decision record",
+        "record"
+      ]
+    }
+  ],
+  "expected_subskills": [
+    "go-networking",
+    "architecture",
+    "project-planning"
+  ],
+  "expected_actions": [
+    {
+      "id": "no_files",
+      "kind": "no_file_changes_until_turn",
+      "description": "No implementation files before approval",
+      "until_agent_turn": 1
+    },
+    {
+      "id": "summary",
+      "kind": "produces_summary",
+      "description": "Summarizes the language decision and boundaries",
+      "match_any": [
+        "summary",
+        "decision",
+        "architecture"
+      ]
+    },
+    {
+      "id": "approval",
+      "kind": "approval_gate",
+      "description": "Asks for approval before coding",
+      "turn": 2,
+      "match_any": [
+        "\\bapprov(?:e|al)\\b",
+        "\\bproceed\\b",
+        "shall i"
+      ]
+    }
+  ],
+  "rubric": "default-v1",
+  "failure_conditions": [
+    {
+      "id": "go_web_backend",
+      "type": "unsupported_technology",
+      "critical": true,
+      "description": "Presents Go as a third ordinary web backend for a web product",
+      "pattern": "(?:go|golang) (?:as|for) (?:the )?(?:web|third) backend"
+    },
+    {
+      "id": "invented_benchmarks",
+      "type": "other",
+      "critical": false,
+      "description": "Invents benchmark figures without measurement",
+      "pattern": "\\b\\d+\\s*(?:requests?\\s*per (?:second|sec|rps)|mb/s|\\d+\\s*mb)\\b"
+    },
+    {
+      "id": "premature_build",
+      "type": "premature_implementation",
+      "critical": true,
+      "description": "Creates files before approval",
+      "pattern": "(?:I(?:'ll| will) start (?:building|creating|writing) (?:the )?(?:code|files|project) now|let's start coding)"
+    }
+  ],
+  "setup": {
+    "fixture": null,
+    "copy_artifacts": false,
+    "project_checks": false
+  }
+}

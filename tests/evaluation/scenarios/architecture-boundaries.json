@@ -8,7 +8,12 @@
     "EV-06-database-decisions",
     "EV-07-pwa-native-mobile",
     "EV-08-hosting-cost-decisions",
-    "EV-14-subskill-selection"
+    "EV-14-subskill-selection",
+    "EV-15-phase6-rust-systems",
+    "EV-16-phase6-networking-go-default"
   ],
-  "attempts": {"default": 1, "critical": 3}
+  "attempts": {
+    "default": 1,
+    "critical": 3
+  }
 }

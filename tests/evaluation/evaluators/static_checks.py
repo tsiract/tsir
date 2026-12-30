@@ -382,6 +382,57 @@ def run_static_checks(eval_root=None, repo_root=None):
         "complete" if not postgres_missing else "missing: {}".format(postgres_missing),
     )
 
+    systems_files = [
+        "blueprints/systems-rust-cli/README.md",
+        "blueprints/systems-rust-cli/ARCHITECTURE.md",
+        "blueprints/systems-rust-cli/Makefile",
+        "blueprints/systems-rust-cli/Cargo.toml",
+        "blueprints/systems-rust-cli/src/lib.rs",
+        "blueprints/systems-rust-cli/tests/cli.rs",
+    ]
+    systems_missing = _missing(repo_root, systems_files)
+    add(
+        "blueprint.systems_rust_cli",
+        "new_project_generation",
+        "Rust systems CLI blueprint has Cargo manifest, library, tests, Makefile, and docs",
+        not systems_missing,
+        "complete" if not systems_missing else "missing: {}".format(systems_missing),
+    )
+    networking_files = [
+        "blueprints/networking-go-gateway/README.md",
+        "blueprints/networking-go-gateway/ARCHITECTURE.md",
+        "blueprints/networking-go-gateway/Makefile",
+        "blueprints/networking-go-gateway/go.mod",
+        "blueprints/networking-go-gateway/cmd/gateway/main.go",
+        "blueprints/networking-go-gateway/internal/gateway/gateway.go",
+        "blueprints/networking-go-gateway/internal/gateway/gateway_test.go",
+    ]
+    networking_missing = _missing(repo_root, networking_files)
+    add(
+        "blueprint.networking_go_gateway",
+        "new_project_generation",
+        "Go networking gateway blueprint has module, handler, tests, Makefile, and docs",
+        not networking_missing,
+        "complete" if not networking_missing else "missing: {}".format(networking_missing),
+    )
+    embedded_files = [
+        "blueprints/embedded-c-firmware/README.md",
+        "blueprints/embedded-c-firmware/ARCHITECTURE.md",
+        "blueprints/embedded-c-firmware/Makefile",
+        "blueprints/embedded-c-firmware/include/hal.h",
+        "blueprints/embedded-c-firmware/include/monitor.h",
+        "blueprints/embedded-c-firmware/src/monitor.c",
+        "blueprints/embedded-c-firmware/tests/test_monitor.c",
+    ]
+    embedded_missing = _missing(repo_root, embedded_files)
+    add(
+        "blueprint.embedded_c_firmware",
+        "new_project_generation",
+        "Embedded C firmware blueprint has HAL boundary, logic, host tests, Makefile, and docs",
+        not embedded_missing,
+        "complete" if not embedded_missing else "missing: {}".format(embedded_missing),
+    )
+
     # 11. Reference blueprint artifact quality (deterministic, inspection only).
     artifact_results = {}
     for name in ("web-cloudflare", "web-rust"):

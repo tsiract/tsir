@@ -1,9 +1,9 @@
 # TSIR Static Evaluation
 
-- Generated: `2026-12-30T09:04:39Z`
-- TSIR commit: `744fbb4e964afa58d02b8e3ada193f670fef9806` (dirty: True)
+- Generated: `2026-12-30T17:04:07Z`
+- TSIR commit: `2d9137617ebb480278d99e1704e08daeadb19215` (dirty: True)
 - Status: **PASS**
-- Checks: 22/22 passed, 0 failed
+- Checks: 25/25 passed, 0 failed
 - Accepted baseline gaps: none
 - Unexpected failures: none
 
@@ -17,10 +17,10 @@ These are deterministic repository checks. They are not live agent performance s
 | `eval.rubric` | evaluation_architecture | PASS | valid |
 | `eval.thresholds` | evaluation_architecture | PASS | valid |
 | `eval.schemas` | evaluation_architecture | PASS | valid |
-| `eval.cases` | scenario_library | PASS | cases=14 dimensions_covered=14/14 |
-| `eval.scenarios` | scenario_library | PASS | packs=['architecture-boundaries', 'critical-gate', 'full-suite', 'migration-security', 'quick-smoke'] case_ids=14 |
+| `eval.cases` | scenario_library | PASS | cases=16 dimensions_covered=14/14 |
+| `eval.scenarios` | scenario_library | PASS | packs=['architecture-boundaries', 'critical-gate', 'full-suite', 'migration-security', 'quick-smoke'] case_ids=16 |
 | `eval.docs` | evaluation_architecture | PASS | README present with required sections |
-| `eval.unit_tests` | evaluation_architecture | PASS | test files: ['test_artifact_eval.py', 'test_live_runner.py', 'test_redaction.py', 'test_regression.py', 'test_rubric.py', 'test_schema.py', 'test_static_checks.py', 'test_transcript_eval.py'] |
+| `eval.unit_tests` | evaluation_architecture | PASS | test files: ['test_artifact_eval.py', 'test_category_scoped_eval.py', 'test_live_runner.py', 'test_redaction.py', 'test_regression.py', 'test_rubric.py', 'test_schema.py', 'test_static_checks.py', 'test_transcript_eval.py'] |
 | `eval.fixtures` | fixtures | PASS | missing=[] missing_synthetic_marker=[] secret_hits=[] |
 | `fixtures.migration_baseline` | legacy_migration | PASS | deletions=[] modifications=[] additions=[] |
 | `skills.integrity` | skills | PASS | exit=0 \| 16/16 static skill checks passed |
@@ -31,6 +31,9 @@ These are deterministic repository checks. They are not live agent performance s
 | `blueprint.mobile_ios` | pwa_native_decisions | PASS | complete |
 | `blueprint.mobile_android` | pwa_native_decisions | PASS | complete |
 | `blueprint.shared_postgres_migration` | database_decisions | PASS | complete |
+| `blueprint.systems_rust_cli` | new_project_generation | PASS | complete |
+| `blueprint.networking_go_gateway` | new_project_generation | PASS | complete |
+| `blueprint.embedded_c_firmware` | new_project_generation | PASS | complete |
 | `blueprint.reference_artifact_quality` | new_project_generation | PASS | checked ['web-cloudflare', 'web-rust'] |
 | `blueprint.boundaries` | technology_boundary | PASS | clean |
 | `blueprint.database_boundaries` | database_decisions | PASS | clean |

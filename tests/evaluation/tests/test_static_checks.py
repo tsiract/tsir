@@ -36,6 +36,8 @@ class StaticCheckTests(unittest.TestCase):
             "blueprint.web_cloudflare", "blueprint.web_rust",
             "blueprint.mobile_ios", "blueprint.mobile_android",
             "blueprint.shared_postgres_migration",
+            "blueprint.systems_rust_cli", "blueprint.networking_go_gateway",
+            "blueprint.embedded_c_firmware",
             "blueprint.reference_artifact_quality", "blueprint.boundaries",
             "blueprint.database_boundaries", "repository.secrets",
         ):

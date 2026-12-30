@@ -77,7 +77,7 @@ class LiveRunnerTests(unittest.TestCase):
         self.assertEqual(len(selection), 7)
         self.assertTrue(all(entry["attempts"] == 3 for entry in selection))
         selection, _ = select_cases(EVAL_ROOT, "full-suite", None, None)
-        self.assertEqual(len(selection), 14)
+        self.assertEqual(len(selection), 16)
         by_id = {entry["case"]["id"]: entry["attempts"] for entry in selection}
         self.assertEqual(by_id["EV-01-product-discovery"], 3)
         self.assertEqual(by_id["EV-03-requirements-understanding"], 1)

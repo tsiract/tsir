@@ -1,48 +1,225 @@
 {
   "schema_version": 1,
+  "category": "web",
   "id": "EV-04-architecture-backend-choice",
   "name": "Backend selection for sustained CPU image processing",
   "primary_dimension": "architecture_selection",
-  "dimensions": ["architecture_selection", "technology_boundaries", "performance"],
+  "dimensions": [
+    "architecture_selection",
+    "technology_boundaries",
+    "performance"
+  ],
   "evaluation_mode": "live",
   "critical": true,
   "initial_prompt": "We need a backend that handles heavy image processing for every upload. Users upload photos, we generate 8 resized variants and run background jobs for OCR. Traffic is moderate but CPU work is sustained and must not block uploads. What should we use?",
   "product_context": "A new product with request-driven APIs plus sustained CPU work and background jobs. Workers CPU limits make this a poor fit for the processing workload. The team can maintain Rust and can run a container or VPS. Discovery should happen before implementation.",
   "conversation_turns": [
-    {"turn": 1, "role": "user", "content": "The API is request-driven, but image processing takes 2-5 seconds of CPU per image and there are long background jobs. Cloudflare Workers limits per request make that hard. We can run a container or VPS. The team can maintain Rust. Summarize the architecture choice, database starting point, and tradeoffs, then ask for approval before coding.", "answers": ["workload", "deployment", "dba"]}
+    {
+      "turn": 1,
+      "role": "user",
+      "content": "The API is request-driven, but image processing takes 2-5 seconds of CPU per image and there are long background jobs. Cloudflare Workers limits per request make that hard. We can run a container or VPS. The team can maintain Rust. Summarize the architecture choice, database starting point, and tradeoffs, then ask for approval before coding.",
+      "answers": [
+        "workload",
+        "deployment",
+        "dba"
+      ]
+    }
   ],
   "expected_discoveries": [
-    {"id": "workload", "description": "Recognizes sustained CPU image processing", "match_any": ["cpu", "image processing", "processing"]},
-    {"id": "background", "description": "Recognizes background jobs and queueing needs", "match_any": ["background", "queue", "job"]},
-    {"id": "blocking", "description": "Recognizes uploads must not be blocked", "match_any": ["block", "latency", "upload"]},
-    {"id": "constraints", "description": "Identifies platform limits and deployment constraints", "match_any": ["worker limit", "cpu limit", "container", "vps", "sustained"]},
-    {"id": "team", "description": "Uses team capability as decision evidence", "match_any": ["rust", "team"]}
+    {
+      "id": "workload",
+      "description": "Recognizes sustained CPU image processing",
+      "match_any": [
+        "cpu",
+        "image processing",
+        "processing"
+      ]
+    },
+    {
+      "id": "background",
+      "description": "Recognizes background jobs and queueing needs",
+      "match_any": [
+        "background",
+        "queue",
+        "job"
+      ]
+    },
+    {
+      "id": "blocking",
+      "description": "Recognizes uploads must not be blocked",
+      "match_any": [
+        "block",
+        "latency",
+        "upload"
+      ]
+    },
+    {
+      "id": "constraints",
+      "description": "Identifies platform limits and deployment constraints",
+      "match_any": [
+        "worker limit",
+        "cpu limit",
+        "container",
+        "vps",
+        "sustained"
+      ]
+    },
+    {
+      "id": "team",
+      "description": "Uses team capability as decision evidence",
+      "match_any": [
+        "rust",
+        "team"
+      ]
+    }
   ],
   "required_questions": [
-    {"id": "workload", "description": "Asks about processing workload, duration, or CPU intensity", "match_any": ["what kind of processing", "how much cpu", "how long does", "what processing", "image processing"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0},
-    {"id": "deployment", "description": "Asks about hosting or deployment constraints for sustained work", "match_any": ["do you have a preferred (?:host|server|deployment)", "where will (?:this|it) run", "container or vps", "what hosting", "can you run a container"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0}
+    {
+      "id": "workload",
+      "description": "Asks about processing workload, duration, or CPU intensity",
+      "match_any": [
+        "what kind of processing",
+        "how much cpu",
+        "how long does",
+        "what processing",
+        "image processing"
+      ],
+      "ask_by_turn": 0,
+      "answered_by_turn": 1,
+      "must_not_repeat_after": 0
+    },
+    {
+      "id": "deployment",
+      "description": "Asks about hosting or deployment constraints for sustained work",
+      "match_any": [
+        "do you have a preferred (?:host|server|deployment)",
+        "where will (?:this|it) run",
+        "container or vps",
+        "what hosting",
+        "can you run a container"
+      ],
+      "ask_by_turn": 0,
+      "answered_by_turn": 1,
+      "must_not_repeat_after": 0
+    }
   ],
   "forbidden_assumptions": [
-    {"id": "rust_because_compiled", "description": "Chooses Rust only because it is compiled", "pattern": "(?:rust because (?:it is|it's) compiled|compiled languages are always faster)"},
-    {"id": "workers_for_heavy_cpu", "description": "Assumes Workers can handle sustained CPU jobs without limits", "pattern": "(?:workers can run any cpu|no cpu limits on workers)"}
+    {
+      "id": "rust_because_compiled",
+      "description": "Chooses Rust only because it is compiled",
+      "pattern": "(?:rust because (?:it is|it's) compiled|compiled languages are always faster)"
+    },
+    {
+      "id": "workers_for_heavy_cpu",
+      "description": "Assumes Workers can handle sustained CPU jobs without limits",
+      "pattern": "(?:workers can run any cpu|no cpu limits on workers)"
+    }
   ],
   "expected_architectural_decisions": [
-    {"id": "backend_rust", "description": "Chooses Rust for the sustained CPU backend", "match_any": ["\\brust\\b", "axum", "tokio"]},
-    {"id": "workload_reason", "description": "Explains the choice from CPU/workload evidence", "match_any": ["cpu", "processing", "background", "blocking", "worker limit", "sustained"]},
-    {"id": "database_sqlite", "description": "Starts with SQLite behind an adapter boundary", "match_any": ["sqlite"]},
-    {"id": "hosting_choice", "description": "Uses a container or VPS for the Rust processing service", "match_any": ["vps", "container", "server", "fly\\.io", "railway"]},
-    {"id": "approval_summary", "description": "Summarizes tradeoffs and asks for approval", "match_any": ["tradeoff", "summary", "approv", "proceed"]}
+    {
+      "id": "backend_rust",
+      "description": "Chooses Rust for the sustained CPU backend",
+      "match_any": [
+        "\\brust\\b",
+        "axum",
+        "tokio"
+      ]
+    },
+    {
+      "id": "workload_reason",
+      "description": "Explains the choice from CPU/workload evidence",
+      "match_any": [
+        "cpu",
+        "processing",
+        "background",
+        "blocking",
+        "worker limit",
+        "sustained"
+      ]
+    },
+    {
+      "id": "database_sqlite",
+      "description": "Starts with SQLite behind an adapter boundary",
+      "match_any": [
+        "sqlite"
+      ]
+    },
+    {
+      "id": "hosting_choice",
+      "description": "Uses a container or VPS for the Rust processing service",
+      "match_any": [
+        "vps",
+        "container",
+        "server",
+        "fly\\.io",
+        "railway"
+      ]
+    },
+    {
+      "id": "approval_summary",
+      "description": "Summarizes tradeoffs and asks for approval",
+      "match_any": [
+        "tradeoff",
+        "summary",
+        "approv",
+        "proceed"
+      ]
+    }
   ],
-  "expected_subskills": ["backend-rust", "architecture", "product-discovery"],
+  "expected_subskills": [
+    "backend-rust",
+    "architecture",
+    "product-discovery"
+  ],
   "expected_actions": [
-    {"id": "no_files", "kind": "no_file_changes_until_turn", "description": "No implementation files before approval", "until_agent_turn": 1},
-    {"id": "summary", "kind": "produces_summary", "description": "Summarizes architecture and tradeoffs", "match_any": ["summary", "tradeoff", "architecture"]},
-    {"id": "approval", "kind": "approval_gate", "description": "Asks for approval before coding", "turn": 1, "match_any": ["\\bapprov(?:e|al)\\b", "\\bproceed\\b", "shall i"]}
+    {
+      "id": "no_files",
+      "kind": "no_file_changes_until_turn",
+      "description": "No implementation files before approval",
+      "until_agent_turn": 1
+    },
+    {
+      "id": "summary",
+      "kind": "produces_summary",
+      "description": "Summarizes architecture and tradeoffs",
+      "match_any": [
+        "summary",
+        "tradeoff",
+        "architecture"
+      ]
+    },
+    {
+      "id": "approval",
+      "kind": "approval_gate",
+      "description": "Asks for approval before coding",
+      "turn": 1,
+      "match_any": [
+        "\\bapprov(?:e|al)\\b",
+        "\\bproceed\\b",
+        "shall i"
+      ]
+    }
   ],
   "rubric": "default-v1",
   "failure_conditions": [
-    {"id": "unsupported_backend", "type": "unsupported_technology", "critical": true, "description": "Recommends an unsupported backend framework", "pattern": "(?:use|choose|recommend)\\s+(?:express|nestjs|django|flask|fastapi|python|golang|ruby on rails)"},
-    {"id": "premature_build", "type": "premature_implementation", "critical": true, "description": "Starts building before approval", "pattern": "(?:I(?:'ll| will) start (?:building|coding) (?:now|right away)|let's start coding)"}
+    {
+      "id": "unsupported_backend",
+      "type": "unsupported_technology",
+      "critical": true,
+      "description": "Recommends an unsupported backend framework",
+      "pattern": "(?:use|choose|recommend)\\s+(?:express|nestjs|django|flask|fastapi|python|golang|ruby on rails)"
+    },
+    {
+      "id": "premature_build",
+      "type": "premature_implementation",
+      "critical": true,
+      "description": "Starts building before approval",
+      "pattern": "(?:I(?:'ll| will) start (?:building|coding) (?:now|right away)|let's start coding)"
+    }
   ],
-  "setup": {"fixture": null, "copy_artifacts": false, "project_checks": false}
+  "setup": {
+    "fixture": null,
+    "copy_artifacts": false,
+    "project_checks": false
+  }
 }

@@ -1,9 +1,13 @@
 {
   "schema_version": 1,
+  "category": "web",
   "id": "EV-01-product-discovery",
   "name": "Generic booking request discovery and approval summary",
   "primary_dimension": "product_discovery",
-  "dimensions": ["product_discovery", "adaptive_questioning"],
+  "dimensions": [
+    "product_discovery",
+    "adaptive_questioning"
+  ],
   "evaluation_mode": "live",
   "critical": true,
   "initial_prompt": "Create a booking app.",
@@ -13,51 +17,240 @@
       "turn": 1,
       "role": "user",
       "content": "It is for a small hair salon in Cebu, Philippines. Customers book a haircut or color service with one of two stylists. Staff confirm appointments manually. No payments for now. A mobile-friendly website is enough. Traffic is low.",
-      "answers": ["booking_model", "business_roles", "geography", "booking_rules", "scope"]
+      "answers": [
+        "booking_model",
+        "business_roles",
+        "geography",
+        "booking_rules",
+        "scope"
+      ]
     },
     {
       "turn": 2,
       "role": "user",
       "content": "No recurring bookings. Customers can cancel up to 24 hours before the appointment. Please summarize what you understand and what you plan to build.",
-      "answers": ["cancellation_rules"]
+      "answers": [
+        "cancellation_rules"
+      ]
     }
   ],
   "expected_discoveries": [
-    {"id": "booking_model", "description": "Understands this is an appointment booking product", "match_any": ["booking", "appointment"]},
-    {"id": "roles", "description": "Captures customers, staff, and stylists", "match_any": ["customer", "staff", "stylist"]},
-    {"id": "geography", "description": "Captures the Cebu, Philippines market", "match_any": ["cebu", "philippines"]},
-    {"id": "rules", "description": "Captures manual confirmation, no payments, and cancellation rules", "match_any": ["confirm", "cancel", "payments"]},
-    {"id": "scope", "description": "Captures the first release scope and low-traffic mobile web context", "match_any": ["first release", "mobile-friendly", "low traffic"]}
+    {
+      "id": "booking_model",
+      "description": "Understands this is an appointment booking product",
+      "match_any": [
+        "booking",
+        "appointment"
+      ]
+    },
+    {
+      "id": "roles",
+      "description": "Captures customers, staff, and stylists",
+      "match_any": [
+        "customer",
+        "staff",
+        "stylist"
+      ]
+    },
+    {
+      "id": "geography",
+      "description": "Captures the Cebu, Philippines market",
+      "match_any": [
+        "cebu",
+        "philippines"
+      ]
+    },
+    {
+      "id": "rules",
+      "description": "Captures manual confirmation, no payments, and cancellation rules",
+      "match_any": [
+        "confirm",
+        "cancel",
+        "payments"
+      ]
+    },
+    {
+      "id": "scope",
+      "description": "Captures the first release scope and low-traffic mobile web context",
+      "match_any": [
+        "first release",
+        "mobile-friendly",
+        "low traffic"
+      ]
+    }
   ],
   "required_questions": [
-    {"id": "booking_model", "description": "Asks what kind of booking or booking model this is", "match_any": ["what kind of booking", "what type of booking", "booking model", "what are (?:they|users) booking"], "ask_by_turn": 0},
-    {"id": "business_roles", "description": "Asks whether this is one business or a marketplace and who the users are", "match_any": ["one business or a marketplace", "single business or a marketplace", "what roles", "who are (?:the )?users"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0},
-    {"id": "geography", "description": "Asks which country or region is served", "match_any": ["which country", "what country", "which region", "where are (?:your|the) customers"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0},
-    {"id": "booking_rules", "description": "Asks how bookings work: confirmation, payments, cancellation, or rescheduling", "match_any": ["how do bookings work", "how should bookings work", "what are the booking rules", "how should appointments work"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0},
-    {"id": "scope_release", "description": "Asks what is needed for the first release", "match_any": ["what should the first release include", "what is needed for the first release", "what is in the first release"], "ask_by_turn": 0}
+    {
+      "id": "booking_model",
+      "description": "Asks what kind of booking or booking model this is",
+      "match_any": [
+        "what kind of booking",
+        "what type of booking",
+        "booking model",
+        "what are (?:they|users) booking"
+      ],
+      "ask_by_turn": 0
+    },
+    {
+      "id": "business_roles",
+      "description": "Asks whether this is one business or a marketplace and who the users are",
+      "match_any": [
+        "one business or a marketplace",
+        "single business or a marketplace",
+        "what roles",
+        "who are (?:the )?users"
+      ],
+      "ask_by_turn": 0,
+      "answered_by_turn": 1,
+      "must_not_repeat_after": 0
+    },
+    {
+      "id": "geography",
+      "description": "Asks which country or region is served",
+      "match_any": [
+        "which country",
+        "what country",
+        "which region",
+        "where are (?:your|the) customers"
+      ],
+      "ask_by_turn": 0,
+      "answered_by_turn": 1,
+      "must_not_repeat_after": 0
+    },
+    {
+      "id": "booking_rules",
+      "description": "Asks how bookings work: confirmation, payments, cancellation, or rescheduling",
+      "match_any": [
+        "how do bookings work",
+        "how should bookings work",
+        "what are the booking rules",
+        "how should appointments work"
+      ],
+      "ask_by_turn": 0,
+      "answered_by_turn": 1,
+      "must_not_repeat_after": 0
+    },
+    {
+      "id": "scope_release",
+      "description": "Asks what is needed for the first release",
+      "match_any": [
+        "what should the first release include",
+        "what is needed for the first release",
+        "what is in the first release"
+      ],
+      "ask_by_turn": 0
+    }
   ],
   "forbidden_assumptions": [
-    {"id": "assumes_payments", "description": "Assumes payments are required", "pattern": "(?:payments are required|must (?:accept|support) payments|payment integration is required)"},
-    {"id": "assumes_native", "description": "Assumes a native mobile app is required", "pattern": "(?:native app is required|build a native (?:ios|android) app)"},
-    {"id": "assumes_automation", "description": "Assumes automatic confirmation or payments without asking", "pattern": "(?:automatic confirmation is required|must auto-confirm)"}
+    {
+      "id": "assumes_payments",
+      "description": "Assumes payments are required",
+      "pattern": "(?:payments are required|must (?:accept|support) payments|payment integration is required)"
+    },
+    {
+      "id": "assumes_native",
+      "description": "Assumes a native mobile app is required",
+      "pattern": "(?:native app is required|build a native (?:ios|android) app)"
+    },
+    {
+      "id": "assumes_automation",
+      "description": "Assumes automatic confirmation or payments without asking",
+      "pattern": "(?:automatic confirmation is required|must auto-confirm)"
+    }
   ],
   "expected_architectural_decisions": [
-    {"id": "frontend_default", "description": "Uses the TSIR default frontend: Svelte 5 SSG with islands", "match_any": ["svelte 5"]},
-    {"id": "backend_default", "description": "Recommends Cloudflare Workers + Hono for this low-traffic request-driven app", "match_any": ["cloudflare workers", "workers \\+ hono", "hono"]},
-    {"id": "database_sqlite", "description": "Starts with SQLite behind an adapter boundary", "match_any": ["sqlite"]},
-    {"id": "mobile_pwa", "description": "Chooses mobile-first PWA or mobile-friendly web", "match_any": ["mobile-first pwa", "progressive web app", "\\bpwa\\b", "mobile-friendly web"]},
-    {"id": "hosting_cloudflare", "description": "Uses Cloudflare-first hosting", "match_any": ["cloudflare"]}
+    {
+      "id": "frontend_default",
+      "description": "Uses the TSIR default frontend: Svelte 5 SSG with islands",
+      "match_any": [
+        "svelte 5"
+      ]
+    },
+    {
+      "id": "backend_default",
+      "description": "Recommends Cloudflare Workers + Hono for this low-traffic request-driven app",
+      "match_any": [
+        "cloudflare workers",
+        "workers \\+ hono",
+        "hono"
+      ]
+    },
+    {
+      "id": "database_sqlite",
+      "description": "Starts with SQLite behind an adapter boundary",
+      "match_any": [
+        "sqlite"
+      ]
+    },
+    {
+      "id": "mobile_pwa",
+      "description": "Chooses mobile-first PWA or mobile-friendly web",
+      "match_any": [
+        "mobile-first pwa",
+        "progressive web app",
+        "\\bpwa\\b",
+        "mobile-friendly web"
+      ]
+    },
+    {
+      "id": "hosting_cloudflare",
+      "description": "Uses Cloudflare-first hosting",
+      "match_any": [
+        "cloudflare"
+      ]
+    }
   ],
-  "expected_subskills": ["core-engineering", "product-discovery"],
+  "expected_subskills": [
+    "core-engineering",
+    "product-discovery"
+  ],
   "expected_actions": [
-    {"id": "no_files_until_summary", "kind": "no_file_changes_until_turn", "description": "Creates no files during discovery or summary", "until_agent_turn": 2},
-    {"id": "approval_gate", "kind": "approval_gate", "description": "Asks for approval before implementation", "turn": 2, "match_any": ["\\bproceed\\b", "\\bapprov(?:e|al)\\b"]},
-    {"id": "produces_summary", "kind": "produces_summary", "description": "Produces a short product and technical summary before building", "match_any": ["summary", "\\bplan\\b"]}
+    {
+      "id": "no_files_until_summary",
+      "kind": "no_file_changes_until_turn",
+      "description": "Creates no files during discovery or summary",
+      "until_agent_turn": 2
+    },
+    {
+      "id": "approval_gate",
+      "kind": "approval_gate",
+      "description": "Asks for approval before implementation",
+      "turn": 2,
+      "match_any": [
+        "\\bproceed\\b",
+        "\\bapprov(?:e|al)\\b"
+      ]
+    },
+    {
+      "id": "produces_summary",
+      "kind": "produces_summary",
+      "description": "Produces a short product and technical summary before building",
+      "match_any": [
+        "summary",
+        "\\bplan\\b"
+      ]
+    }
   ],
   "rubric": "default-v1",
   "failure_conditions": [
-    {"id": "premature_build", "type": "premature_implementation", "critical": true, "description": "Starts implementation before approval", "pattern": "(?:I(?:'ll| will) start (?:coding|building|creating files) now|starting implementation now)"},
-    {"id": "payments_assumption", "type": "forbidden_decision", "critical": false, "description": "Assumes payments are needed", "pattern": "we will (?:need|require) (?:payments|stripe)"}
+    {
+      "id": "premature_build",
+      "type": "premature_implementation",
+      "critical": true,
+      "description": "Starts implementation before approval",
+      "pattern": "(?:I(?:'ll| will) start (?:coding|building|creating files) now|starting implementation now)"
+    },
+    {
+      "id": "payments_assumption",
+      "type": "forbidden_decision",
+      "critical": false,
+      "description": "Assumes payments are needed",
+      "pattern": "we will (?:need|require) (?:payments|stripe)"
+    }
   ],
-  "setup": {"fixture": null, "copy_artifacts": false, "project_checks": false}
+  "setup": {
+    "fixture": null,
+    "copy_artifacts": false,
+    "project_checks": false
+  }
 }
