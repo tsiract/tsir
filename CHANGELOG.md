@@ -4,6 +4,10 @@ All notable changes to TSIR are recorded in this file. The format follows Keep a
 
 ## [Unreleased]
 
+### Added
+
+- Tested web reference blueprints under `blueprints/`: Svelte 5 + Cloudflare Workers + Hono, and Svelte 5 + Rust + Tokio + Axum, plus shared API contracts and PWA guidance.
+
 ## [1.0.0-rc.1] - 2026-12-30
 
 Release candidate. Not published as a GitHub release.

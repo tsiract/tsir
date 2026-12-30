@@ -1,0 +1,36 @@
+{
+	"name": "tsir-blueprint-web-cloudflare",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev:frontend": "vite",
+		"dev:worker": "node node_modules/wrangler/bin/wrangler.js dev --port 8787",
+		"build": "vite build",
+		"typecheck:frontend": "svelte-check --tsconfig ./tsconfig.json --threshold error",
+		"typecheck:worker": "tsc -p tsconfig.worker.json --noEmit",
+		"typecheck": "bun run typecheck:frontend && bun run typecheck:worker",
+		"format:check": "prettier --check \"worker/**/*.ts\" \"src/**/*.{ts,svelte,css}\" \"*.{ts,js,json,md}\"",
+		"test": "bun test",
+		"db:migrate:local": "node node_modules/wrangler/bin/wrangler.js d1 migrations apply booking-db --local",
+		"db:seed:local": "node node_modules/wrangler/bin/wrangler.js d1 execute booking-db --local --file=db/seed.sql",
+		"deploy": "node node_modules/wrangler/bin/wrangler.js deploy"
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"dependencies": {
+		"hono": "^4.6.0"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "^4.20240909.0",
+		"@sveltejs/vite-plugin-svelte": "^5.0.0",
+		"@types/bun": "^1.1.10",
+		"prettier": "^3.3.3",
+		"prettier-plugin-svelte": "^3.2.7",
+		"svelte": "^5.1.0",
+		"svelte-check": "^4.0.5",
+		"typescript": "^5.6.3",
+		"vite": "^6.0.0",
+		"wrangler": "^4.0.0"
+	}
+}

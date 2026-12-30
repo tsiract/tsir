@@ -282,5 +282,5 @@ tests/release/             Release workflow tests
 ## Known limitations of this release candidate
 
 - Live agent sessions are NOT RUN. Actual skill loading in Claude Code and Codex is not verified here.
-- The baseline evaluation shows four accepted static gaps from incomplete Phase 3 work: mobile iOS blueprint, mobile Android blueprint, shared SQLite-to-PostgreSQL utility, and migration kits. The web blueprints exist only in the local working tree and are not part of this release candidate.
+- The baseline evaluation shows four accepted static gaps from incomplete Phase 3 work: mobile iOS blueprint, mobile Android blueprint, shared SQLite-to-PostgreSQL utility, and migration kits. The tested web reference blueprints are committed under `blueprints/`, but they are not included in the release archive allowlist.
 - Evaluation keyword checks are heuristics. Read transcripts and reviewer notes for ambiguous cases.
