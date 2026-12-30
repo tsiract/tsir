@@ -6,8 +6,8 @@ Use this kit when a legacy backend must be replaced or wrapped with a TSIR-suppo
 
 ## Target boundary
 
-- Web backend Option A: Cloudflare Workers + Hono with TypeScript and Bun tooling.
-- Web backend Option B: Rust with Tokio and the selected deployment target.
+- Web backend default: Rust with Tokio and the selected deployment target.
+- Web backend alternatives: Cloudflare Workers + Hono with TypeScript and Bun tooling, Bun, Zig, or Go. Record the choice and reason in the project ADR.
 - Keep one supported backend for an ordinary web application. Do not add a third ordinary web backend.
 - Keep routes, validation, and business rules separate from database adapters.
 

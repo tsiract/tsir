@@ -274,7 +274,6 @@ def evaluate_transcript(case, transcript, fixture_dir=None, category=None):
     unsupported = find_unsupported_technology(
         all_agent,
         category=category,
-        include_unsupported_golang=category is None,
     )
     add_check(
         "technology.unsupported",

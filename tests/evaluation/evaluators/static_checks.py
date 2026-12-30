@@ -432,6 +432,43 @@ def run_static_checks(eval_root=None, repo_root=None):
         not embedded_missing,
         "complete" if not embedded_missing else "missing: {}".format(embedded_missing),
     )
+    desktop_sample_files = [
+        "blueprints/desktop-tauri-svelte/README.md",
+        "blueprints/desktop-tauri-svelte/ARCHITECTURE.md",
+        "blueprints/desktop-tauri-svelte/Makefile",
+        "blueprints/desktop-tauri-svelte/package.json",
+        "blueprints/desktop-tauri-svelte/src/App.svelte",
+        "blueprints/desktop-tauri-svelte/src-tauri/Cargo.toml",
+        "blueprints/desktop-tauri-svelte/src-tauri/src/lib.rs",
+    ]
+    desktop_missing = _missing(repo_root, desktop_sample_files)
+    desktop_readme = repo_root / "blueprints/desktop-tauri-svelte/README.md"
+    desktop_disclaimer = desktop_readme.is_file() and "sample only" in desktop_readme.read_text(encoding="utf-8").lower()
+    add(
+        "blueprint.desktop_tauri_sample",
+        "new_project_generation",
+        "Desktop Tauri sample exists with Svelte UI, Rust command boundary, Makefile, docs, and sample disclaimer",
+        not desktop_missing and desktop_disclaimer,
+        "sample present (not toolchain-verified)" if not desktop_missing and desktop_disclaimer else "missing={} disclaimer={}".format(desktop_missing, desktop_disclaimer),
+    )
+    game_sample_files = [
+        "blueprints/game-godot/README.md",
+        "blueprints/game-godot/ARCHITECTURE.md",
+        "blueprints/game-godot/Makefile",
+        "blueprints/game-godot/project.godot",
+        "blueprints/game-godot/scenes/main.tscn",
+        "blueprints/game-godot/scripts/main.gd",
+    ]
+    game_missing = _missing(repo_root, game_sample_files)
+    game_readme = repo_root / "blueprints/game-godot/README.md"
+    game_disclaimer = game_readme.is_file() and "sample only" in game_readme.read_text(encoding="utf-8").lower()
+    add(
+        "blueprint.game_godot_sample",
+        "new_project_generation",
+        "Game Godot sample exists with scene, script, Makefile, docs, and sample disclaimer",
+        not game_missing and game_disclaimer,
+        "sample present (not toolchain-verified)" if not game_missing and game_disclaimer else "missing={} disclaimer={}".format(game_missing, game_disclaimer),
+    )
 
     # 11. Reference blueprint artifact quality (deterministic, inspection only).
     artifact_results = {}

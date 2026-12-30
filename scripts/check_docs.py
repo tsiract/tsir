@@ -32,7 +32,7 @@ def strip_code(text):
 
 
 def iter_docs():
-    paths = [ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "SECURITY.md", ROOT / "CODE_OF_CONDUCT.md"]
+    paths = [ROOT / "README.md", ROOT / "HOWTO.md", ROOT / "CONTRIBUTING.md", ROOT / "SECURITY.md", ROOT / "CODE_OF_CONDUCT.md"]
     for folder in ("docs", "skills/tsir", "tests/acceptance", "tests/evaluation", ".github"):
         base = ROOT / folder
         if base.is_dir():

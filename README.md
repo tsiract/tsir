@@ -6,7 +6,7 @@
 
 *Maximum capability. Minimum overhead.*
 
-[Architecture](docs/architecture.md) · [Technology Selection](docs/technology-selection.md) · [Skills](docs/agent-skills.md) · [Platform Compatibility](docs/platform-compatibility.md) · [Agent Compatibility](docs/agent-compatibility.md) · [Contributing](CONTRIBUTING.md)
+[How to Use TSIR](HOWTO.md) · [Architecture](docs/architecture.md) · [Technology Selection](docs/technology-selection.md) · [Skills](docs/agent-skills.md) · [Platform Compatibility](docs/platform-compatibility.md) · [Agent Compatibility](docs/agent-compatibility.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -18,7 +18,7 @@ TSIR is **not** a programming framework, runtime, ORM, SDK, application generato
 
 An AI coding agent reads [`skills/tsir/SKILL.md`](skills/tsir/SKILL.md), then loads only the subskills that the current stage needs. A nontechnical user can describe the product they want. TSIR guides the agent to ask useful questions, choose an appropriate architecture, summarize the plan, get approval, build the project, and verify the result.
 
-TSIR is product-first, agent-oriented, and modular. It owns the fixed web technology choices so the user does not need to know a stack. For systems, networking, desktop, games, and embedded projects it provides strong defaults and asks the user when a choice materially changes architecture, runtime, toolchain, or deployment.
+TSIR is product-first, agent-oriented, and modular. It uses strong defaults so the user does not need to know a stack. The user can choose a supported alternative, such as Vue or React instead of Svelte 5, or Bun, Zig, or Go instead of Rust for a web backend. For systems, networking, desktop, games, and embedded projects it provides strong defaults and asks the user when a choice materially changes architecture, runtime, toolchain, or deployment.
 
 ## Problem it solves
 
@@ -46,7 +46,7 @@ TSIR helps with these problems:
 
 | Domain | Default approach |
 | --- | --- |
-| Web and mobile | Svelte 5 frontend; Cloudflare Workers + Hono or Rust backend; SQLite or PostgreSQL; mobile-first PWA or native Swift/Kotlin when needed |
+| Web and mobile | Svelte 5 frontend by default, with Vue or React selectable; Rust backend by default, with Cloudflare Workers + Hono, Bun, Zig, or Go selectable; SQLite or PostgreSQL; mobile-first PWA or native Swift/Kotlin when needed |
 | Systems development | Rust for core systems, CLI tools, workers, services, storage engines, and native integrations |
 | Networking | Go by default; Rust is a fully supported alternative; other languages need a documented reason |
 | Desktop applications | Tauri 2 with Rust and Svelte 5 for Windows, macOS, and Linux |
@@ -61,8 +61,8 @@ TSIR uses fixed boundaries for web and mobile work. Other domains use recommenda
 | --- | --- |
 | Systems | Rust |
 | Networking | Go or Rust |
-| Web frontend | Svelte 5, TypeScript strict mode, SSG, client islands, progressive enhancement, View Transition API, mobile-first responsive design, minimal JavaScript, accessibility, SEO |
-| Web backend | Cloudflare Workers + Hono (TypeScript, Bun tooling, Wrangler) **or** Rust (stable Rust, Tokio, typed interfaces, bounded concurrency) |
+| Web frontend | **Default:** Svelte 5, TypeScript strict mode, SSG, client islands, progressive enhancement, View Transition API, mobile-first responsive design, minimal JavaScript, accessibility, SEO. **Selectable:** Vue or React when the user chooses them or a requirement justifies them. |
+| Web backend | **Default:** Rust (stable Rust, Tokio, typed interfaces, bounded concurrency). **Selectable:** Cloudflare Workers + Hono (TypeScript, Bun tooling, Wrangler), Bun, Zig, or Go. Record the choice and reason in the project ADR. |
 | Desktop | Tauri 2 + Rust + Svelte 5 |
 | Games | Godot by default, with selectable alternatives including Bevy, Unity, Unreal Engine, Defold, and other current engines |
 | Embedded | C by default |
@@ -70,7 +70,7 @@ TSIR uses fixed boundaries for web and mobile work. Other domains use recommenda
 | Mobile | Mobile-first PWA, native Swift for iOS, native Kotlin for Android |
 | Hosting | Cloudflare-first: Workers, Workers Static Assets, D1, R2, KV. Verify current pricing and limits before promising free hosting. |
 
-**Defaults are recommendations, not restrictions.** A project may choose another language, engine, or framework when its technical requirements justify it. Record the reason and trade-offs in the project ADR. Desktop apps stay separate from websites, Go is not a third ordinary web backend, Tauri is not added to games, and Bevy is not added to ordinary desktop applications. For a game project, the agent must research current engines and ask the user to select one before initialization.
+**Defaults are recommendations, not restrictions.** A project may choose another language, engine, or framework when its technical requirements justify it. Record the reason and trade-offs in the project ADR. Desktop apps stay separate from websites, Tauri is not added to games, and Bevy is not added to ordinary desktop applications. For a game project, the agent must research current engines and ask the user to select one before initialization.
 
 Full standards: [Architecture](docs/architecture.md), [Technology Selection](docs/technology-selection.md), [ADRs](docs/adr/README.md), and [`skills/tsir/SKILL.md`](skills/tsir/SKILL.md).
 
@@ -99,7 +99,7 @@ Discovery covers the product, users and roles, main workflows, geography, catego
 
 For a new project, the agent classifies the category, confirms the product and technology choices, asks for approval, then builds with the selected stack:
 
-- **Web:** Svelte 5 SSG pages and small client islands; Cloudflare Workers + Hono or Rust with Tokio; SQLite from day one behind an adapter boundary with versioned migrations; PWA or native mobile when needed.
+- **Web:** Svelte 5 SSG pages and small client islands by default, with Vue or React when the user chooses them; Rust with Tokio backend by default, with Cloudflare Workers + Hono, Bun, Zig, or Go selectable; SQLite from day one behind an adapter boundary with versioned migrations; PWA or native mobile when needed.
 - **Systems:** Rust first with explicit errors, bounded resources, and modular tests.
 - **Networking:** Go default or Rust alternative, recorded in an ADR with workload trade-offs.
 - **Desktop:** Tauri 2 with Rust, Svelte 5, typed IPC, least-privilege capabilities, and native packaging.
@@ -162,67 +162,30 @@ This is an illustrative walkthrough, not a recorded transcript.
 
 TSIR installs into an existing project directory. The installer copies `skills/tsir/` into the agent skill directory and writes a derived `VERSION` file. It replaces only the `tsir/` directory and leaves other skills and project files alone.
 
+Full setup steps, usage examples, updates, and uninstall are in [HOWTO.md](HOWTO.md).
+
 ### Install TSIR
 
-**If you do not use a terminal:** ask your AI coding agent to read this section and install TSIR into your project. Give it the absolute path to your project. The normal destinations are `.claude/skills/tsir/` for Claude Code and `.agents/skills/tsir/` for general agent skills.
-
-**Requirements:** `make` and a POSIX shell. `git` is needed only for version-pinned installation. The target project directory must already exist. Install needs no package manager, Python, or model API key.
-
-Run these commands from a TSIR checkout. `TARGET` must be an absolute path.
-
-```sh
-make install TARGET=/absolute/path/to/project
-make install TARGET=/absolute/path/to/project AGENT=claude
-make install TARGET=/absolute/path/to/project AGENT=agents
-```
-
-Destinations:
-- `AGENT=claude`, or automatic `claude` detection: `TARGET/.claude/skills/tsir/`
-- `AGENT=agents`, or the fallback when `claude` is not found: `TARGET/.agents/skills/tsir/`
-
-The installer refuses relative or missing targets, refuses to install into the TSIR repository itself, and warns about incomplete existing destinations before replacing only the `tsir/` directory.
-
-**Version-pinned installation:** use a published Git tag. The helper clones the tag into a temporary directory, checks it against `VERSION`, installs it, verifies the copy, and removes the temporary clone. No tag is published for the current `1.1.0-rc.1` candidate yet; the command below is the existing interface for a published tag.
-
-```sh
-sh scripts/install-release.sh --version v1.1.0-rc.1 --target /absolute/path/to/project
-sh scripts/install-release.sh --version v1.1.0-rc.1 --target /absolute/path/to/project --agent agents
-```
-
-**Verify the installed version:**
-
-```sh
-make version
-make verify-install TARGET=/absolute/path/to/project AGENT=agents
-make version TARGET=/absolute/path/to/project AGENT=agents
-```
-
-`verify-install` checks `SKILL.md`, `VERSION`, the version match with the checkout, and the number of installed `SKILL.md` files. An incomplete or invalid installation is reported as an error.
-
-**Manual install:** copy `skills/tsir/` into the agent skill directory and copy the root `VERSION` file into the copied folder as `VERSION`. See [docs/agent-compatibility.md](docs/agent-compatibility.md).
+Run `make install TARGET=/absolute/path/to/project` from a TSIR checkout. Add `AGENT=claude` for `.claude/skills/tsir/` or `AGENT=agents` for `.agents/skills/tsir/`. Version-pinned installs use `scripts/install-release.sh`.
 
 ### Update TSIR
 
 Install the wanted version into the same target. The installer replaces only the TSIR-owned directory and keeps other skills.
 
-```sh
-# From a newer TSIR checkout:
-make install TARGET=/absolute/path/to/project AGENT=agents
-
-# Or install a specific published release tag:
-sh scripts/install-release.sh --version v1.1.0-rc.1 --target /absolute/path/to/project --agent agents
-```
-
-To go back to a known-good version, run the pinned install again with the older tag. Then run `make verify-install` to confirm the installed version.
-
 ### Uninstall TSIR
 
-```sh
-make uninstall TARGET=/absolute/path/to/project
-make uninstall TARGET=/absolute/path/to/project AGENT=agents
+Run `make uninstall TARGET=/absolute/path/to/project`. It removes only the TSIR-owned skill directory. See [HOWTO.md](HOWTO.md) for the full commands and verification steps.
+
+### Use TSIR
+
+Open your agent in the project folder and ask it to read the installed `SKILL.md`. Example:
+
+```text
+Read .agents/skills/tsir/SKILL.md and follow it.
+Understand this {tsir-url} then create an Uber-like mobile app.
 ```
 
-Uninstall removes only `TARGET/.claude/skills/tsir/` or `TARGET/.agents/skills/tsir/`. Other skills and project files stay. For a manual install, delete only the copied TSIR directory.
+See [HOWTO.md](HOWTO.md) for more examples and the supported frontend and backend choices.
 
 ## Agent compatibility
 
@@ -283,6 +246,7 @@ TSIR is released under the MIT License. See [LICENSE](LICENSE).
 VERSION                    Single authoritative version
 CHANGELOG.md               Release history
 README.md                  Public starting point
+HOWTO.md                   Install, update, uninstall, and usage examples
 Makefile                   Installer, validation, and release targets
 skills/tsir/               Orchestrator, 44 subskills, 5 migration kits, and references
 docs/                      Architecture, technology selection, compatibility, embedded, development, project creation, skills, ADRs, versioning, maintenance, releases, readiness
@@ -290,7 +254,7 @@ scripts/                   Pinned install, archive builder, docs and version che
 tests/acceptance/          Deterministic acceptance and live scenario runner
 tests/evaluation/          Multi-turn evaluation and regression system
 tests/release/             Release workflow tests
-blueprints/                Web, iOS, and Android references; shared contracts and migration utility
+blueprints/                Verified references and sample blueprints; shared contracts and migration utility
 TASKS.md                   Repository task inventory and audit findings
 .checkpoint.md             Authoritative interruption and recovery record
 .github/                   Validation, live evaluation, release workflows, templates
@@ -299,8 +263,8 @@ TASKS.md                   Repository task inventory and audit findings
 ## Known limitations of this release candidate
 
 - Live agent sessions are NOT RUN. Actual skill loading in Claude Code and Codex is not verified here.
-- Reference blueprints cover web (Cloudflare Workers and Rust), native iOS (Swift host build and 46 checks), and native Android (core JVM tests). The Android app build needs an Android SDK and prints SKIP without it; iOS simulator and device runs need Xcode. Blueprints are not included in the release archive allowlist.
-- Phase 6 adds systems, networking, desktop, game, and embedded standards and skills. Existing implementations were audited, but no reference desktop, game, networking, or embedded project was built or tested on hardware in this phase. See [TASKS.md](TASKS.md) and [.checkpoint.md](.checkpoint.md).
+- Reference blueprints cover web (Cloudflare Workers and Rust), native iOS (Swift host build and 46 checks), native Android (core JVM tests), Rust systems CLI, and Go networking gateway. The Android app build needs an Android SDK and prints SKIP without it; iOS simulator and device runs need Xcode. Blueprints are not included in the release archive allowlist.
+- Desktop (Tauri 2) and game (Godot) blueprints are generated samples with disclaimers. They were not built, packaged, or exported because their toolchains are not installed here. The embedded C core passes host-simulated tests; no target board or hardware validation exists. See [blueprints/README.md](blueprints/README.md), [TASKS.md](TASKS.md), and [.checkpoint.md](.checkpoint.md).
 - Evaluation keyword checks are heuristics. Read transcripts and reviewer notes for ambiguous cases.
 
 <div align="center">

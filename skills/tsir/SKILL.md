@@ -6,7 +6,7 @@ TSIR is a skill collection. It is not a framework, runtime, ORM, application gen
 
 ## When to use
 
-Read this file first for any engineering request in scope. Classify the request, then load only the subskills that the current stage needs. A nontechnical user can describe a product without knowing the implementation stack. TSIR owns the web technology choices; for other project categories it provides strong defaults and asks the user when a choice materially changes architecture, runtime, toolchain, or deployment.
+Read this file first for any engineering request in scope. Classify the request, then load only the subskills that the current stage needs. A nontechnical user can describe a product without knowing the implementation stack. TSIR provides strong defaults for every category, including web frontend and backend. A user can select a supported alternative, and the project records the choice in an ADR. Ask the user when a choice materially changes architecture, runtime, toolchain, or deployment.
 
 ## Scope
 
@@ -32,7 +32,9 @@ Standards are strong defaults, not mandatory dependencies. A project may choose 
 
 Master standards: `docs/architecture.md`. Selection guide: `docs/technology-selection.md`. ADRs: `docs/adr/`.
 
-### Web frontend (fixed)
+### Web frontend (Svelte 5 default; Vue and React selectable)
+
+Default stack:
 
 - Svelte 5.
 - TypeScript strict mode.
@@ -44,23 +46,27 @@ Master standards: `docs/architecture.md`. Selection guide: `docs/technology-sele
 - Minimal JavaScript.
 - Accessibility and SEO.
 
-Never ask the user to choose a web frontend framework. Do not convert a web application into a client-rendered SPA just because it has dashboards, authentication, admin pages, or forms. Keep pages static where possible and add client-side behavior only where it is needed.
+Vue and React are supported alternatives. Use them when the user chooses one or a specific requirement justifies it, and record the choice and reason in the project ADR. Use `frontend-vue-react` for those choices. Keep TypeScript strict mode, accessibility, mobile-first design, static pages where practical, and minimal JavaScript. Do not offer other frontend frameworks such as Angular, Next.js, Flutter, or React Native.
+
+Start with the Svelte 5 default when the user has no preference. Do not convert a web application into a client-rendered SPA just because it has dashboards, authentication, admin pages, or forms. Keep pages static where possible and add client-side behavior only where it is needed.
 
 Do not claim that Svelte 5 or SvelteKit has a native island feature unless you verified it in current official documentation. Verify before choosing an implementation approach.
 
-### Web backend (exactly two options)
+### Web backend (Rust default; selectable alternatives)
 
-Option A: Cloudflare Workers + Hono.
-
-- Hono, TypeScript, Bun for development tooling, Wrangler for development and deployment, Workers runtime in production.
-- Bun is the development toolchain, not the production runtime.
-
-Option B: Rust.
+Default: Rust with Tokio.
 
 - Stable Rust, Tokio, explicitly typed interfaces, bounded concurrency, predictable resource use, minimal dependencies.
 - Choose the deployment target from actual requirements.
 
-For an ordinary web application, never introduce Express, NestJS, Python, Go, a Bun production server, or another backend framework. Recommend Option A for conventional request-driven APIs and workloads that benefit from edge execution. Recommend Option B when sustained computation, intensive processing, resource control, or another demonstrated requirement justifies it. Do not assume Rust is better just because it is compiled. Go is a supported networking default for a separate networking project, not a third web backend. See `docs/adr/0002-go-vs-rust-networking.md`.
+Selectable alternatives, with the reason recorded in the project ADR:
+
+1. Cloudflare Workers + Hono: Hono, TypeScript, Bun for development tooling, Wrangler for development and deployment, Workers runtime in production. Bun is the development toolchain, not the production runtime. Use for conventional request-driven APIs and edge workloads.
+2. Bun: TypeScript server with Bun runtime. Use when a small TypeScript server and its runtime trade-offs fit the product.
+3. Zig: compiled language with explicit memory control. Use when low resource use or a small binary matters and the team can maintain Zig.
+4. Go: compiled language with a small runtime and strong standard-library networking. Use when concurrency and deployment footprint fit better.
+
+Use `backend-rust` for the default, `backend-cloudflare-workers` for Workers + Hono, and `backend-web-alternatives` for Bun, Zig, or Go. Record the choice in the ADR. Do not offer unsupported frameworks such as Express, NestJS, Django, Flask, FastAPI, Spring Boot, Ruby on Rails, or Python for a new web backend. Do not assume Rust is better just because it is compiled. Choose from the workload and team needs.
 
 ### Database
 
@@ -168,7 +174,7 @@ Establish and record:
 - Product requirements, users, roles, and primary journeys.
 - Geographic scope and international requirements.
 - Mobile delivery: PWA, native, or both (for mobile or web products).
-- Web backend: Workers + Hono or Rust, with the reason; web frontend remains Svelte 5 SSG with client islands.
+- Web backend: Rust default or selected alternative (Cloudflare Workers + Hono, Bun, Zig, Go), with the reason; web frontend is Svelte 5 default or user-selected Vue or React, recorded in the ADR.
 - Database strategy: SQLite first, existing database preserved, or planned migration.
 - Hosting and cost strategy.
 - Security and performance requirements.
@@ -217,9 +223,11 @@ Load a subskill only when its purpose matches the current stage.
 | `backend-sqlite` | SQLite is the selected database. |
 | `backend-postgres` | PostgreSQL is the selected database. |
 | `backend-projections` | Read models, denormalized projections, or search indexes are justified. |
-| `backend-cloudflare-workers` | Backend Option A: Cloudflare Workers + Hono with Bun tooling and Wrangler. |
-| `backend-rust` | Backend Option B: Rust with Tokio for a web backend. |
-| `frontend-svelte5` | Any web or desktop UI implementation in Svelte 5 with islands and progressive enhancement. |
+| `backend-cloudflare-workers` | Web backend selected as Cloudflare Workers + Hono with Bun tooling and Wrangler. |
+| `backend-rust` | Web backend uses the default Rust with Tokio. |
+| `backend-web-alternatives` | Web backend selected as Bun, Zig, or Go. |
+| `frontend-svelte5` | Web or desktop UI uses the default Svelte 5 with islands and progressive enhancement. |
+| `frontend-vue-react` | User chose Vue or React for a web frontend. |
 | `frontend-ssg` | Static rendering, prerendering, SEO, and minimal JavaScript delivery for web. |
 | `frontend-cloudflare` | Static frontend delivery on Cloudflare with Workers Static Assets. |
 | `mobile-pwa` | Mobile-first PWA requirements, installability, offline behavior, or notifications. |
@@ -260,7 +268,7 @@ The five focused kits under `migration-kits/` extend `migration-and-rewriting` f
 | Kit | Load when |
 | --- | --- |
 | `migration-kits/legacy-discovery` | Inspecting a legacy system, its pages, APIs, data, integrations, and deployment before planning a migration. |
-| `migration-kits/frontend-modernization` | Mapping and replacing legacy pages or templates with the Svelte 5 static-page and island frontend. |
+| `migration-kits/frontend-modernization` | Mapping and replacing legacy pages or templates with a supported frontend: Svelte 5 default, or user-selected Vue or React. |
 | `migration-kits/backend-modernization` | Mapping and replacing legacy routes, jobs, auth, and side effects with a supported backend. |
 | `migration-kits/database-migration` | Planning or running schema and data migration, including SQLite to PostgreSQL, backup, verification, and rollback. |
 | `migration-kits/incremental-migration` | Splitting a working legacy system into small, reversible modernization slices instead of a full rewrite. |

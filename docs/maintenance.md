@@ -34,6 +34,6 @@ Use this loop for future TSIR changes. Keep the skill set small. Add a skill onl
 
 ## Supported scope changes
 
-Changing fixed web frontend, web backend, database, mobile, or hosting boundaries is a breaking change for users and evaluations. Treat it as a MAJOR release, update all skills and docs together, and update or add evaluation cases before release.
+Changing supported web frontend or backend choices, database, mobile, or hosting boundaries is a breaking change for users and evaluations. Treat it as a MAJOR release, update all skills and docs together, and update or add evaluation cases before release. Current web choices: Svelte 5 default with Vue and React selectable; Rust default with Cloudflare Workers + Hono, Bun, Zig, and Go selectable.
 
 Adding a new project category or changing a category default is a capability change. Update `docs/architecture.md`, `docs/technology-selection.md`, the relevant ADR and skills, the main index, README, tests, and release notes. Keep existing web and mobile boundaries unchanged unless the change is deliberate.

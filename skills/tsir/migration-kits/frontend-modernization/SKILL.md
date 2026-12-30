@@ -2,11 +2,13 @@
 
 ## When to use
 
-Use this kit when a legacy application has server-rendered pages, templates, or an old browser client that must move to the TSIR web frontend standard. It is a focused companion to `migration-and-rewriting` and `frontend-svelte5`.
+Use this kit when a legacy application has server-rendered pages, templates, or an old browser client that must move to a supported TSIR web frontend. It is a focused companion to `migration-and-rewriting`. Use `frontend-svelte5` for the default, or `frontend-vue-react` when the user chooses Vue or React.
 
 ## Target
 
-- Svelte 5.
+Default: Svelte 5. If the user chooses Vue or React, use that framework with the same strict TypeScript, static-rendering, accessibility, and minimal-JavaScript expectations.
+
+- Svelte 5 by default, or the user-selected Vue or React.
 - TypeScript strict mode.
 - Static Site Generation with small client islands.
 - Progressive enhancement.
@@ -49,7 +51,7 @@ Rules for the mapping:
 
 ## Rules
 
-- Do not introduce Flutter, React Native, or another frontend framework.
+- Do not introduce Flutter, React Native, Angular, Next.js, or a framework outside the supported set (Svelte 5, Vue, React).
 - Do not keep legacy client-side globals or duplicate business rules in the browser.
 - Keep business rules on the backend or in shared validation where they are enforced.
 - Do not remove a legacy page until its replacement passes parity checks.

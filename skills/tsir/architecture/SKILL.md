@@ -19,10 +19,10 @@ TSIR defaults are strong defaults, not rigid requirements. A project selects an 
 | Desktop | Tauri 2 (Rust + Svelte 5) | Electron or justified alternatives |
 | Games | Godot recommendation; user must select | Bevy, Unity, Unreal Engine, Defold, other relevant current engines |
 | Embedded | C | C++, Rust, others when justified |
-| Web | Existing Svelte 5 frontend; Workers + Hono or Rust backend; SQLite/PostgreSQL | Fixed within TSIR web scope |
+| Web | Frontend: Svelte 5 default. Backend: Rust default. SQLite/PostgreSQL. | Frontend: Vue or React when the user chooses. Backend: Cloudflare Workers + Hono, Bun, Zig, or Go with a reason. |
 | Mobile | Mobile-first PWA, native Swift, native Kotlin | Fixed within TSIR mobile scope |
 
-Full rules: `docs/architecture.md`, `docs/technology-selection.md`, and `docs/adr/`. Do not mix category defaults: no Tauri in websites or games, no Bevy in ordinary desktop apps, no Go as a third web backend.
+Full rules: `docs/architecture.md`, `docs/technology-selection.md`, and `docs/adr/`. Do not mix category defaults: no Tauri in websites or games, no Bevy in ordinary desktop apps.
 
 ## Systems architecture
 
@@ -68,7 +68,8 @@ Full rules: `docs/architecture.md`, `docs/technology-selection.md`, and `docs/ad
 
 ## Frontend architecture
 
-- Default to static pages generated with Svelte 5.
+- Default to static pages generated with Svelte 5. Vue and React are selectable when the user chooses them.
+- For Vue or React, keep static pages where practical, TypeScript strict mode, accessibility, and minimal client JavaScript. Record the choice in the ADR.
 - Add client islands only for components that need browser interactivity.
 - Use progressive enhancement: pages should work before JavaScript loads where practical.
 - Use the View Transition API for navigation and transitions.
@@ -78,7 +79,7 @@ Full rules: `docs/architecture.md`, `docs/technology-selection.md`, and `docs/ad
 
 ## Backend architecture
 
-- Backend is Cloudflare Workers + Hono or Rust. See the relevant backend skill.
+- Web backend default is Rust with Tokio. Alternatives are Cloudflare Workers + Hono, Bun, Zig, and Go, with the reason recorded in the ADR. See the relevant backend skill.
 - Keep HTTP handlers thin. Put business rules in modules with explicit interfaces.
 - Define API contracts explicitly and validate inputs at the boundary.
 - Keep persistence behind an explicit database interface so SQLite and PostgreSQL adapters stay swappable.

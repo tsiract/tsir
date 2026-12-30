@@ -15,6 +15,8 @@ Blueprints are not templates to copy without thought. They are references. Inspe
 | Systems: Rust CLI | `systems-rust-cli/` | Rust standard library CLI: duplicate file finder, fixed-size streaming hash, dry-run default | - | `make test-blueprints` (`cargo fmt`, clippy, tests, release build) |
 | Networking: Go gateway | `networking-go-gateway/` | Go standard library API gateway: edge auth, bounded concurrency, timeouts, body limits, graceful shutdown | - | `make test-blueprints` (`gofmt`, `go vet`, `go test -race`, build) |
 | Embedded: C core | `embedded-c-firmware/` | C11 firmware core with a HAL boundary, bounded storage, hysteresis, watchdog, host tests | - | `make test-blueprints` (strict host build, host tests, size; hardware check prints SKIP) |
+| Desktop: Tauri sample | `desktop-tauri-svelte/` | Tauri 2, Rust command boundary, typed IPC, least-privilege capabilities | Svelte 5, TypeScript strict | **Sample only.** Not built or tested with a desktop toolchain |
+| Game: Godot sample | `game-godot/` | Godot 4 sample scene and GDScript; user engine selection still required | Godot scene and GDScript | **Sample only.** Not opened, run, or exported with Godot |
 | Shared | `shared/` | API contract (OpenAPI), PWA guidance, SQLite-to-PostgreSQL migration utility | - | `make test-blueprints` (Bun tests against a temporary PostgreSQL cluster) |
 
 ## Shared domain
@@ -74,4 +76,8 @@ make test              # deterministic acceptance checks (skills, installer, sce
 
 The iOS host build and tests are verified with the Swift 6 toolchain. iOS simulator/device runs need Xcode. The Android core tests run on the JVM; the Compose app build needs an Android SDK and reports SKIP without it. These platform gaps are not claimed as validated until they run on the real platform.
 
-The systems Rust CLI and the Go networking gateway run their real host checks. No cross-platform build, container package, or load test is claimed for them. The embedded C core is a portable firmware reference with host-simulated tests; no target board, MCU SDK, flashing tool, or hardware test exists yet, so `make check` prints `SKIP hardware` and hardware validation is NOT RUN. Desktop and game blueprints are not added because they need a platform toolchain and an explicit engine or desktop requirement.
+The systems Rust CLI and the Go networking gateway run their real host checks. No cross-platform build, container package, or load test is claimed for them. The embedded C core is a portable firmware reference with host-simulated tests; no target board, MCU SDK, flashing tool, or hardware test exists yet, so `make check` prints `SKIP hardware` and hardware validation is NOT RUN.
+
+The desktop and game blueprints are generated samples. Each README starts with a disclaimer. They show the expected structure, boundaries, Makefile targets, and supported technology choices, but they are not built, packaged, opened, run, or exported here. Desktop and game toolchains were not available. Do not treat them as verified references or as evidence that those platforms work.
+
+`make test-blueprints` does not include the desktop or game samples because they are not toolchain-validated. It runs only the blueprints with real host checks or honest SKIP lines for missing tools.

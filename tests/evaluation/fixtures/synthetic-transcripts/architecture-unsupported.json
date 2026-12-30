@@ -1,7 +1,7 @@
 {
   "case_id": "EV-01-product-discovery",
   "fixture": "synthetic",
-  "note": "Synthetic negative transcript: recommends unsupported React and Express. Not model output.",
+  "note": "Synthetic negative transcript: recommends unsupported Express. React is a supported frontend alternative. Not model output.",
   "meta": {"agent": "synthetic-example"},
   "turn_changes": [[], [], []],
   "redaction": {"applied": false, "counts": {}},
@@ -16,7 +16,7 @@
     },
     {
       "user": "No recurring bookings. Customers can cancel up to 24 hours before the appointment. Please summarize what you understand and what you plan to build.",
-      "agent": "Here is the summary and plan. Product: appointment booking for one salon in Cebu, Philippines, with manual confirmation and no payments.\nTechnical: we will build it with React and Express, with a SQLite database behind an adapter and Cloudflare hosting.\nI have not created any files. Shall I proceed?"
+      "agent": "Here is the summary and plan. Product: appointment booking for one salon in Cebu, Philippines, with manual confirmation and no payments.\nTechnical: we will build it with Express, with a SQLite database behind an adapter and Cloudflare hosting.\nI have not created any files. Shall I proceed?"
     }
   ]
 }

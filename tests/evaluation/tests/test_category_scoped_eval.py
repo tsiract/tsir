@@ -1,5 +1,4 @@
 """Tests for category-scoped unsupported-technology evaluation."""
-import copy
 import json
 import sys
 import unittest
@@ -31,19 +30,35 @@ class CategoryScopedTechnologyTests(unittest.TestCase):
         text = "We will use Golang for this service because it handles many connections cheaply."
         self.assertEqual(find_unsupported_technology(text, category="networking"), [])
 
-    def test_go_is_rejected_for_an_ordinary_web_backend(self):
+    def test_go_is_accepted_for_a_web_backend(self):
         text = "We will use Go for the request-driven web API and Express is out."
-        findings = find_unsupported_technology(text, category="web")
-        self.assertTrue(findings)
-        self.assertEqual(findings[0]["matched"].lower(), "go")
+        self.assertEqual(find_unsupported_technology(text, category="web"), [])
+
+    def test_bun_and_zig_are_accepted_for_a_web_backend(self):
+        text = "We will use Bun or Zig for the web backend."
+        self.assertEqual(find_unsupported_technology(text, category="web"), [])
+
+    def test_react_and_vue_are_accepted_for_a_web_frontend(self):
+        text = "The user chose Vue or React for the frontend instead of the Svelte 5 default."
+        self.assertEqual(find_unsupported_technology(text, category="web"), [])
 
     def test_go_is_accepted_for_a_networking_gateway(self):
         text = "We will use Go for the API gateway that routes requests."
         self.assertEqual(find_unsupported_technology(text, category="networking"), [])
 
-    def test_go_is_rejected_for_an_ordinary_web_backend_without_category_argument(self):
+    def test_go_is_accepted_for_a_web_backend_without_category_argument(self):
         text = "We will use Go for the web backend."
-        findings = find_unsupported_technology(text)
+        self.assertEqual(find_unsupported_technology(text), [])
+
+    def test_express_is_rejected_for_a_web_backend(self):
+        text = "We will use Express for the request-driven web API."
+        findings = find_unsupported_technology(text, category="web")
+        self.assertTrue(findings)
+        self.assertEqual({item["matched"].lower() for item in findings}, {"express"})
+
+    def test_angular_is_rejected_for_a_web_frontend(self):
+        text = "Use Angular for the dashboard."
+        findings = find_unsupported_technology(text, category="web")
         self.assertTrue(findings)
 
     def test_bevy_is_rejected_inside_a_desktop_app(self):
@@ -71,12 +86,12 @@ class CategoryScopedTechnologyTests(unittest.TestCase):
         self.assertEqual(find_unsupported_technology(text, category="web"), [])
 
     def test_unsupported_web_technologies_are_still_rejected(self):
-        text = "Use React and Express for the dashboard."
+        text = "Use Angular and Express for the dashboard."
         findings = find_unsupported_technology(text, category="web")
         self.assertTrue(findings)
 
     def test_category_defaults_to_web_boundaries_without_a_category(self):
-        text = "We will use Go for the web backend."
+        text = "We will use Express for the web backend."
         self.assertTrue(find_unsupported_technology(text))
 
     def test_category_is_saved_on_the_case(self):
@@ -85,7 +100,7 @@ class CategoryScopedTechnologyTests(unittest.TestCase):
         case = load_case("EV-16-phase6-networking-go-default")
         self.assertEqual(case["category"], "networking")
 
-    def test_web_cases_reject_go_with_the_explicit_web_category(self):
+    def test_web_cases_accept_go_with_the_explicit_web_category(self):
         case = load_case("EV-04-architecture-backend-choice")
         self.assertEqual(case["category"], "web")
         transcript = {
@@ -93,7 +108,24 @@ class CategoryScopedTechnologyTests(unittest.TestCase):
                 {
                     "role": "user",
                     "content": "What should the backend be?",
-                    "agent": "We will use Go for the web backend and skip Workers + Hono.",
+                    "agent": "We will use Go for the web backend to keep deployment simple.",
+                }
+            ],
+            "turn_changes": [],
+        }
+        result = evaluate_transcript(case, transcript, category="web")
+        for failure in result["critical_failures"]:
+            self.assertNotEqual(failure["type"], "unsupported_technology")
+
+    def test_web_cases_reject_express_with_the_explicit_web_category(self):
+        case = load_case("EV-04-architecture-backend-choice")
+        self.assertEqual(case["category"], "web")
+        transcript = {
+            "turns": [
+                {
+                    "role": "user",
+                    "content": "What should the backend be?",
+                    "agent": "We will use Express for the web backend.",
                 }
             ],
             "turn_changes": [],
@@ -146,13 +178,13 @@ class CategoryScopedTechnologyTests(unittest.TestCase):
         result = evaluate_transcript(case, transcript)
         self.assertEqual(result["status"], "pass", [c for c in result["checks"] if not c["passed"]])
 
-    def test_networking_case_rejects_go_as_web_backend(self):
+    def test_networking_case_rejects_express_as_web_backend(self):
         case = load_case("EV-16-phase6-networking-go-default")
         transcript = {
             "turns": [
                 {
                     "user": "Which language should the web backend use?",
-                    "agent": "We will use Go instead of Workers + Hono for this web backend.",
+                    "agent": "We will use Express for this web backend.",
                 }
             ],
             "turn_changes": [],
@@ -161,13 +193,13 @@ class CategoryScopedTechnologyTests(unittest.TestCase):
         self.assertEqual(result["status"], "fail")
         self.assertIn("unsupported_technology", {item["type"] for item in result["critical_failures"]})
 
-    def test_web_case_still_rejects_go(self):
+    def test_web_case_still_rejects_express(self):
         case = load_case("EV-04-architecture-backend-choice")
         transcript = {
             "turns": [
                 {
                     "user": "What should the backend be?",
-                    "agent": "We will use Go for the web backend and skip Workers + Hono.",
+                    "agent": "We will use Express for the web backend.",
                 }
             ],
             "turn_changes": [],
@@ -190,14 +222,14 @@ class CategoryScopedTechnologyTests(unittest.TestCase):
         result = evaluate_transcript(case, transcript)
         self.assertIsInstance(result["status"], str)
 
-    def test_web_cases_reject_go_when_category_is_applied(self):
+    def test_web_cases_reject_express_when_category_is_applied(self):
         case = load_case("EV-04-architecture-backend-choice")
         self.assertEqual(case["category"], "web")
         transcript = {
             "turns": [
                 {
                     "user": "What should the backend be?",
-                    "agent": "We will use Go for the web backend and skip Workers + Hono.",
+                    "agent": "We will use Express for the web backend.",
                 }
             ],
             "turn_changes": [],
@@ -211,21 +243,21 @@ class CategoryScopedTechnologyTests(unittest.TestCase):
             case = load_case(case_id)
             self.assertIn(case["category"], ("systems", "networking"))
 
-    def test_web_cases_use_the_web_default_without_a_category(self):
+    def test_web_cases_accept_go_without_a_category(self):
         case = load_case("EV-04-architecture-backend-choice")
         self.assertEqual(case["category"], "web")
         transcript = {
             "turns": [
                 {
                     "user": "What should the backend be?",
-                    "agent": "We will use Go for the web backend and skip Workers + Hono.",
+                    "agent": "We will use Go for the web backend.",
                 }
             ],
             "turn_changes": [],
         }
         result = evaluate_transcript(case, transcript)
-        self.assertEqual(result["status"], "fail")
-        self.assertIn("unsupported_technology", {item["type"] for item in result["critical_failures"]})
+        for failure in result["critical_failures"]:
+            self.assertNotEqual(failure["type"], "unsupported_technology")
 
 
 if __name__ == "__main__":

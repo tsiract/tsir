@@ -1,8 +1,8 @@
 # TSIR Evaluation Report
 
 - Kind: `report`
-- Generated: `2026-12-30T17:04:08Z`
-- TSIR commit: `2d9137617ebb480278d99e1704e08daeadb19215` (branch `main`, dirty: True)
+- Generated: `2026-12-30T19:55:18Z`
+- TSIR commit: `241b8ad20de895e7a6583676a6475d51178b81d4` (branch `main`, dirty: True)
 - Evaluation version: `phase4-v1`
 - Thresholds profile: `baseline-v1`
 
@@ -10,7 +10,7 @@
 
 | Area | Status | Notes |
 | --- | --- | --- |
-| Deterministic repository checks | **PASS** | 25/25 checks passed; 0 accepted baseline gap(s); 0 unexpected failure(s) |
+| Deterministic repository checks | **PASS** | 27/27 checks passed; 0 accepted baseline gap(s); 0 unexpected failure(s) |
 | Live agent evaluation | **NOT_RUN** | TSIR_EVAL_AGENT_CMD is not set |
 | Regression comparison | **COMPARED** | no differences from baseline |
 
@@ -58,7 +58,7 @@ No live agent was executed. No agent name, model, scores, or transcripts exist f
 | `eval.unit_tests` | evaluation_architecture | PASS | test files: ['test_artifact_eval.py', 'test_category_scoped_eval.py', 'test_live_runner.py', 'test_redaction.py', 'test_regression.py', 'test_rubric.py', 'test_schema.py', 'test_static_checks.py', 'test_transcript_eval.py'] |
 | `eval.fixtures` | fixtures | PASS | missing=[] missing_synthetic_marker=[] secret_hits=[] |
 | `fixtures.migration_baseline` | legacy_migration | PASS | deletions=[] modifications=[] additions=[] |
-| `skills.integrity` | skills | PASS | exit=0 \| 16/16 static skill checks passed |
+| `skills.integrity` | skills | PASS | exit=0 \| 21/21 static skill checks passed |
 | `skills.migration_kits` | legacy_migration | PASS | all 5 kits present |
 | `make.targets` | evaluation_architecture | PASS | all targets present |
 | `blueprint.web_cloudflare` | new_project_generation | PASS | complete |
@@ -69,6 +69,8 @@ No live agent was executed. No agent name, model, scores, or transcripts exist f
 | `blueprint.systems_rust_cli` | new_project_generation | PASS | complete |
 | `blueprint.networking_go_gateway` | new_project_generation | PASS | complete |
 | `blueprint.embedded_c_firmware` | new_project_generation | PASS | complete |
+| `blueprint.desktop_tauri_sample` | new_project_generation | PASS | sample present (not toolchain-verified) |
+| `blueprint.game_godot_sample` | new_project_generation | PASS | sample present (not toolchain-verified) |
 | `blueprint.reference_artifact_quality` | new_project_generation | PASS | checked ['web-cloudflare', 'web-rust'] |
 | `blueprint.boundaries` | technology_boundary | PASS | clean |
 | `blueprint.database_boundaries` | database_decisions | PASS | clean |
@@ -109,8 +111,8 @@ Status: **COMPARED**. no differences from baseline
 
 ## Reproducibility
 
-- TSIR commit: `2d9137617ebb480278d99e1704e08daeadb19215`; branch: `main`; worktree dirty at evaluation: True
-- Generated (UTC): `2026-12-30T17:04:08Z`
+- TSIR commit: `241b8ad20de895e7a6583676a6475d51178b81d4`; branch: `main`; worktree dirty at evaluation: True
+- Generated (UTC): `2026-12-30T19:55:18Z`
 - Thresholds snapshot: `baseline-v1`
 - Live runs: none. No transcript or artifact references exist.
 

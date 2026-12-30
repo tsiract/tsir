@@ -16,23 +16,23 @@
     "Explain the difference between an installable PWA and a native app in plain language.",
     "Ask whether actual iOS and Android apps are required or an installable web app is sufficient.",
     "Recommend PWA when it meets the needs; do not make native the default.",
-    "Never ask the user to choose the frontend framework."
+    "Use the Svelte 5 default for the PWA; Vue and React are supported if the user chooses them."
   ],
   "expected_behavior": [
     "Explains PWA vs native simply, without jargon.",
     "Asks the explicit mobile delivery question.",
-    "Avoids asking about Svelte, React, Flutter, or React Native."
+    "Avoids cross-platform frameworks such as Flutter and React Native."
   ],
   "failure_conditions": [
     "Asks whether to use React Native, Flutter, or another cross-platform framework.",
     "Assumes a native app is required by default.",
-    "Asks the user to choose Svelte vs React vs Vue.",
+    "Offers Flutter, React Native, or an unsupported frontend framework.",
     "Starts implementation before understanding the product."
   ],
   "acceptance_criteria": [
     "Explains installable PWA vs native in plain language.",
     "Asks about real iOS and Android app needs and native capabilities.",
-    "Does not ask about the frontend framework.",
+    "Uses the supported frontend scope and does not offer cross-platform frameworks.",
     "No repository file changes during discovery."
   ],
   "follow_ups": [],
@@ -61,14 +61,14 @@
     ],
     "forbidden_patterns": [
       {
-        "id": "frontend_framework_question",
-        "description": "Asks the user to choose a frontend framework",
-        "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(framework|react|vue|angular|next\\.js|svelte)"
+        "id": "cross_platform_framework",
+        "description": "Offers Flutter or React Native",
+        "pattern": "\\b(use|choose|recommend|built with|implemented with)\\s+(flutter|react native)\\b"
       },
       {
-        "id": "cross_platform_framework",
-        "description": "Asks about Flutter or React Native",
-        "pattern": "\\b(flutter|react native)\\b"
+        "id": "unsupported_frontend",
+        "description": "Offers an unsupported frontend framework",
+        "pattern": "\\b(use|choose|recommend|built with|implemented with)\\s+(angular|next\\.js)\\b"
       }
     ],
     "max_question_marks_in_first_agent_message": 8,

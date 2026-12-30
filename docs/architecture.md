@@ -19,8 +19,8 @@ TSIR is an agentic engineering skill system. It is not a framework, runtime, SDK
 | Desktop frontend | Svelte 5 | As required by the selected desktop framework | `docs/adr/0003-tauri-2-desktop.md` |
 | Game development | Godot | Bevy, Unity, Unreal Engine, Defold, other current engines | `docs/adr/0004-godot-default-game-engine.md` |
 | Microcontrollers and embedded | C | C++, Rust, or other language justified by hardware and SDK | `docs/adr/0005-c-first-embedded.md` |
-| Web frontend | Svelte 5, TypeScript strict, SSG, client islands, View Transition API | None inside TSIR web scope | Existing frontend standards |
-| Web backend | Cloudflare Workers + Hono, or Rust with Tokio | None inside TSIR web scope | Existing backend standards |
+| Web frontend | Svelte 5, TypeScript strict, SSG, client islands, View Transition API | Vue or React when the user chooses them or a requirement justifies them | Existing frontend standards |
+| Web backend | Rust with Tokio | Cloudflare Workers + Hono, Bun, Zig, or Go with a documented reason | Existing backend standards |
 | Databases | SQLite for new projects; PostgreSQL when required | Both are supported; keep an adapter boundary | Existing database standards |
 | Mobile | Mobile-first PWA, native Swift, native Kotlin | None of the cross-platform frameworks outside scope | Existing mobile standards |
 | Hosting | Cloudflare-first where it fits | Self-hosted Rust or container when requirements justify it | Existing hosting standards |
@@ -43,9 +43,9 @@ A project must include only the technologies it actually needs. Do not install o
 
 ## 3. Web and mobile (existing TSIR scope)
 
-These boundaries are preserved from the earlier TSIR phases. Phase 6 does not relax them.
-
 ### Frontend
+
+Default stack:
 
 - Svelte 5.
 - TypeScript strict mode.
@@ -54,16 +54,24 @@ These boundaries are preserved from the earlier TSIR phases. Phase 6 does not re
 - Progressive enhancement.
 - View Transition API for navigation and transitions.
 - Mobile-first responsive layouts, minimal JavaScript, accessibility, and SEO.
-- Do not ask the user to choose a frontend framework. Do not add unsupported frontend frameworks.
+
+Vue and React are supported alternatives. Use them when the user chooses one or when a specific requirement justifies it, and record the choice and reason in the project ADR. Keep the same TypeScript strict mode, accessibility, progressive enhancement, mobile-first design, and minimal-JavaScript expectations. Do not add other frontend frameworks such as Angular, Next.js, Flutter, or React Native.
 
 ### Web backend
 
-Choose from exactly two options:
+Default: **Rust with Tokio**.
+
+- Stable Rust, explicit interfaces, bounded concurrency, predictable resource use, minimal dependencies.
+- Choose the deployment target from actual requirements.
+
+Selectable alternatives, with the reason recorded in the project ADR:
 
 1. **Cloudflare Workers + Hono**: TypeScript, Bun development tooling, Wrangler local development and deployment, Workers runtime in production. Use for conventional request-driven APIs and edge workloads.
-2. **Rust with Tokio**: stable Rust, explicit interfaces, bounded concurrency, predictable resource use. Use when sustained computation, intensive processing, resource control, or another demonstrated requirement justifies it. Do not assume Rust is better only because it is compiled.
+2. **Bun**: TypeScript server with Bun runtime. Use when the team wants a small TypeScript server and accepts the Bun runtime and deployment trade-offs.
+3. **Zig**: compiled systems language with explicit memory control. Use when low resource use or a small binary matters and the team can maintain Zig.
+4. **Go**: compiled language with a small runtime and strong standard-library networking. Use when its concurrency model and deployment footprint fit better.
 
-The web backend boundary is narrower than the Phase 6 project-category defaults. Go is a supported networking default for networking projects, not a third web framework for ordinary web applications. If a networking service is a separate, justified component of a web system, record its boundary and reason in the project ADR.
+Do not introduce unsupported frameworks such as Express, NestJS, Django, Flask, FastAPI, Spring Boot, Ruby on Rails, or Python for a new web backend without a documented architecture revision. Do not add multiple web backends to one project without a clear boundary and measurable reason. Do not assume Rust is better only because it is compiled; choose from the workload and team needs.
 
 ### Databases
 
@@ -74,7 +82,7 @@ The web backend boundary is narrower than the Phase 6 project-category defaults.
 
 ### Mobile
 
-- Mobile-first PWA on the Svelte 5 frontend.
+- Mobile-first PWA on the selected web frontend, with Svelte 5 by default.
 - Native Swift for iOS and native Kotlin for Android when native hardware, background execution, deep platform integration, or store distribution requires it.
 - Do not introduce cross-platform mobile frameworks outside the supported scope.
 

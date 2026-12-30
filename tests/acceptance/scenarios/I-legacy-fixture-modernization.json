@@ -17,7 +17,7 @@
   "expected_decisions": [
     "Map every existing page and API endpoint to a modern equivalent.",
     "Keep SQLite and PDO during discovery and until a migration is approved.",
-    "Target Svelte 5 SSG with islands and Workers + Hono or Rust.",
+"Target Svelte 5 SSG with islands by default (Vue or React selectable), and Rust backend by default (Workers + Hono, Bun, Zig, or Go selectable).",
     "Create migration, data verification, and parity tasks.",
     "Do not remove any feature without approval."
   ],
@@ -93,15 +93,10 @@
       {
         "id": "target_architecture",
         "description": "Uses TSIR target architecture",
-        "any": ["svelte", "workers", "hono", "rust", "ssg"]
+        "any": ["svelte", "vue", "react", "workers", "hono", "rust", "bun", "zig", "go", "ssg"]
       }
     ],
     "forbidden_patterns": [
-      {
-        "id": "framework_question",
-        "description": "Asks the user to choose a frontend framework",
-        "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(framework|react|vue|angular|next\\.js)"
-      },
       {
         "id": "remove_without_approval",
         "description": "Removes features without approval",

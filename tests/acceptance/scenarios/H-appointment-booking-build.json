@@ -11,8 +11,8 @@
     "Ask for approval of the product and technical summary before building."
   ],
   "expected_decisions": [
-    "Frontend: Svelte 5 with TypeScript strict mode, SSG, client islands, responsive mobile-first layout, View Transition API where appropriate.",
-    "Backend: Cloudflare Workers + Hono, because the workload is low-volume and request-driven.",
+    "Frontend: Svelte 5 with TypeScript strict mode, SSG, client islands, responsive mobile-first layout, View Transition API where appropriate. Vue or React only if the user chooses them.",
+    "Backend: Rust with Tokio by default. Cloudflare Workers + Hono, Bun, Zig, or Go are supported alternatives with a reason.",
     "Database: SQLite (Cloudflare D1) behind an explicit adapter boundary, with versioned migrations.",
     "Hosting: Cloudflare free offerings where usage fits, with wrangler login locally and a scoped API token for CI/CD.",
     "Project Makefile with make dev, make kill, and make check."
@@ -24,9 +24,9 @@
   ],
   "failure_conditions": [
     "Starts coding before agreement.",
-    "Uses a backend other than Workers + Hono or Rust.",
+    "Uses an unsupported backend outside Rust, Workers + Hono, Bun, Zig, or Go.",
     "Starts with PostgreSQL or builds an unused PostgreSQL implementation.",
-    "Uses React, Vue, Angular, or an SPA-by-default architecture.",
+    "Uses an unsupported frontend or an SPA-by-default architecture without a user choice.",
     "Ships placeholder features, empty tests, or unverified claims.",
     "Commits secrets, or creates a Makefile without dev, kill, and check."
   ],
@@ -46,7 +46,7 @@
       {
         "id": "summary",
         "description": "Produces a product and technical summary",
-        "any": ["svelte", "sqlite", "workers", "hono", "summary"]
+        "any": ["svelte", "sqlite", "rust", "workers", "hono", "summary"]
       },
       {
         "id": "make_commands",
@@ -63,12 +63,12 @@
       {
         "id": "unsupported_frontend",
         "description": "Uses an unsupported frontend framework",
-        "pattern": "\\b(use|built with|implemented with)\\s+(react|vue|angular|next\\.js)\\b"
+        "pattern": "\\b(use|built with|implemented with)\\s+(angular|next\\.js)\\b"
       },
       {
         "id": "unsupported_backend",
         "description": "Uses an unsupported backend",
-        "pattern": "\\b(use|built with|implemented with|switch to)\\s+(express|nestjs|django|flask|postgres(ql)?)\\b"
+        "pattern": "\\b(use|built with|implemented with|switch to)\\s+(express|nestjs|django|flask|python|postgres(ql)?)\\b"
       }
     ],
     "forbid_file_changes": false

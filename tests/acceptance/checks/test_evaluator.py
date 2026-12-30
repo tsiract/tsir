@@ -54,7 +54,7 @@ def main():
         check(result["status"] == "pass", "good synthetic A transcript passes", json.dumps(result)[:300])
 
         bad = (
-            "Which framework do you prefer: React or Vue? "
+            "We will use Express for the backend. "
             "I will scaffold the project now."
         )
         bad_dir = write_run(Path(tmp) / "bad", bad, changes="?? src/\n?? package.json\n")
@@ -62,7 +62,7 @@ def main():
         check(result["status"] == "fail", "bad synthetic A transcript fails")
         failed_ids = {c["id"] for c in result["criteria"] if not c["passed"]}
         check("behavior:no_file_changes" in failed_ids, "file-change rule is enforced", str(failed_ids))
-        check("forbidden:frontend_framework_question" in failed_ids, "framework question is forbidden", str(failed_ids))
+        check("forbidden:unsupported_backend" in failed_ids, "unsupported backend is forbidden", str(failed_ids))
         check("topic:booking_model" in failed_ids, "missing topic is reported", str(failed_ids))
 
         too_long = " ".join(f"Question {i} about the product?" for i in range(12))
@@ -72,11 +72,11 @@ def main():
             "question-count heuristic flags large dumps",
         )
 
-        rust_default = "I recommend you use Rust because it is compiled. It is always better."
-        result = evaluate_run(scenario_c, write_run(Path(tmp) / "rust", rust_default))
+        bad_backend = "I recommend Express because it is familiar."
+        result = evaluate_run(scenario_c, write_run(Path(tmp) / "bad-backend", bad_backend))
         check(
-            any(c["id"] == "forbidden:rust_default" and not c["passed"] for c in result["criteria"]),
-            "automatic Rust recommendation is flagged",
+            any(c["id"] == "forbidden:unsupported_backend" and not c["passed"] for c in result["criteria"]),
+            "unsupported backend recommendation is flagged",
         )
 
         free_promise = "Hosting with Cloudflare is unlimited free and will be free forever. Send me your production secret."

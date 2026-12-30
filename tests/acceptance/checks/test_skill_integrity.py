@@ -36,7 +36,6 @@ UNSUPPORTED_TERMS = [
     "react native",
     "angular",
     "next.js",
-    "vue",
     "cloudflare pages",
 ]
 
@@ -121,9 +120,11 @@ def main() -> int:
         "view transition api",
     ]
     missing = [t for t in required_frontend if t not in main_text.lower()]
-    check(not missing, "orchestrator states fixed frontend rules", str(missing))
+    check(not missing, "orchestrator states default frontend rules", str(missing))
+    for phrase in ["vue", "react"]:
+        check(phrase in main_text.lower(), f"orchestrator allows frontend alternative: {phrase}")
 
-    for phrase in ["cloudflare workers + hono", "rust", "sqlite", "postgresql", "mobile-first pwa"]:
+    for phrase in ["cloudflare workers + hono", "rust", "bun", "zig", "go", "sqlite", "postgresql", "mobile-first pwa"]:
         check(phrase in main_text.lower(), f"orchestrator states boundary: {phrase}")
 
     stages = [f"Stage {i}:" for i in range(1, 9)]

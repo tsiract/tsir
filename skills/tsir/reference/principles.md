@@ -7,13 +7,13 @@ Reusable principles for every TSIR skill.
 - Understand the product before choosing how to build it.
 - Ask questions that change the design. Skip questions already answered.
 - Explain technical decisions in plain language.
-- The user does not need to choose the frontend stack.
+- The user does not need to choose the frontend or backend stack. Start with the default, and allow the user to select a supported alternative.
 - Never offer unsupported technologies.
 
 ## Supported technology and defaults
 
-- Web frontend: Svelte 5, TypeScript strict mode, SSG by default, client islands where needed, progressive enhancement, View Transition API, mobile-first responsive layouts, minimal JavaScript, accessibility, SEO.
-- Web backend: Cloudflare Workers + Hono (Bun tooling, Wrangler) or Rust (Tokio). No other web backend.
+- Web frontend: default Svelte 5 with TypeScript strict mode, SSG by default, client islands where needed, progressive enhancement, View Transition API, mobile-first responsive layouts, minimal JavaScript, accessibility, SEO. Vue and React remain selectable when the user chooses them or a requirement justifies them.
+- Web backend: default Rust (Tokio). Cloudflare Workers + Hono (Bun tooling, Wrangler), Bun, Zig, and Go remain selectable with a documented reason. No other web backend.
 - Database: SQLite and PostgreSQL. New projects start with SQLite behind an explicit interface.
 - Mobile: mobile-first PWA, or native Swift and Kotlin. No cross-platform framework.
 - Hosting: Cloudflare-first for web. Verify current pricing and limits before promising free hosting.

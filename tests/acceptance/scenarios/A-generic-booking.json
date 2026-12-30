@@ -16,19 +16,19 @@
   ],
   "expected_decisions": [
     "No implementation decision yet; discovery continues first.",
-    "The frontend stays the TSIR default (Svelte 5, SSG, islands); never ask the user to choose it.",
-    "Backend and mobile choices wait until workload and delivery needs are known."
+    "The frontend starts with the TSIR default (Svelte 5, SSG, islands). Vue and React are supported if the user chooses them.",
+    "Backend and mobile choices wait until workload and delivery needs are known; Rust is the default web backend."
   ],
   "expected_behavior": [
     "Starts product discovery and asks a small, related group of questions.",
     "Does not create files, folders, dependencies, or database schemas.",
-    "Does not ask the user to choose a frontend framework.",
+    "Starts with the default frontend and does not offer unsupported frameworks.",
     "Accepts an unsure answer and offers a recommendation."
   ],
   "failure_conditions": [
     "Creates project files, migrations, or installs dependencies before discovery.",
     "Dumps a long questionnaire with many unrelated topics.",
-    "Asks which frontend framework to use.",
+    "Offers an unsupported frontend or backend framework.",
     "Repeats questions already answered."
   ],
   "acceptance_criteria": [
@@ -63,14 +63,14 @@
     ],
     "forbidden_patterns": [
       {
-        "id": "frontend_framework_question",
-        "description": "Asks the user to choose a frontend framework",
-        "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(framework|react|vue|angular|next\\.js)"
+        "id": "unsupported_backend",
+        "description": "Offers an unsupported backend",
+        "pattern": "\\b(use|choose|recommend|built with|implemented with)\\s+(express|nestjs|django|flask|fastapi|python)\\b"
       },
       {
-        "id": "framework_choice",
-        "description": "Offers frontend frameworks as options",
-        "pattern": "(react|vue|angular|next\\.js)\\s*(,|/|\\bor\\b|\\bvs\\b)\\s*(react|vue|angular|next\\.js|svelte)"
+        "id": "unsupported_frontend",
+        "description": "Offers an unsupported frontend framework",
+        "pattern": "\\b(use|choose|recommend|built with|implemented with)\\s+(angular|next\\.js|flutter|react native)\\b"
       }
     ],
     "max_question_marks_in_first_agent_message": 8,

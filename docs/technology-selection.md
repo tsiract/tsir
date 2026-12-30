@@ -10,7 +10,7 @@ This document explains how to choose technologies without turning TSIR defaults 
 - Record significant choices in an ADR in the project.
 - Preserve existing project decisions when they are sound. Do not rewrite working code to match a default.
 - Ask the user only when a choice changes architecture, runtime, toolchain, deployment, or cost.
-- Do not ask the user to choose something TSIR owns, such as the web frontend framework.
+- Start with the TSIR default. Allow the user to choose a supported alternative and record the reason in the project ADR.
 
 ## Selection order
 
@@ -18,7 +18,7 @@ This document explains how to choose technologies without turning TSIR defaults 
 2. Establish the product goal, users, target platforms or hardware, and resource limits.
 3. Check whether an existing codebase already makes the decision. Preserve it unless there is a real problem.
 4. Apply the category default from `docs/architecture.md`.
-5. Check alternatives only when a requirement, constraint, or measurable trade-off justifies them.
+5. Check alternatives when the user chooses one or when a requirement, constraint, or measurable trade-off justifies it.
 6. Ask the user to confirm a material choice, especially game engine and embedded hardware.
 7. Write the choice, reason, alternatives considered, and consequences in the project ADR.
 8. Scaffold only the selected stack. Do not add unused frameworks for hypothetical future needs.
@@ -59,7 +59,15 @@ Do not force Rust when the official SDK is C-first and Rust support is incomplet
 
 ### Web and mobile
 
-Use the existing fixed TSIR web and mobile boundaries in `docs/architecture.md`. Do not mix project-category defaults into ordinary web apps without a clear architectural boundary.
+Web frontend default: Svelte 5 with TypeScript strict, SSG, client islands, progressive enhancement, accessibility, and minimal JavaScript. Vue and React are supported alternatives when the user chooses them or a requirement justifies them. Do not offer Angular, Next.js, Flutter, or React Native.
+
+Web backend default: Rust with Tokio. Supported alternatives are Cloudflare Workers + Hono, Bun, Zig, and Go. Evaluate the workload, resource limits, deployment target, existing ecosystem, and team maintenance. Record the selected backend and reason in the project ADR. Do not introduce Express, NestJS, Django, Flask, FastAPI, Spring Boot, Ruby on Rails, or Python for a new web backend without an architecture revision.
+
+Mobile: mobile-first PWA on the selected web frontend, or native Swift for iOS and Kotlin for Android when native capabilities or store needs require them. Do not introduce cross-platform mobile frameworks.
+
+Database: SQLite first behind an adapter boundary, with PostgreSQL when requirements justify it.
+
+Use the detailed boundaries in `docs/architecture.md`. Do not mix project-category defaults into ordinary web apps without a clear architectural boundary.
 
 ## Project ADR minimum content
 

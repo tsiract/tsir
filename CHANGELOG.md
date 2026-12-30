@@ -6,9 +6,18 @@ All notable changes to TSIR are recorded in this file. The format follows Keep a
 
 ### Added
 
+- `HOWTO.md` with install, update, uninstall, and usage examples, including the "Understand this {tsir-url} then create an Uber-like mobile app" prompt. Detailed install steps moved out of `README.md`.
+- Generated sample blueprints `blueprints/desktop-tauri-svelte/` and `blueprints/game-godot/`, each with a README disclaimer that says it is a sample and was not built, packaged, opened, run, or exported with the real toolchain.
+- Skills `frontend-vue-react` and `backend-web-alternatives` for the supported frontend and backend choices.
 - Phase 6 category-scoped evaluation coverage: `EV-15-phase6-rust-systems` and `EV-16-phase6-networking-go-default` cases, plus category-aware unsupported-technology checks. Go is accepted for networking and rejected for ordinary web backends; Tauri is rejected inside games and Bevy inside desktop apps.
 - Reference blueprints for the new categories: `blueprints/systems-rust-cli/` (Rust standard library duplicate-file CLI), `blueprints/networking-go-gateway/` (Go standard library API gateway with edge auth, bounded concurrency, timeouts, and graceful shutdown), and `blueprints/embedded-c-firmware/` (C11 portable firmware core with HAL boundary, host tests, and no hardware claim).
 - Deterministic blueprint presence checks for the three new references.
+
+### Changed
+
+- Web frontend: Svelte 5 remains the default; Vue and React are selectable with a documented reason.
+- Web backend: Rust with Tokio is the default; Cloudflare Workers + Hono, Bun, Zig, and Go are selectable with a documented reason. Go is no longer rejected for a web backend.
+- Updated README, architecture, technology selection, project creation, skills, checklists, acceptance scenarios, and the evaluation rules to match the new choices. Static checks now total 27, including the two sample blueprints.
 
 ### Fixed
 

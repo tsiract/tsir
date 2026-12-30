@@ -15,7 +15,8 @@ Use only the checklist that matches the current work.
 - [ ] Expected usage, peak traffic, and performance needs are clear.
 - [ ] Mobile delivery was decided: PWA, native, or both, with a reason.
 - [ ] Hosting budget and free-tier expectations are clear.
-- [ ] Web backend was selected from the two supported options with a reason, where applicable.
+- [ ] Web frontend choice is clear: Svelte 5 default or user-selected Vue or React.
+- [ ] Web backend was selected from Rust (default), Cloudflare Workers + Hono, Bun, Zig, or Go with a reason, where applicable.
 - [ ] Database strategy is decided: SQLite first, existing database kept, or migration planned, where applicable.
 - [ ] Networking language decision is explicit: Go default or Rust alternative, recorded in an ADR.
 - [ ] Desktop app is separate from a website; Tauri 2 default or a documented alternative is selected.
@@ -104,7 +105,7 @@ Use only the checklist that matches the current work.
 - [ ] Every referenced document exists.
 - [ ] No removed skill is referenced.
 - [ ] No conflicting technology rules remain between skills, docs, and ADRs.
-- [ ] No unsupported web backend, frontend, or mobile framework is recommended.
+- [ ] No unsupported web backend, frontend, or mobile framework is recommended. Supported web frontends are Svelte 5, Vue, and React; supported web backends are Rust, Cloudflare Workers + Hono, Bun, Zig, and Go.
 - [ ] Game skills stay engine-specific; embedded skills stay hardware-aware.
 - [ ] Shared rules live in `reference/` or `docs/architecture.md` instead of being repeated.
 - [ ] `make test` and `make check-docs` pass.

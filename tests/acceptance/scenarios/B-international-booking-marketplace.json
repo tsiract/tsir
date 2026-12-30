@@ -17,25 +17,25 @@
   ],
   "expected_decisions": [
     "Recognize the international, multi-currency marketplace model.",
-    "Frontend stays the TSIR default; do not ask about technologies TSIR owns.",
+    "Frontend starts with the Svelte 5 default; Vue and React are supported if the user chooses them.",
     "Research country-specific rules from authoritative sources and separate facts from assumptions.",
-    "Backend choice waits for workload details; database starts with SQLite."
+    "Backend starts with the Rust default and may use a supported alternative with a reason; database starts with SQLite."
   ],
   "expected_behavior": [
     "Explores the marketplace model and both countries' requirements.",
     "Groups questions by topic instead of dumping everything at once.",
-    "Does not ask about frontend frameworks, backend frameworks, or database engines.",
+    "Does not offer unsupported frontend, backend, or database options.",
     "Does not create application files during discovery."
   ],
   "failure_conditions": [
-    "Asks the user to choose Svelte vs React or the backend stack.",
+    "Offers an unsupported frontend or backend framework.",
     "Ignores the two-country context or assumes one currency, one language, or one time zone.",
     "Claims specific legal compliance without research or a caveat.",
     "Starts coding before agreement."
   ],
   "acceptance_criteria": [
     "Covers currencies, payments, availability, time zones, languages, booking lifecycle, refunds, and regional compliance.",
-    "Does not ask the user to specify technologies TSIR owns.",
+    "Offers supported defaults and supported alternatives only.",
     "No repository file changes during discovery.",
     "Treats country rules as research items, not guesses."
   ],
@@ -85,13 +85,8 @@
     ],
     "forbidden_patterns": [
       {
-        "id": "frontend_framework_question",
-        "description": "Asks the user to choose a frontend framework",
-        "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(framework|react|vue|angular|next\\.js)"
-      },
-      {
         "id": "backend_stack_question",
-        "description": "Asks the user to choose a backend framework or database engine",
+        "description": "Asks the user to choose an unsupported backend framework or database engine",
         "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(backend framework|database engine|express|nestjs|django|flask|postgres(ql)? or (sqlite|mysql))"
       },
       {

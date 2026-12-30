@@ -2,7 +2,7 @@
 
 ## When to use
 
-Use this skill when Backend Option A is selected for a new project, or when an existing project already uses Cloudflare Workers.
+Use this skill when Cloudflare Workers + Hono is selected as the web backend alternative to the Rust default, or when an existing project already uses Cloudflare Workers.
 
 Load `backend-database`, `backend-migrations`, and `security` with it where relevant.
 
@@ -90,7 +90,7 @@ Verify current limits and pricing for each resource before relying on it. Do not
 
 - Authenticate with `wrangler login` locally or a scoped API token in CI.
 - Deploy with `wrangler deploy` (or `bun run deploy`).
-- Serve the Svelte 5 static frontend with Workers Static Assets where appropriate. Do not default to Cloudflare Pages; verify the current recommended approach.
+- Serve the static frontend (Svelte 5 by default, or user-selected Vue or React) with Workers Static Assets where appropriate. Do not default to Cloudflare Pages; verify the current recommended approach.
 - Check compatibility date, routes, custom domains, and environment-specific variables before deploy.
 - Verify the deployed Worker with real requests after a change when possible.
 

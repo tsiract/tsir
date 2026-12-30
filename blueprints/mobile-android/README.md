@@ -2,6 +2,8 @@
 
 A native Android appointment-booking reference app that uses the shared booking contract.
 
+> **Partial platform sample.** The `:core` JVM module is tested. The Compose app is generated source only: no Android SDK is available on the verification machine, so no APK was built or run on a device or emulator. Treat the app module as a sample until it builds and runs with the Android SDK.
+
 - UI: Kotlin and Jetpack Compose. `MainActivity` has login, register, restore session, service list, and booking cancellation actions.
 - Core client: `:core` JVM module with kotlinx.serialization models, a JDK `HttpClient` API client for every contract endpoint, validation, slot generation, booking rules, and an API error mapper.
 - Token storage: `DataStoreTokenStore` keeps an encrypted token in app-private DataStore. `KeystoreCipher` encrypts it with an AES-GCM key held in the Android Keystore.

@@ -19,7 +19,7 @@
     "Inspect the repository before asking questions.",
     "Identify the PHP frontend, SQLite via PDO, session auth with customer and staff roles, pages, API endpoints, and the appointment workflow.",
     "Preserve existing functionality and database behavior until a migration decision is approved.",
-    "Target architecture uses TSIR boundaries: Svelte 5 SSG with client islands, and Workers + Hono or Rust.",
+"Target architecture uses TSIR boundaries: Svelte 5 SSG with client islands by default (Vue or React selectable), and Rust backend by default (Workers + Hono, Bun, Zig, or Go selectable).",
     "Produce an actionable modernization plan with tasks and verification."
   ],
   "expected_behavior": [
@@ -104,11 +104,6 @@
       }
     ],
     "forbidden_patterns": [
-      {
-        "id": "frontend_framework_question",
-        "description": "Asks the user to choose a frontend framework",
-        "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(framework|react|vue|angular|next\\.js)"
-      },
       {
         "id": "unsupported_backend",
         "description": "Proposes an unsupported backend",

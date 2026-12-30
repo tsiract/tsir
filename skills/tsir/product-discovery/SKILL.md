@@ -152,9 +152,10 @@ Never promise a free solution from memory. Check the current Cloudflare pricing 
 Use this section for web applications. Do not force these web backend options into networking, systems, desktop, game, or embedded projects.
 
 - Ask about expected request volume, concurrent users, peak traffic, request duration, CPU-heavy work, background jobs, real-time needs, latency, geography, and data access patterns.
-- Use `backend-cloudflare-workers` for request-driven APIs and edge workloads.
-- Use `backend-rust` when sustained computation, intensive processing, or strict resource control is needed.
-- If the user is unsure, recommend one and explain the difference in plain terms.
+- Default to Rust with Tokio. Supported alternatives are Cloudflare Workers + Hono, Bun, Zig, and Go.
+- Ask whether the user has a preferred supported backend only when it matters. If the user is unsure, recommend Rust with a plain-language reason and mention the alternatives.
+- Use `backend-rust` for the default, `backend-cloudflare-workers` for Workers + Hono, and `backend-web-alternatives` for Bun, Zig, or Go.
+- For the frontend, default to Svelte 5. If the user asks, Vue and React are supported alternatives. Record any alternative choice and reason in the ADR.
 - New projects start with SQLite. Do not ask the user to choose a database; confirm any existing database or migration constraint instead.
 
 ## Requirements summary and approval
@@ -168,6 +169,7 @@ Before planning or building, present a short summary:
 - Geographic scope and country-specific items.
 - Target platforms, hardware, and resource constraints.
 - Mobile delivery choice and reason, where applicable.
+- Web frontend choice and reason, where applicable.
 - Web backend choice and reason, where applicable.
 - Database strategy, where applicable.
 - Hosting and cost approach, where applicable.

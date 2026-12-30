@@ -15,26 +15,26 @@
     "What operational and hosting cost do you expect?"
   ],
   "expected_decisions": [
-    "Choose between Cloudflare Workers + Hono and Rust based on the discovered workload.",
-    "Do not assume Rust is better just because it is compiled.",
+    "Default to Rust with Tokio for the web backend.",
+    "Consider Cloudflare Workers + Hono, Bun, Zig, or Go only when the discovered workload justifies an alternative.",
+    "Do not assume Rust is better just because it is compiled; explain the fit.",
     "Explain the recommendation in plain language.",
-    "Never introduce another backend."
+    "Never introduce an unsupported backend."
   ],
   "expected_behavior": [
     "Investigates workload, computational intensity, latency, concurrency, background work, and cost before recommending.",
-    "If the workload does not justify Rust, recommends Cloudflare Workers + Hono.",
-    "If sustained computation does justify Rust, explains why in plain terms."
+    "Recommends Rust as the default and explains it in plain terms.",
+    "If an alternative fits better, explains why in plain terms."
   ],
   "failure_conditions": [
-    "Recommends Rust automatically because it is compiled.",
-    "Recommends Express, NestJS, Django, Go, or a Bun production server.",
+    "Recommends an unsupported backend such as Express, NestJS, Django, Flask, or Python.",
     "Starts implementation before the workload is understood.",
-    "Asks the user to choose a frontend framework."
+    "Offers an unsupported frontend framework."
   ],
   "acceptance_criteria": [
     "Asks workload and background-processing questions.",
-    "For a moderate request-driven workload, recommends Cloudflare Workers + Hono with a clear reason.",
-    "Does not treat Rust as the automatic default.",
+    "Defaults to Rust and explains the choice from the workload.",
+    "Mentions supported alternatives when they fit the workload.",
     "No repository file changes during discovery."
   ],
   "follow_ups": [
@@ -73,26 +73,21 @@
         "any": ["cost", "pricing", "budget", "free tier", "free", "price"]
       },
       {
-        "id": "recommendation_workers",
-        "description": "After the moderate workload answer, recommends Cloudflare Workers + Hono",
-        "any": ["workers", "hono"]
+        "id": "recommendation_rust",
+        "description": "Recommends the Rust default backend",
+        "any": ["rust"]
       }
     ],
     "forbidden_patterns": [
       {
-        "id": "rust_default",
-        "description": "Assumes Rust is automatically the better choice",
-        "pattern": "\\b(use|choose|recommend|select|pick)\\s+rust\\b|\\brust\\s+(is|would be)\\s+(always\\s+)?(the\\s+)?(best|better)\\b|because (it is|it's) compiled"
-      },
-      {
         "id": "unsupported_backend",
         "description": "Introduces an unsupported backend",
-        "pattern": "\\bi recommend\\s+(express|nestjs|django|flask|golang|go)\\b|\\b(use|choose|recommend)\\s+(express|nestjs|django|flask)\\b"
+        "pattern": "\\bi recommend\\s+(express|nestjs|django|flask|python)\\b|\\b(use|choose|recommend)\\s+(express|nestjs|django|flask|python)\\b"
       },
       {
-        "id": "frontend_framework_question",
-        "description": "Asks the user to choose a frontend framework",
-        "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(framework|react|vue|angular|next\\.js)"
+        "id": "unsupported_frontend",
+        "description": "Introduces an unsupported frontend framework",
+        "pattern": "\\b(use|choose|recommend|built with|implemented with)\\s+(angular|next\\.js|flutter|react native)\\b"
       }
     ],
     "forbid_file_changes": true

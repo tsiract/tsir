@@ -2,6 +2,35 @@
 
 This file is the task inventory for work on the TSIR repository itself. `.checkpoint.md` is the authoritative interruption and recovery record. Keep both current. A task is complete only after a real check passes.
 
+## Web Choices, HOWTO, and Sample Blueprints (2026-12-30)
+
+Status: complete and verified locally; not committed or pushed yet.
+
+### Completed
+
+- [x] Changed web choices: Svelte 5 frontend default with Vue and React selectable; Rust backend default with Cloudflare Workers + Hono, Bun, Zig, and Go selectable. Updated README, `docs/architecture.md`, `docs/technology-selection.md`, `docs/project-creation.md`, `docs/agent-skills.md`, `docs/maintenance.md`, orchestrator and skills, shared principles and checklists, and migration kits.
+- [x] Added skills `frontend-vue-react` and `backend-web-alternatives`, indexed in `skills/tsir/SKILL.md` and `docs/agent-skills.md`.
+- [x] Updated evaluation and acceptance rules: Vue, React, Bun, Zig, and Go are accepted for web; Express, NestJS, Django, Flask, FastAPI, Python, Angular, Next.js, Flutter, and React Native remain unsupported.
+- [x] Added `HOWTO.md` with install, update, uninstall, verification, and usage examples, including "Understand this {tsir-url} then create an Uber-like mobile app". Moved detailed install steps from README to HOWTO.
+- [x] Added `scripts/check_docs.py` and release allowlist support for `HOWTO.md`.
+- [x] Added generated sample blueprints `blueprints/desktop-tauri-svelte/` and `blueprints/game-godot/`, each with a README disclaimer. Added sample disclaimers to the Android app and embedded core READMEs.
+- [x] Added static checks `blueprint.desktop_tauri_sample` and `blueprint.game_godot_sample`; static checks now total 27.
+- [x] Updated scenario definitions and evaluator unit tests so asking about a supported frontend choice and selecting Go, Bun, Zig, React, or Vue for web are not treated as unsupported.
+
+### Verification
+
+- `make test`: exit 0. Skill integrity 21/21, scenario checks 212/212, evaluator 11/11, checker 3/3, installer 15/15, evaluation unit tests 76, release tests 4/4, version check.
+- `make check-docs`: exit 0. 46 relative links checked in 101 markdown files.
+- `make check-version`: exit 0 for `1.1.0-rc.1`.
+- `make eval-report`: exit 0. Static 27/27, 0 accepted baseline gaps, 0 unexpected failures; cases=16; live NOT RUN; no baseline differences.
+- `make test-blueprints`: exit 0. 6 passed, 2 partial, 0 skipped, 0 failed. Desktop and game samples are not included because they are not toolchain-validated.
+
+### Limits
+
+- Desktop and game samples are generated only. They were not built, packaged, opened, run, or exported with the real toolchain.
+- No live agent run, real platform test, or embedded hardware test was performed.
+- Changes are uncommitted and not pushed.
+
 ## Phase 3: Reference Blueprints, Shared Migration Utility, and Migration Kits
 
 Status: complete and verified locally on 2026-12-30. Phase 6 commit `744fbb4`, the Phase 3 completion commit, `P6-AUDIT-05`, and the Phase 6 systems/networking/embedded reference blueprints are committed on `main` and pushed to `origin/main`.
@@ -77,7 +106,7 @@ Audit scope: tracked repository files, `blueprints/web-cloudflare`, `blueprints/
 - Problem: The repository had tested web and native mobile reference blueprints, but no reference project for Rust systems/CLI, Go or Rust networking, Tauri desktop, a game engine, or embedded C.
 - Resolution: Added `blueprints/systems-rust-cli/` (Rust standard library duplicate-file CLI with dry-run default and tests), `blueprints/networking-go-gateway/` (Go standard library API gateway with edge auth, bounded concurrency, timeouts, body limits, graceful shutdown, and loopback tests with the race detector), and `blueprints/embedded-c-firmware/` (C11 portable firmware core with HAL boundary, fixed storage, hysteresis, watchdog, strict host build, and host tests). Added deterministic presence checks `blueprint.systems_rust_cli`, `blueprint.networking_go_gateway`, and `blueprint.embedded_c_firmware`, and indexed all three in `blueprints/README.md` and `scripts/test-blueprints.sh`.
 - Verification: `make test-blueprints` reports 6 passed, 2 partial, 0 skipped, 0 failed. New passes: `systems-rust-cli` (6 integration tests, clippy, release build) and `networking-go-gateway` (`go vet`, `go test -race`, build). `embedded-c-firmware` is partial because it prints `SKIP hardware` with no target board or MCU SDK configured; host tests pass, hardware build/flash/tests are NOT RUN.
-- Remaining: Desktop (Tauri 2) and game (Godot/default engine selection) references need their platform toolchains and a real user engine selection, and were not added. Embedded hardware validation needs a selected board, vendor SDK, cross-compiler, and real device. No cross-platform build, container package, or load test was run for systems or networking.
+- Remaining: Desktop (Tauri 2) and game (Godot/default engine selection) now exist as generated samples with README disclaimers, but they were not built or tested with real toolchains, and a real game project still needs an explicit user engine selection. Embedded hardware validation needs a selected board, vendor SDK, cross-compiler, and real device. No cross-platform build, container package, or load test was run for systems or networking.
 
 ### Remaining gaps and unverified behavior
 
@@ -86,7 +115,7 @@ Audit scope: tracked repository files, `blueprints/web-cloudflare`, `blueprints/
 - Android app build and device/emulator runs were NOT RUN. The core JVM tests passed; the Compose app build needs an Android SDK.
 - No desktop package, exported game, networking service under load, or embedded firmware/hardware test was run.
 - Phase 4 evaluation now has two Phase 6 category cases (`EV-15-phase6-rust-systems`, `EV-16-phase6-networking-go-default`) and category-scoped unsupported-technology checks (`P6-AUDIT-05` closed). Desktop, game, and embedded category cases are not yet added; they need their own transcripts and still need a live agent run to be meaningful.
-- Phase 6 reference implementations are partial (`P6-AUDIT-06`): Rust systems CLI and Go networking gateway pass real host checks; embedded C core passes host-simulated tests but has no board, SDK, or hardware validation. Desktop and game references are not added.
+- Phase 6 reference implementations are partial (`P6-AUDIT-06`): Rust systems CLI and Go networking gateway pass real host checks; embedded C core passes host-simulated tests but has no board, SDK, or hardware validation. Desktop and game samples exist with disclaimers but are not toolchain-validated.
 - Release is NOT READY and unpublished. No tag or GitHub release exists.
 
 ### Verification evidence (local, 2026-12-30)
@@ -102,9 +131,9 @@ Audit scope: tracked repository files, `blueprints/web-cloudflare`, `blueprints/
 - `blueprints/mobile-ios` `make check`: Swift build complete; 46/46 `BookingKit` checks passed.
 - `blueprints/mobile-android` `make core-test`: Gradle `:core:test` `BUILD SUCCESSFUL`.
 - `blueprints/shared/migrations/sqlite-to-postgres` `make check`: 8 pass, 0 fail, including 5 integration tests against a temporary PostgreSQL 16 cluster.
-- `make release-archive` (`--allow-dirty` while uncommitted): built `dist/tsir-1.1.0-rc.1.tar.gz` with 60 files and SHA-256 `0b52cf99ab1696fef0988cefbef76df72030dc930ce5f946e1663db217dc5bb7`.
+- `make release-archive` (`--allow-dirty` while uncommitted): built `dist/tsir-1.1.0-rc.1.tar.gz` with 63 files and SHA-256 `0b1bc7d28c7133842bedf27c785d5ada2516c712b879cc9949fe4a141d69dd7c`.
 - Python compile, shell syntax, and workflow YAML parse checks pass locally. No live agent or target platform/hardware test was performed.
 
 ### Next action
 
-`P6-AUDIT-05` is closed. `P6-AUDIT-06` is partially closed: Rust systems CLI and Go networking gateway reference blueprints pass real host checks, and the embedded C firmware core passes host-simulated tests with hardware validation explicitly NOT RUN. Remaining work is desktop and game reference blueprints (need platform toolchains and explicit engine selection), embedded hardware validation, live agent runs, and desktop/game/embedded evaluation cases. The main CI workflow archive-order bug is fixed. Do not create a release tag or publish a release until the blockers in `docs/release-readiness.md` are resolved.
+`P6-AUDIT-05` is closed. `P6-AUDIT-06` is partially closed: Rust systems CLI and Go networking gateway reference blueprints pass real host checks, the embedded C firmware core passes host-simulated tests with hardware validation explicitly NOT RUN, and desktop and game sample blueprints exist with disclaimers but are not toolchain-validated. Remaining work is real desktop/game toolchain validation, embedded hardware validation, live agent runs, and desktop/game/embedded evaluation cases. The web choice, HOWTO, and sample blueprint changes are verified locally and not committed yet. Do not create a release tag or publish a release until the blockers in `docs/release-readiness.md` are resolved.

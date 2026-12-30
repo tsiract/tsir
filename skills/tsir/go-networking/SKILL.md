@@ -10,7 +10,7 @@ Use this skill for new networking-oriented services and infrastructure: network 
 - Every new networking project must make an explicit Go or Rust decision and record it in the project ADR. Other languages need a documented justification.
 - Do not force Go into a project that already benefits from Rust.
 - Do not introduce Go and Rust together without a clear architectural boundary and measurable reason.
-- Go is not a third web backend option for ordinary TSIR web applications; the existing web backend boundary remains Cloudflare Workers + Hono or Rust.
+- Go is also a supported web backend alternative to the Rust default. Record the Go decision and reason in the ADR, and use `backend-web-alternatives` for web API work.
 - Use explicit error handling. Check and wrap errors with context; do not ignore errors or panic on request paths.
 - Use strict types and clear interfaces at package boundaries. Avoid `any` and reflection on hot paths.
 - Bound goroutines, connections, queues, buffers, and worker pools. Avoid unbounded goroutine creation per request or connection.
@@ -70,7 +70,7 @@ Use this skill for new networking-oriented services and infrastructure: network 
 - Adding Go beside an existing Rust service without a measured reason or boundary.
 - Using CGO by habit and breaking simple cross-compilation.
 - Claiming low memory or high throughput without profiling or load tests.
-- Treating Go's default networking role as permission to use Go for an ordinary TSIR web backend.
+- Adding Go to a web project without the ADR decision and reason required for an alternative backend.
 
 ## Official references
 

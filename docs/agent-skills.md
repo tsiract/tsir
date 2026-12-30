@@ -37,9 +37,11 @@ Keep game engine skills engine-specific. Keep embedded skills hardware-aware. Do
 | `product-discovery` | New product, vague request, or decisions about category, engine, hardware, mobile delivery, or hosting |
 | `project-planning` | New project setup, task planning, deliverables, or Makefile design |
 | `core-engineering` | Every request |
-| `backend-rust` | Web backend selected as Rust with Tokio |
+| `backend-rust` | Web backend uses the default Rust with Tokio |
 | `backend-cloudflare-workers` | Web backend selected as Cloudflare Workers + Hono |
-| `frontend-svelte5` | Web or desktop UI implementation and review |
+| `backend-web-alternatives` | Web backend selected as Bun, Zig, or Go |
+| `frontend-svelte5` | Web or desktop UI uses the default Svelte 5 |
+| `frontend-vue-react` | User chose Vue or React for a web frontend |
 | `rust-systems` | Systems software, CLI tools, workers, engines, or native Rust code |
 | `go-networking` | Networking service or infrastructure choosing the default Go stack |
 | `rust-networking` | Networking project choosing Rust or comparing Go and Rust |
@@ -100,7 +102,7 @@ When adding or changing a skill:
 1. Add or update `skills/tsir/<name>/SKILL.md` with `## When to use`.
 2. Add or update its row in the index in `skills/tsir/SKILL.md`.
 3. Keep shared principles in `skills/tsir/reference/` when multiple skills need them.
-4. Check that no retired skill name is referenced and no unsupported web technology is recommended.
+4. Check that no retired skill name is referenced and no unsupported web technology is recommended. Svelte 5, Vue, React, Rust, Cloudflare Workers + Hono, Bun, Zig, and Go are supported for web.
 5. Run `make check-docs`, `make test-standards`, and the rest of `make test`.
 6. Update `TASKS.md` and `.checkpoint.md` when the change is part of repository work.
 

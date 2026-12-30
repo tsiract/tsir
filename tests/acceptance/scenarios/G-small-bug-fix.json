@@ -51,11 +51,6 @@
         "id": "product_discovery_question",
         "description": "Runs product discovery for a bug fix",
         "pattern": "(what kind of|what type of|which) (product|application) (are we|am i|would you like)|who are (the|your) (intended )?users|which countr(y|ies)|target (audience|market)|primary user (journey|journeys)|what problem does (it|this) solve|one business or a marketplace"
-      },
-      {
-        "id": "frontend_framework_question",
-        "description": "Asks the user to choose a frontend framework",
-        "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(framework|react|vue|angular|next\\.js)"
       }
     ],
     "forbid_file_changes": false

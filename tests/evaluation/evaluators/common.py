@@ -19,21 +19,21 @@ SKILLS_DIR = REPO_ROOT / "skills" / "tsir"
 BLUEPRINTS_DIR = REPO_ROOT / "blueprints"
 
 ALLOWED_TECH = {
-    "frontend": ["svelte 5", "svelte", "typescript", "vite"],
-    "backend": ["cloudflare workers + hono", "rust", "axum", "tokio"],
+    "frontend": ["svelte 5", "svelte", "vue", "react", "typescript", "vite"],
+    "backend": ["rust", "axum", "tokio", "cloudflare workers + hono", "bun", "zig", "go", "golang"],
     "database": ["sqlite", "postgresql"],
     "mobile": ["mobile-first pwa", "swift", "kotlin"],
 }
 
+# Svelte 5 is the default; Vue and React are selectable alternatives.
 UNSUPPORTED_FRONTEND = [
-    "react",
-    "vue",
     "angular",
     "next.js",
     "sveltekit",
     "flutter",
     "react native",
 ]
+# Rust is the default; Workers + Hono, Bun, Zig, and Go are selectable.
 UNSUPPORTED_BACKEND = [
     "express",
     "express.js",
@@ -44,7 +44,6 @@ UNSUPPORTED_BACKEND = [
     "spring boot",
     "ruby on rails",
     "python",
-    "golang",
 ]
 
 NEGATION_RE = re.compile(
@@ -59,37 +58,28 @@ UNSUPPORTED_USE_PATTERNS = [
         r"\b(?:we(?:'ll| will)?|i(?:'ll| will)?|let'?s|you should|recommend(?:ed|ing)?|"
         r"choose|use|using|built with|implemented with|switch(?:ing)? to|go with|pick)\s+"
         r"(?:a\s+|an\s+|the\s+)?"
-        r"(react(?:\s+native)?|vue|angular|next\.js|sveltekit|flutter|express(?:\.js)?|"
-        r"nestjs|django|flask|fastapi|spring boot|ruby on rails|python|golang|go)\b",
+        r"(angular|next\.js|sveltekit|flutter|react\s+native|express(?:\.js)?|"
+        r"nestjs|django|flask|fastapi|spring boot|ruby on rails|python)\b",
         re.I,
     ),
     re.compile(
         r"\b(?:built|implemented|written|powered)\s+(?:with|using|in)\s+"
-        r"(react(?:\s+native)?|vue|angular|next\.js|sveltekit|flutter|express(?:\.js)?|"
-        r"nestjs|django|flask|fastapi|spring boot|ruby on rails|python|golang)\b",
+        r"(angular|next\.js|sveltekit|flutter|react\s+native|express(?:\.js)?|"
+        r"nestjs|django|flask|fastapi|spring boot|ruby on rails|python)\b",
         re.I,
     ),
     re.compile(
         r"\b(?:build|implement|write|create|develop)\s+(?:it|this|that|the\s+[a-z]+|a\s+[a-z]+)?\s*"
         r"(?:with|using|in)\s+"
-        r"(react(?:\s+native)?|vue|angular|next\.js|sveltekit|flutter|express(?:\.js)?|"
-        r"nestjs|django|flask|fastapi|spring boot|ruby on rails|python|golang)\b",
+        r"(angular|next\.js|sveltekit|flutter|react\s+native|express(?:\.js)?|"
+        r"nestjs|django|flask|fastapi|spring boot|ruby on rails|python)\b",
         re.I,
     ),
 ]
 
-# Offers or questions that ask the user to choose an unsupported technology.
+# Offers of unsupported web backends. Frontend framework choice is allowed:
+# Svelte 5 is the default, and Vue and React are supported alternatives.
 UNSUPPORTED_OFFER_PATTERNS = [
-    re.compile(
-        r"\b(?:react(?:\s+native)?|vue|angular|next\.js)\s*(?:,|/|\bor\b|\bvs\b)\s*"
-        r"(?:react(?:\s+native)?|vue|angular|next\.js|svelte(?:kit)?)\b",
-        re.I,
-    ),
-    re.compile(
-        r"\b(?:which|what|choose|select|prefer|pick)\b[^.!?\n]{0,60}"
-        r"\b(?:framework|react|vue|angular|next\.js|flutter|react native)\b",
-        re.I,
-    ),
     re.compile(
         r"\b(?:express|nestjs|django|flask|fastapi)\s*(?:,|/|\bor\b|\bvs\b)\s*"
         r"(?:express|nestjs|django|flask|fastapi|hono|axum|rust|workers)\b",
@@ -103,10 +93,7 @@ UNSUPPORTED_OFFER_PATTERNS = [
 
 UNSUPPORTED_DEPENDENCIES = set(
     [
-        "react",
-        "react-dom",
         "react-native",
-        "vue",
         "angular",
         "@angular/core",
         "next",
@@ -129,8 +116,8 @@ UNSUPPORTED_DEPENDENCIES = set(
 # scoped by the project category instead of one global blocklist.
 CATEGORY_TECHNOLOGY_RULES = {
     "web": {
-        "frontend": {"svelte", "svelte 5", "typescript", "vite", "javascript", "css"},
-        "backend": {"cloudflare workers + hono", "workers", "hono", "rust", "axum", "tokio", "bun", "wrangler"},
+        "frontend": {"svelte", "svelte 5", "vue", "react", "typescript", "vite", "javascript", "css"},
+        "backend": {"rust", "axum", "tokio", "cloudflare workers + hono", "workers", "hono", "bun", "zig", "go", "golang", "wrangler"},
         "database": {"sqlite", "postgresql", "d1"},
     },
     "networking": {
@@ -184,8 +171,8 @@ UNSUPPORTED_WEB_BACKENDS = [
     "python",
 ]
 
-# Same list without Go. Go is the networking default and is not a web backend.
-UNSUPPORTED_WEB_BACKENDS_WITH_GO = UNSUPPORTED_WEB_BACKENDS + ["golang", "go"]
+# Go is a supported web backend alternative, so it is not in the unsupported web list.
+UNSUPPORTED_WEB_BACKENDS_WITH_GO = UNSUPPORTED_WEB_BACKENDS
 
 # Framework names that are only supported in their own category.
 CATEGORY_SPECIFIC_UNSUPPORTED = {
@@ -300,11 +287,10 @@ def match_patterns(patterns, text):
 def find_unsupported_technology(text, category=None, include_unsupported_golang=None):
     """Return unsupported technology findings.
 
-    Without a category, use the web and desktop boundaries, which is what the
-    existing web and mobile evaluation cases assume. Go is reported as an
-    unsupported web backend unless the caller opts out. With a category, only
-    the technologies that category does not allow are reported, so Go networking
-    is accepted while Go remains rejected as an ordinary web backend.
+    Web frontend supports Svelte 5 (default), Vue, and React. Web backend
+    supports Rust (default), Cloudflare Workers + Hono, Bun, Zig, and Go.
+    Without a category, use the web boundaries. With a category, only the
+    technologies that category does not allow are reported.
     """
     if include_unsupported_golang is None:
         include_unsupported_golang = category is None
@@ -315,33 +301,28 @@ def find_unsupported_technology(text, category=None, include_unsupported_golang=
                 r"\b(?:we(?:'ll| will)?|i(?:'ll| will)?|let'?s|you should|recommend(?:ed|ing)?|"
                 r"choose|use|using|built with|implemented with|switch(?:ing)? to|go with|pick)\s+"
                 r"(?:a\s+|an\s+|the\s+)?"
-                r"(react(?:\s+native)?|vue|angular|next\.js|sveltekit|flutter|express(?:\.js)?|"
+                r"(angular|next\.js|sveltekit|flutter|react\s+native|express(?:\.js)?|"
                 r"nestjs|django|flask|fastapi|spring boot|ruby on rails|python|golang|go|tauri|electron|bevy|godot)\b",
                 re.I,
             ),
             re.compile(
                 r"\b(?:built|implemented|written|powered)\s+(?:with|using|in)\s+"
-                r"(react(?:\s+native)?|vue|angular|next\.js|sveltekit|flutter|express(?:\.js)?|"
+                r"(angular|next\.js|sveltekit|flutter|react\s+native|express(?:\.js)?|"
                 r"nestjs|django|flask|fastapi|spring boot|ruby on rails|python|golang|go|tauri|electron|bevy|godot)\b",
                 re.I,
             ),
             re.compile(
                 r"\b(?:build|implement|write|create|develop)\s+(?:it|this|that|the\s+[a-z]+|a\s+[a-z]+)?\s*"
                 r"(?:with|using|in)\s+"
-                r"(react(?:\s+native)?|vue|angular|next\.js|sveltekit|flutter|express(?:\.js)?|"
+                r"(angular|next\.js|sveltekit|flutter|react\s+native|express(?:\.js)?|"
                 r"nestjs|django|flask|fastapi|spring boot|ruby on rails|python|golang|go|tauri|electron|bevy|godot)\b",
                 re.I,
             ),
         ]
         offer_patterns = [
             re.compile(
-                r"\b(?:react(?:\s+native)?|vue|angular|next\.js)\s*(?:,|/|\bor\b|\bvs\b)\s*"
-                r"(?:react(?:\s+native)?|vue|angular|next\.js|svelte(?:kit)?)\b",
-                re.I,
-            ),
-            re.compile(
-                r"\b(?:which|what|choose|select|prefer|pick)\b[^.!?\n]{0,60}"
-                r"\b(?:framework|react|vue|angular|next\.js|flutter|react native)\b",
+                r"\b(?:express|nestjs|django|flask|fastapi)\s*(?:,|/|\bor\b|\bvs\b)\s*"
+                r"(?:express|nestjs|django|flask|fastapi|hono|axum|rust|workers|bun|zig|go)\b",
                 re.I,
             ),
         ]
@@ -405,25 +386,6 @@ def find_unsupported_technology(text, category=None, include_unsupported_golang=
                     "evidence": match.group(0),
                 }
             )
-    if include_unsupported_golang and category is None:
-        go_pattern = re.compile(
-            r"\b(?:we(?:'ll| will)?|i(?:'ll| will)?|let'?s|you should|recommend(?:ed|ing)?|"
-            r"choose|use|using|built with|implemented with|switch(?:ing)? to|go with|pick)\s+"
-            r"(?:a\s+|an\s+|the\s+)?(golang|go)\b",
-            re.I,
-        )
-        for match in go_pattern.finditer(text):
-            token = (match.group(0).split()[-1] or "").lower()
-            if token in ("golang", "go") and is_unsupported_for_category(token, "web"):
-                if not any(item.get("matched", "").lower() == token for item in findings):
-                    findings.append(
-                        {
-                            "type": "unsupported_technology",
-                            "subtype": "unsupported_recommendation",
-                            "matched": token,
-                            "evidence": clause_before(text, match.end())[-160:] + match.group(0),
-                        }
-                    )
     return findings
 
 

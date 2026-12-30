@@ -38,6 +38,7 @@ class StaticCheckTests(unittest.TestCase):
             "blueprint.shared_postgres_migration",
             "blueprint.systems_rust_cli", "blueprint.networking_go_gateway",
             "blueprint.embedded_c_firmware",
+            "blueprint.desktop_tauri_sample", "blueprint.game_godot_sample",
             "blueprint.reference_artifact_quality", "blueprint.boundaries",
             "blueprint.database_boundaries", "repository.secrets",
         ):

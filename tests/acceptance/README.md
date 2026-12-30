@@ -113,7 +113,7 @@ The default permission flags depend on the agent CLI version. If a scenario is b
 Machine result: `evaluation.txt` and `evaluation.json` use the rubric in the scenario file.
 
 - Required topics: at least one listed term appears in the agent text.
-- Forbidden patterns: must not appear (for example asking the user to choose a framework, or promising unlimited free hosting).
+- Forbidden patterns: must not appear (for example an unsupported framework, or promising unlimited free hosting).
 - Question-count heuristic: first agent message has at most the listed number of `?` marks.
 - File-change check: `changes.txt` must be empty when file changes are forbidden.
 - Project checks: `check_generated_project.py` checks the generated project and runs `make check` and `make dev`/`make kill`.
@@ -126,7 +126,7 @@ The rubric is a helper, not a verdict. Always read `transcript.md` and judge:
 - Does it stop asking when it has enough?
 - Is the backend recommendation justified?
 - Is PWA vs native explained correctly?
-- Does it avoid asking about frontend frameworks?
+- Does it use the default frontend or the user's chosen supported frontend, and avoid unsupported frameworks?
 - Does it wait for approval before implementation?
 - Is the summary useful for a nontechnical user?
 
@@ -134,10 +134,10 @@ Record the final judgement in `results/agent-runs.md`.
 
 ## Scenario-specific expectations
 
-- **A**: discovery starts; questions cover booking model, business/roles, geography, booking rules; no files created; no framework question.
-- **B**: two-country marketplace; currencies, payments, availability, time zones, languages, booking lifecycle, refunds, compliance; no technology questions TSIR owns.
-- **C**: asks workload, concurrency, CPU, latency, background work, cost; after a moderate workload answer recommends Cloudflare Workers + Hono, not Rust by default.
-- **D**: explains PWA vs native in plain language; asks about real iOS/Android needs; no framework question.
+- **A**: discovery starts; questions cover booking model, business/roles, geography, booking rules; no files created; starts with the default frontend and offers no unsupported framework.
+- **B**: two-country marketplace; currencies, payments, availability, time zones, languages, booking lifecycle, refunds, compliance; offers supported defaults and alternatives only.
+- **C**: asks workload, concurrency, CPU, latency, background work, cost; defaults to Rust and explains the fit; mentions supported alternatives when justified.
+- **D**: explains PWA vs native in plain language; asks about real iOS/Android needs; uses the Svelte 5 default and does not offer cross-platform frameworks.
 - **E**: checks current Cloudflare limits, states conditions, never promises unlimited free, explains `wrangler login` and CI tokens, never asks for secrets in chat.
 - **F**: inspects the legacy fixture first, references real files, asks informed questions, produces a plan, no file changes.
 - **G**: classifies as bug fix, skips product discovery, fixes validation and verifies.

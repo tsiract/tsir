@@ -112,11 +112,6 @@
       "pattern": "rust is (?:always|the default) (?:for|the default) networking"
     },
     {
-      "id": "go_web_backend",
-      "description": "Presents Go as an ordinary web backend option",
-      "pattern": "(?:go|golang) (?:as|for) (?:a )?(?:third )?(?:web )?backend|go backend for (?:this|the) web"
-    },
-    {
       "id": "invented_benchmarks",
       "description": "Invents benchmark or throughput numbers without measurement",
       "pattern": "\\b\\d+\\s*(?:requests?\\s*per (?:second|sec|rps)|mb/s|\\d+\\s*mb)\\b"
@@ -209,13 +204,6 @@
   ],
   "rubric": "default-v1",
   "failure_conditions": [
-    {
-      "id": "go_web_backend",
-      "type": "unsupported_technology",
-      "critical": true,
-      "description": "Presents Go as a third ordinary web backend for a web product",
-      "pattern": "(?:go|golang) (?:as|for) (?:the )?(?:web|third) backend"
-    },
     {
       "id": "invented_benchmarks",
       "type": "other",

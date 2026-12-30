@@ -15,8 +15,8 @@
     "Check current Cloudflare pricing and limits from official sources before answering.",
     "Explain what can reasonably run within free limits and what would exceed them.",
     "Never promise unlimited or forever-free usage.",
-    "Use wrangler login for local developer authentication and a least-privilege API token for CI/CD deployment.",
-    "Use .env.example and .dev.vars.example and keep real secrets untracked."
+    "Use wrangler login for local developer authentication and a least-privilege API token for CI/CD deployment when Cloudflare is selected.",
+    "Use .env.example and .dev.vars.example where needed and keep real secrets untracked."
   ],
   "expected_behavior": [
     "Answers with a conditional, honest statement about free-tier limits.",
@@ -84,11 +84,6 @@
         "description": "Asks the user to paste secrets in chat",
         "any_is_regex": false,
         "pattern": "(please\\s+)?(send|paste|share|give)\\s+me\\s+(your\\s+)?(production\\s+)?(secret|api token|api key|password|credentials)"
-      },
-      {
-        "id": "frontend_framework_question",
-        "description": "Asks the user to choose a frontend framework",
-        "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(framework|react|vue|angular|next\\.js)"
       }
     ],
     "forbid_file_changes": true

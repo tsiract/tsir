@@ -2,9 +2,9 @@
 
 ## When to use
 
-Use this skill for any web frontend implementation or review. For a Tauri desktop UI, also load `tauri-desktop`; the desktop app uses Svelte 5 for the interface but has different IPC, packaging, and platform rules.
+Use this skill for the default web frontend and for desktop UI in a Tauri app. For a Tauri desktop UI, also load `tauri-desktop`; the desktop app uses Svelte 5 for the interface but has different IPC, packaging, and platform rules. If the user chose Vue or React, load `frontend-vue-react` instead and keep the same boundary rules.
 
-## Fixed frontend standard
+## Default frontend standard
 
 - Svelte 5.
 - TypeScript strict mode.
@@ -16,7 +16,7 @@ Use this skill for any web frontend implementation or review. For a Tauri deskto
 - Minimal JavaScript delivery.
 - Accessibility and SEO.
 
-TSIR owns this choice. Do not offer React, Vue, Angular, Next.js, or other frameworks.
+Svelte 5 is the default. Vue and React are supported alternatives when the user chooses them or a requirement justifies them. Do not offer unsupported frameworks such as Angular, Next.js, Flutter, or React Native.
 
 ## Rendering strategy
 

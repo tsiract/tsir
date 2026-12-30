@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "kind": "report",
-  "generated_at": "2026-12-30T17:04:08Z",
+  "generated_at": "2026-12-30T19:55:18Z",
   "tsir": {
-    "commit": "2d9137617ebb480278d99e1704e08daeadb19215",
+    "commit": "241b8ad20de895e7a6583676a6475d51178b81d4",
     "branch": "main",
     "dirty": true
   },
@@ -408,8 +408,8 @@
   "static": {
     "status": "pass",
     "summary": {
-      "total": 25,
-      "passed": 25,
+      "total": 27,
+      "passed": 27,
       "failed": 0,
       "accepted_baseline_gaps": [],
       "unexpected_failures": []
@@ -510,7 +510,7 @@
         "category": "skills",
         "description": "Existing deterministic skill-integrity checks pass",
         "status": "pass",
-        "detail": "exit=0 | 16/16 static skill checks passed",
+        "detail": "exit=0 | 21/21 static skill checks passed",
         "critical": false,
         "baseline_gap": false
       },
@@ -605,6 +605,24 @@
         "baseline_gap": false
       },
       {
+        "id": "blueprint.desktop_tauri_sample",
+        "category": "new_project_generation",
+        "description": "Desktop Tauri sample exists with Svelte UI, Rust command boundary, Makefile, docs, and sample disclaimer",
+        "status": "pass",
+        "detail": "sample present (not toolchain-verified)",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "blueprint.game_godot_sample",
+        "category": "new_project_generation",
+        "description": "Game Godot sample exists with scene, script, Makefile, docs, and sample disclaimer",
+        "status": "pass",
+        "detail": "sample present (not toolchain-verified)",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
         "id": "blueprint.reference_artifact_quality",
         "category": "new_project_generation",
         "description": "Existing web blueprints pass deterministic implementation-quality artifact checks",
@@ -690,7 +708,10 @@
       "improvements": [],
       "resolved_failures": [],
       "unchanged_limitations": [],
-      "added_checks": [],
+      "added_checks": [
+        "blueprint.desktop_tauri_sample",
+        "blueprint.game_godot_sample"
+      ],
       "removed_checks": [],
       "ok": true
     },

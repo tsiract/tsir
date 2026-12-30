@@ -2,7 +2,7 @@
 
 ## When to use
 
-Use this skill when a web application selects Backend Option B (Rust) because the product has sustained computation, intensive processing, strict resource control, or another demonstrated need. For general systems software, CLI tools, workers, storage engines, or native Rust, use `rust-systems`; for networking services selecting Rust, use `rust-networking`.
+Use this skill for the default web backend: Rust with Tokio. It fits sustained computation, intensive processing, strict resource control, and ordinary request-driven web APIs when the team can maintain Rust. For general systems software, CLI tools, workers, storage engines, or native Rust, use `rust-systems`; for networking services selecting Rust, use `rust-networking`. For supported alternatives, use `backend-cloudflare-workers` or `backend-web-alternatives`.
 
 ## Stack
 
@@ -41,7 +41,7 @@ Organize Rust services as a modular monolith unless independent deployment or sc
 
 - Define request and response types explicitly.
 - Validate inputs and return clear error responses.
-- Keep contracts shared with the Svelte 5 frontend and native mobile apps where practical.
+- Keep contracts shared with the selected web frontend (Svelte 5 by default, or Vue or React) and native mobile apps where practical.
 - Keep compatibility in mind during migrations. See `migration-and-rewriting`.
 
 ## Deployment

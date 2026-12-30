@@ -2,6 +2,8 @@
 
 A small, complete C firmware core for a threshold monitor. It shows the TSIR embedded default: C, a hardware abstraction boundary, fixed-size storage, no heap allocation, explicit error handling, watchdog handling, and host tests with strict compiler warnings.
 
+> **Sample firmware core with host-only verification.** The host simulator build and tests pass. Hardware build, flashing, and on-target tests are NOT RUN because no board or vendor SDK is selected. Do not treat the host result as hardware validation.
+
 ## Target status
 
 - Target board and MCU: **NOT SELECTED**. The embedded rules require hardware selection before final language and toolchain selection. See the `embedded-platform-selection` skill.

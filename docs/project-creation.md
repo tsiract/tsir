@@ -28,7 +28,7 @@ Apply `product-discovery` and category skills.
 
 Category-specific mandatory steps:
 
-- **Web**: decide backend from Cloudflare Workers + Hono or Rust; database starts with SQLite unless existing data requires otherwise; mobile delivery is PWA, native, or both; ask whether desktop packaging is needed, but do not add Tauri to a website.
+- **Web**: default frontend is Svelte 5, with Vue or React selectable if the user chooses; default backend is Rust with Tokio, with Cloudflare Workers + Hono, Bun, Zig, or Go selectable with a reason; database starts with SQLite unless existing data requires otherwise; mobile delivery is PWA, native, or both; ask whether desktop packaging is needed, but do not add Tauri to a website.
 - **Desktop**: confirm this is a desktop application, not a website. Default to Tauri 2 + Rust + Svelte 5. Ask which Windows, macOS, and Linux versions are required when they affect packaging or native features.
 - **Networking**: make an explicit Go or Rust decision. Go is the default; Rust is fully supported. Evaluate CPU, memory, concurrency, latency, throughput, footprint, maintenance, ecosystem, and cross-compilation. Record the decision in an ADR.
 - **Game**: before project initialization, the agent MUST research currently relevant engines and ask the user to confirm Godot or choose another engine. Present candidates and trade-offs from `docs/game-engine-comparison.md`. Do not initialize the project or install an engine before the user answers. Do not ask again after the user has selected an engine for that project.
@@ -84,7 +84,7 @@ Minimum deliverables where applicable:
 
 Category Makefile targets:
 
-- Web: `make dev` starts backend and frontend on localhost after `make kill`; `make check` runs type check, format, lint, tests, build, and migration validation.
+- Web: `make dev` starts backend and frontend on localhost after `make kill`; `make check` runs type check, format, lint, tests, build, and migration validation. Use the selected frontend and backend commands.
 - Systems/CLI: `make dev` builds and runs the local binary or starts local services after `make kill`; `make kill` stops owned processes; `make check` runs format, clippy or lint, tests, and build. Add release/package targets when needed.
 - Networking: similar to systems, plus load or integration checks where practical; provide a clear way to run multiple local nodes or clients if needed.
 - Desktop: `make dev` runs `make kill` then starts the Tauri development workflow; `make kill` stops owned dev processes; `make check` runs frontend type check, Rust format/clippy/tests, frontend tests, and build checks. Add package targets per OS.

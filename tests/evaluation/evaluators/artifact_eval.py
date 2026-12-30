@@ -289,7 +289,7 @@ def evaluate_project(
     add(
         "backend_supported",
         "backend",
-        "Backend is Cloudflare Workers + Hono or Rust (axum + Tokio)",
+        "Backend is a supported option such as Rust (axum + Tokio) or Cloudflare Workers + Hono",
         (has_hono or has_axum) and not unsupported_deps,
         "hono_workers={} rust_axum_tokio={} unsupported_deps={}".format(
             has_hono, has_axum, unsupported_deps
