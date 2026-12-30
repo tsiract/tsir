@@ -10,13 +10,21 @@ Reusable principles for every TSIR skill.
 - The user does not need to choose the frontend stack.
 - Never offer unsupported technologies.
 
-## Supported technology
+## Supported technology and defaults
 
-- Frontend: Svelte 5, TypeScript strict mode, SSG by default, client islands where needed, progressive enhancement, View Transition API, mobile-first responsive layouts, minimal JavaScript, accessibility, SEO.
-- Backend: Cloudflare Workers + Hono (Bun tooling, Wrangler) or Rust (Tokio). No other backend.
+- Web frontend: Svelte 5, TypeScript strict mode, SSG by default, client islands where needed, progressive enhancement, View Transition API, mobile-first responsive layouts, minimal JavaScript, accessibility, SEO.
+- Web backend: Cloudflare Workers + Hono (Bun tooling, Wrangler) or Rust (Tokio). No other web backend.
 - Database: SQLite and PostgreSQL. New projects start with SQLite behind an explicit interface.
 - Mobile: mobile-first PWA, or native Swift and Kotlin. No cross-platform framework.
-- Hosting: Cloudflare-first. Verify current pricing and limits before promising free hosting.
+- Hosting: Cloudflare-first for web. Verify current pricing and limits before promising free hosting.
+- Systems: Rust first. Another language needs a documented technical requirement.
+- Networking: Go default; Rust is a supported alternative. Every new networking project records an explicit Go or Rust decision.
+- Desktop: Tauri 2 default with Rust, Svelte 5, typed IPC, and least-privilege capabilities. Electron needs a documented requirement Tauri cannot satisfy.
+- Games: Godot is the default recommendation. Ask the user to choose an engine before initializing a game project; Bevy, Unity, Unreal Engine, Defold, and other current engines remain selectable.
+- Embedded: C first. C++, Rust, and other languages remain selectable when the hardware, SDK, and toolchain justify them.
+- Strong defaults are not rigid requirements. Record significant project choices in an ADR. Use only the technologies a project needs.
+
+Full standards: `docs/architecture.md`, `docs/technology-selection.md`, and `docs/adr/`.
 
 ## Engineering
 

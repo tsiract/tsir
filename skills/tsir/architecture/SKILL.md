@@ -2,11 +2,59 @@
 
 ## When to use
 
-Use this skill when defining or reviewing module boundaries, rendering strategy, deployment shape, or system structure.
+Use this skill when defining or reviewing module boundaries, rendering strategy, deployment shape, category boundaries, or system structure for any TSIR project category.
 
 ## Default architecture
 
 Use a modular monolith first. Organize code around business capabilities. Keep one deployment unit unless independent deployment or scaling is clearly needed.
+
+## Project categories and default technologies
+
+TSIR defaults are strong defaults, not rigid requirements. A project selects an alternative only with a documented technical reason in its ADR. Use only the technologies the project needs.
+
+| Category | Default | Alternatives |
+| --- | --- | --- |
+| Systems | Rust | Justified alternatives |
+| Networking | Go | Rust or justified alternatives |
+| Desktop | Tauri 2 (Rust + Svelte 5) | Electron or justified alternatives |
+| Games | Godot recommendation; user must select | Bevy, Unity, Unreal Engine, Defold, other relevant current engines |
+| Embedded | C | C++, Rust, others when justified |
+| Web | Existing Svelte 5 frontend; Workers + Hono or Rust backend; SQLite/PostgreSQL | Fixed within TSIR web scope |
+| Mobile | Mobile-first PWA, native Swift, native Kotlin | Fixed within TSIR mobile scope |
+
+Full rules: `docs/architecture.md`, `docs/technology-selection.md`, and `docs/adr/`. Do not mix category defaults: no Tauri in websites or games, no Bevy in ordinary desktop apps, no Go as a third web backend.
+
+## Systems architecture
+
+- Rust first: stable Rust, explicit errors, strict types, modular testable components, bounded concurrency, minimal dependencies.
+- Use Tokio when async I/O or concurrency justifies it; keep simple CLI tools synchronous.
+- Isolate OS-specific and native code behind adapters. Keep domain logic free of I/O.
+
+## Networking architecture
+
+- Go is the default; Rust is a fully supported alternative. Record the explicit Go/Rust decision in an ADR with workload trade-offs.
+- Do not force Go into an existing Rust project or mix Go and Rust without a clear boundary and measurable reason.
+- Bound connections, queues, and concurrency. Handle timeouts, backpressure, cancellation, and graceful shutdown.
+
+## Desktop architecture
+
+- Default to Tauri 2: Rust for native services, filesystem, background work, OS integration, and security-sensitive operations; Svelte 5 for UI and UI state.
+- Keep business logic outside UI components. Use typed, validated IPC commands and events.
+- Apply least-privilege Tauri capabilities. Never expose unrestricted filesystem or shell access to the frontend.
+- Isolate platform-specific behavior. Test Windows, macOS, and Linux when claimed. Electron needs a documented Tauri blocker.
+
+## Game architecture
+
+- Research current engines and ask the user to confirm Godot or select an alternative before initializing a game project. Record the engine in the ADR.
+- Keep gameplay independent from general systems architecture. Do not add Tauri to games or Bevy to ordinary desktop apps.
+- Use the engine's renderer, physics, ECS, audio, UI, and networking where suitable. Do not build custom replacements without a measured need.
+
+## Embedded architecture
+
+- Establish exact board, MCU, memory, peripherals, power, toolchain, SDK, and debug/flash needs before choosing the language. C is the default; C++, Rust, and others need reasons.
+- Isolate board-specific code from reusable logic. Bound memory and buffers. Avoid unnecessary heap allocation.
+- Handle interrupts safely; do not block in handlers. Do not assume an OS, filesystem, or async runtime exists.
+- Test on real hardware; a simulator is not hardware validation.
 
 ## Requirements
 

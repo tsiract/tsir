@@ -1,7 +1,7 @@
 # TSIR Static Evaluation
 
-- Generated: `2026-12-30T05:49:17Z`
-- TSIR commit: `cd64e7f39945c4d6a6bb68b67c740c9383ea81b8` (dirty: True)
+- Generated: `2026-12-30T07:40:53Z`
+- TSIR commit: `58607cf1f105d7ec2131abc707ff53d7fdb15c66` (dirty: True)
 - Status: **PASS**
 - Checks: 18/22 passed, 4 failed
 - Accepted baseline gaps: skills.migration_kits, blueprint.mobile_ios, blueprint.mobile_android, blueprint.shared_postgres_migration

@@ -1,12 +1,56 @@
 # Changelog
 
-All notable changes to TSIR are recorded in this file. The format follows Keep a Changelog, and the project uses Semantic Versioning. The single authoritative version is the root `VERSION` file. Tags use `v` plus that version, for example `v1.0.0-rc.1`.
+All notable changes to TSIR are recorded in this file. The format follows Keep a Changelog, and the project uses Semantic Versioning. The single authoritative version is the root `VERSION` file. Tags use `v` plus that version, for example `v1.1.0-rc.1`.
 
 ## [Unreleased]
 
+No unreleased changes.
+
+## [1.1.0-rc.1] - 2026-12-30
+
+Release candidate. Not published as a GitHub release.
+
 ### Added
 
-- Tested web reference blueprints under `blueprints/`: Svelte 5 + Cloudflare Workers + Hono, and Svelte 5 + Rust + Tokio + Axum, plus shared API contracts and PWA guidance.
+- Phase 6 project categories and standards:
+  - Systems development: Rust first.
+  - Networking development: Go default; Rust is a fully supported alternative; explicit language decision required.
+  - Desktop applications: Tauri 2 with Rust and Svelte 5, typed IPC, least-privilege capabilities, and native bundles for Windows, macOS, and Linux.
+  - Game development: Godot default recommendation; Bevy, Unity, Unreal Engine, Defold, and other current engines remain selectable; explicit user engine selection is mandatory before game initialization.
+  - Microcontrollers and embedded: C first; C++, Rust, and other languages remain selectable when hardware and toolchain justify them.
+- Master architecture, technology selection, platform compatibility, game engine comparison, embedded development, development and testing standards, project creation, and agent skill documentation under `docs/`.
+- Architecture decision records `docs/adr/0001` through `0005` for the Phase 6 defaults and alternatives.
+- Twelve on-demand engineering subskills: `rust-systems`, `go-networking`, `rust-networking`, `tauri-desktop`, `game-engine-selection`, `godot-game-development`, `bevy-game-development`, `unity-game-development`, `unreal-game-development`, `defold-game-development`, `embedded-c-development`, and `embedded-platform-selection`.
+- Deterministic Phase 6 standards and audit checks (`make test-standards`) integrated into `make test`.
+- Task inventory (`TASKS.md`) with existing implementation audit findings, actionable open tasks, dependencies, and migration risks.
+- Tested web reference blueprints under `blueprints/`: Svelte 5 + Cloudflare Workers + Hono, and Svelte 5 + Rust + Tokio + Axum, plus shared API contracts and PWA guidance. Blueprints remain outside the release archive allowlist.
+
+### Changed
+
+- Expanded TSIR scope from web and mobile to web, mobile, desktop, systems, networking, game, and embedded software. Existing fixed web and mobile boundaries remain unchanged.
+- Updated orchestrator `skills/tsir/SKILL.md`, README, shared principles and checklists, product discovery, architecture, project planning, core engineering, backend Rust, frontend Svelte 5, testing, verification, and maintenance documentation for the new categories and strong-default policy.
+- Documented skill source (`skills/tsir/`) versus install destination (`.agents/skills/tsir/` or `.claude/skills/tsir/`).
+- Release archive now includes the expanded skill set (55 files).
+
+### Removed or renamed
+
+- None. No retired skill was restored. `desktop-tauri` remains retired; the active Phase 6 desktop skill is `tauri-desktop`.
+
+### Compatibility implications
+
+- This is a MINOR capability addition on the release-candidate line. Existing web and mobile defaults are preserved.
+- Installed skill layout stays at `.claude/skills/tsir/` and `.agents/skills/tsir/`.
+- Phase 6 defaults are strong defaults, not mandatory dependencies. Projects record alternatives in their own ADR.
+- Game projects must ask the user to select an engine before initialization. Embedded projects must establish target hardware before final language and toolchain selection.
+- Semantic versioning describes changes to TSIR's own contracts and skill behavior. It does not guarantee compatibility with every AI coding agent or model version.
+
+### Known limitations
+
+- Live agent evaluation and live acceptance runs are NOT RUN because no supported agent CLI or model API credentials were available on the verification machine.
+- No desktop package, exported game, networking service, or embedded firmware was built or tested on target platforms or hardware in Phase 6. Existing implementations were audited; missing reference implementations are tracked in `TASKS.md`.
+- Phase 3 is incomplete: `blueprints/mobile-ios`, `blueprints/mobile-android`, the shared SQLite-to-PostgreSQL utility, and the migration kits are not present. The tested web blueprints are committed under `blueprints/` but are not part of the release archive.
+- Audit tasks remain open in `TASKS.md`, including the `make test-blueprints` reference mismatch and Phase 6 evaluation coverage.
+- Release is not published and no tag exists.
 
 ## [1.0.0-rc.1] - 2026-12-30
 
@@ -47,7 +91,8 @@ Release candidate. Not published as a GitHub release.
 
 - Live agent evaluation and live acceptance runs are NOT RUN in the baseline because no supported agent CLI or model API credentials were available on the verification machine.
 - Actual skill discovery and loading in Claude Code, Codex, or other agents is not verified in this environment.
-- Phase 3 is incomplete: `blueprints/mobile-ios`, `blueprints/mobile-android`, the shared SQLite-to-PostgreSQL utility, and the migration kits are not present. The web blueprints exist only in the local working tree and are not part of this release candidate.
+- Phase 3 is incomplete: `blueprints/mobile-ios`, `blueprints/mobile-android`, the shared SQLite-to-PostgreSQL utility, and the migration kits are not present. The web blueprints were prepared after this candidate entry and are not part of the `1.0.0-rc.1` archive.
 
-[Unreleased]: https://github.com/tsiract/tsir/compare/v1.0.0-rc.1...HEAD
+[Unreleased]: https://github.com/tsiract/tsir/compare/v1.1.0-rc.1...HEAD
+[1.1.0-rc.1]: https://github.com/tsiract/tsir/tree/v1.1.0-rc.1
 [1.0.0-rc.1]: https://github.com/tsiract/tsir/tree/v1.0.0-rc.1

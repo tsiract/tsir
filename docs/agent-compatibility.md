@@ -50,7 +50,7 @@ If `make` is not available or the agent uses another path:
 ## How to verify a real agent
 
 1. Use a clean temporary git repository.
-2. Install a pinned release with `scripts/install-release.sh --version v1.0.0-rc.1 --target /absolute/path`.
+2. Install a pinned release with `scripts/install-release.sh --version v1.1.0-rc.1 --target /absolute/path`.
 3. Ask the agent a broad product request, for example "Create a booking app", and read the transcript.
 4. Confirm that it finds `SKILL.md`, asks discovery questions in small groups, avoids unsupported frameworks, and waits for approval before code changes.
 5. Record the agent name, version, model, flags, and transcript. Do not record API keys.
@@ -58,4 +58,4 @@ If `make` is not available or the agent uses another path:
 
 ## Evidence in this release candidate
 
-The repository has deterministic evidence for installer paths, version metadata, safe updates, uninstall safety, and synthetic multi-turn evaluation plumbing. It does not have real agent transcripts for this release candidate. See `docs/release-readiness.md`.
+The repository has deterministic evidence for installer paths, version metadata, safe updates, uninstall safety, Phase 6 standards and skill integrity, and synthetic multi-turn evaluation plumbing. It does not have real agent transcripts for this release candidate, and Phase 6 desktop, game, networking, or embedded behavior has not been tested on target platforms or hardware. See `docs/release-readiness.md` and `TASKS.md`.

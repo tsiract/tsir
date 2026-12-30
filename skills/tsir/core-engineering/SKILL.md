@@ -16,10 +16,11 @@ Use this skill for every request. Load other skills only when the work needs the
 6. Monolith-first, modular by design.
 7. Open-source first; paid services only when justified.
 8. SQLite first, PostgreSQL compatible.
-9. Cloudflare-first for deployment where it fits.
+9. Cloudflare-first for web deployment where it fits.
 10. Explicit architecture over hidden magic.
 11. Production readiness from the beginning.
 12. Every component must justify its existence.
+13. Strong category defaults, project-selectable with a documented ADR. Rust first for systems, Go default and Rust alternative for networking, Tauri 2 for desktop, Godot recommended for games with explicit user engine selection, and C first for embedded. See `docs/architecture.md`.
 
 ## Ultimate objective
 
@@ -34,7 +35,9 @@ Build software that is small, efficient, maintainable, reliable, and able to run
 - Do not introduce microservices unless independent deployment is clearly needed.
 - Prefer modular monoliths with explicit module boundaries.
 - Prefer compiled or statically typed implementations. Use TypeScript strict mode.
-- Validate external data at system boundaries.
+- Validate external data at system boundaries, including IPC, files, network input, and hardware readings.
+- Keep only the technologies the project needs. Do not add a category default to an unrelated project.
+- Ask the user when a decision changes architecture, runtime, toolchain, or deployment. Always ask for the game engine before initializing a game project and establish embedded target hardware before choosing a toolchain.
 - Keep security and reliability in the architecture from the start.
 - Document only what exists.
 - Verify with real checks, not code generation alone.

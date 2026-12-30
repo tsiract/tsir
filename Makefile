@@ -19,7 +19,7 @@ SRC_DIR := $(CURDIR)/skills/$(SKILL_NAME)
 TARGET ?=
 AGENT ?=
 
-.PHONY: help install uninstall test test-skills test-scenarios test-evaluator test-checker test-installer test-live \
+.PHONY: help install uninstall test test-skills test-standards test-scenarios test-evaluator test-checker test-installer test-live \
 	test-evaluation eval eval-test eval-static eval-report eval-baseline eval-live \
 	test-release check-docs check-version release-archive version verify-install
 
@@ -32,6 +32,7 @@ help:
 		'  make version [TARGET=... [AGENT=claude|agents]]  Show repository or installed version' \
 		'  make verify-install TARGET=... [AGENT=claude|agents]  Verify installed files and version' \
 		'  make test            Run deterministic acceptance, evaluation, and release tests (no LLM)' \
+		'  make test-standards  Validate Phase 6 standards, ADRs, skills, and audit records' \
 		'  make check-docs      Validate documentation links and required README sections' \
 		'  make check-version   Verify VERSION, changelog, release notes, and Makefile agree' \
 		'  make test-release    Test version-pinned install, update, revert, uninstall, and archive' \
@@ -85,11 +86,14 @@ install:
 	rm -rf "$$backup"; \
 	echo "Installed TSIR $$version_value (agent: $$agent) to $$dest"
 
-test: test-skills test-scenarios test-evaluator test-checker test-installer test-evaluation test-release check-version
+test: test-skills test-standards test-scenarios test-evaluator test-checker test-installer test-evaluation test-release check-version
 	@echo 'All deterministic acceptance, evaluation, and release tests passed.'
 
 test-skills:
 	python3 tests/acceptance/checks/test_skill_integrity.py
+
+test-standards:
+	python3 tests/acceptance/checks/test_phase6_standards.py
 
 test-scenarios:
 	python3 tests/acceptance/checks/validate_scenarios.py

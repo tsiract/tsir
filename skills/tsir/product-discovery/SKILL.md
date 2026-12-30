@@ -2,7 +2,7 @@
 
 ## When to use
 
-Use this skill for a new product request, a broad or vague request, or any request where product rules, users, geography, mobile delivery, or hosting budget will change the design.
+Use this skill for a new product request, a broad or vague request, or any request where product rules, users, geography, project category, game engine, embedded hardware, mobile delivery, or hosting budget will change the design.
 
 Examples: "Create a booking app", "Build a marketplace for Singapore and the Philippines", "I need an iOS and Android app", "I want to keep hosting costs low."
 
@@ -22,7 +22,7 @@ Do not start implementation, folder creation, dependency installation, or schema
 
 Establish what is relevant:
 
-1. What product are we building, and what problem does it solve?
+1. What product are we building, and what problem does it solve, and which project category is it: web, mobile, systems, networking, desktop, game, embedded, or a clear combination?
 2. Who are the intended users?
 3. What are the primary user journeys?
 4. What roles and permissions are needed?
@@ -32,6 +32,30 @@ Establish what is relevant:
 8. What is required for the first release?
 9. What usage and performance do you expect (users, peak traffic, busy periods)?
 10. Is a mobile app needed, or is a mobile-friendly web app enough?
+
+## Category decisions
+
+Ask only the category questions that apply. Record material choices in the project ADR.
+
+### Systems or CLI
+
+Rust is the default. Ask whether a required platform SDK, existing codebase, or library needs another language. Do not ask the user to choose Rust without a concrete reason, and do not add Go for convenience.
+
+### Networking
+
+Make an explicit Go or Rust decision. Ask about expected connections, traffic, latency, memory and CPU limits, deployment targets, cross-compilation needs, and team maintenance preference. Default to Go; Rust is fully supported. Explain the trade-off and record the decision in the ADR.
+
+### Desktop
+
+Confirm the product is a desktop application, not a website. Ask which of Windows, macOS, and Linux are required, which native features are needed, and whether offline use, local files, or system integration matter. Default to Tauri 2 with Rust and Svelte 5. Electron requires a documented requirement Tauri cannot satisfy.
+
+### Games
+
+Before initializing a game project, research currently relevant engines and ask the user which engine they want. At minimum present Godot (default recommendation), Bevy, Unity, Unreal Engine, Defold, and any other current engine that fits the game. Ask about 2D or 3D, target platforms, minimum hardware, online play, and commercial licensing needs. Present runtime and editor resource trade-offs and missing measurements honestly. Do not initialize files or install an engine before the user answers. Do not ask again after the user selects an engine for that project. See `game-engine-selection`.
+
+### Embedded and microcontrollers
+
+Establish the target hardware before language and toolchain selection. Ask for board or MCU model and revision, architecture, RAM, flash, clocks, power constraints, peripherals, communication protocols, RTOS or bare-metal needs, debug and flash method, vendor SDK preference, and hardware availability for testing. C is the default; C++, Rust, and other languages remain selectable with reasons. Do not assume all MCU families share a toolchain or SDK.
 
 ## Product-specific discovery
 
@@ -123,7 +147,9 @@ Explain the tradeoff simply: free tiers have usage limits, and paid hosting remo
 
 Never promise a free solution from memory. Check the current Cloudflare pricing and service limits with `external-context` before committing.
 
-## Backend and database decisions
+## Web backend and database decisions
+
+Use this section for web applications. Do not force these web backend options into networking, systems, desktop, game, or embedded projects.
 
 - Ask about expected request volume, concurrent users, peak traffic, request duration, CPU-heavy work, background jobs, real-time needs, latency, geography, and data access patterns.
 - Use `backend-cloudflare-workers` for request-driven APIs and edge workloads.
@@ -136,15 +162,21 @@ Never promise a free solution from memory. Check the current Cloudflare pricing 
 Before planning or building, present a short summary:
 
 - Product and problem.
+- Project category.
 - Users, roles, and main journeys.
 - Core product rules.
 - Geographic scope and country-specific items.
-- Mobile delivery choice and reason.
-- Backend choice and reason.
-- Database strategy.
-- Hosting and cost approach.
+- Target platforms, hardware, and resource constraints.
+- Mobile delivery choice and reason, where applicable.
+- Web backend choice and reason, where applicable.
+- Database strategy, where applicable.
+- Hosting and cost approach, where applicable.
+- Systems or networking language choice and reason, where applicable.
+- Desktop framework choice and reason, where applicable.
+- Game engine choice and reason, after explicit user selection.
+- Embedded language, SDK, and toolchain, after target hardware is known.
 - Integrations and notifications.
 - First-release scope and non-goals.
-- Assumptions, risks, and open decisions.
+- Assumptions, risks, open decisions, and measurements that are missing.
 
 Ask for agreement on significant decisions. Then move to `project-planning`.

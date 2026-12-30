@@ -2,7 +2,7 @@
 
 ## When to use
 
-Use this skill when Backend Option B (Rust) is selected because the product has sustained computation, intensive processing, strict resource control, or another demonstrated need.
+Use this skill when a web application selects Backend Option B (Rust) because the product has sustained computation, intensive processing, strict resource control, or another demonstrated need. For general systems software, CLI tools, workers, storage engines, or native Rust, use `rust-systems`; for networking services selecting Rust, use `rust-networking`.
 
 ## Stack
 

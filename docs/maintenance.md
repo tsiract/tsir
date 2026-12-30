@@ -1,12 +1,12 @@
 # Maintenance Workflow
 
-Use this loop for future TSIR changes. Keep the skill set small. Add a skill only when a real capability gap exists.
+Use this loop for future TSIR changes. Keep the skill set small. Add a skill only when a real capability gap exists. Phase 6 added the systems, networking, desktop, game, and embedded categories. Their standards live in `docs/architecture.md`, `docs/adr/`, and the category docs listed in `docs/agent-skills.md`.
 
 ## Change loop
 
 1. Update the smallest relevant skill instruction.
 2. Update reference documentation and examples that describe the changed behavior.
-3. Add or update an evaluation case or acceptance scenario.
+3. Add or update an evaluation case or acceptance scenario for behavior changes. For Phase 6 categories, deterministic standards checks live in `tests/acceptance/checks/test_phase6_standards.py`.
 4. Run deterministic validation:
    - `make test`
    - `make check-docs`
@@ -29,7 +29,10 @@ Use this loop for future TSIR changes. Keep the skill set small. Add a skill onl
 - Remove references to removed skills.
 - Do not add a technology outside the supported boundaries without a deliberate architecture revision and a MAJOR or MINOR version decision.
 - Do not add a skill for a single narrow task unless the capability is reusable and has a clear trigger.
+- Skill source lives in `skills/tsir/`. The `.agents/skills/tsir/` path is an install destination created by the installer, not a second repository source tree.
 
 ## Supported scope changes
 
-Changing frontend, backend, database, mobile, or hosting boundaries is a breaking change for users and evaluations. Treat it as a MAJOR release, update all skills and docs together, and update or add evaluation cases before release.
+Changing fixed web frontend, web backend, database, mobile, or hosting boundaries is a breaking change for users and evaluations. Treat it as a MAJOR release, update all skills and docs together, and update or add evaluation cases before release.
+
+Adding a new project category or changing a category default is a capability change. Update `docs/architecture.md`, `docs/technology-selection.md`, the relevant ADR and skills, the main index, README, tests, and release notes. Keep existing web and mobile boundaries unchanged unless the change is deliberate.

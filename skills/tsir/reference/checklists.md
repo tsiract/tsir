@@ -4,6 +4,7 @@ Use only the checklist that matches the current work.
 
 ## Product discovery checklist
 
+- [ ] Project category is clear: web, mobile, systems, networking, desktop, game, embedded, or a justified combination.
 - [ ] Product type and problem are clear.
 - [ ] Intended users and primary journeys are clear.
 - [ ] Roles and permissions are clear.
@@ -14,8 +15,13 @@ Use only the checklist that matches the current work.
 - [ ] Expected usage, peak traffic, and performance needs are clear.
 - [ ] Mobile delivery was decided: PWA, native, or both, with a reason.
 - [ ] Hosting budget and free-tier expectations are clear.
-- [ ] Backend was selected from the two supported options with a reason.
-- [ ] Database strategy is decided: SQLite first, existing database kept, or migration planned.
+- [ ] Web backend was selected from the two supported options with a reason, where applicable.
+- [ ] Database strategy is decided: SQLite first, existing database kept, or migration planned, where applicable.
+- [ ] Networking language decision is explicit: Go default or Rust alternative, recorded in an ADR.
+- [ ] Desktop app is separate from a website; Tauri 2 default or a documented alternative is selected.
+- [ ] Game project: current engines were researched and the user explicitly selected the engine before initialization.
+- [ ] Embedded project: target board, MCU, architecture, memory, peripherals, power, debug/flash method, SDK, and toolchain are known.
+- [ ] Resource constraints and target platforms or hardware are clear.
 - [ ] Requirements summary and decisions were accepted by the user.
 
 ## Existing project inspection checklist
@@ -33,25 +39,28 @@ Use only the checklist that matches the current work.
 
 ## New project deliverables checklist
 
-- [ ] `README.md`.
-- [ ] Architecture documentation and decision records.
+- [ ] `README.md` with purpose, category, setup, development, tests, build/export/flash, and limitations.
+- [ ] Architecture documentation and decision records, including technology declaration.
 - [ ] `.env.example` and `.dev.vars.example` where applicable.
-- [ ] `.gitignore` covering `.env`, `.env.local`, `.dev.vars`, and build output.
-- [ ] Versioned database migrations.
-- [ ] Testing infrastructure.
-- [ ] `Makefile` with `make dev`, `make kill`, `make check`.
-- [ ] Dependency and build configuration with strict typing.
-- [ ] Clear source organization.
-- [ ] Development and deployment instructions.
+- [ ] `.gitignore` covering `.env`, `.env.local`, `.dev.vars`, build output, local data, firmware images, engine caches, and dependencies.
+- [ ] Versioned database migrations where applicable.
+- [ ] Testing infrastructure for the selected language and platform.
+- [ ] `Makefile` with meaningful `make dev`, `make kill`, `make check` and category targets.
+- [ ] Dependency and build configuration with strict typing where supported.
+- [ ] Clear source organization with domain logic separate from platform, UI, hardware, or engine glue.
+- [ ] Development and deployment, export, or flashing instructions.
 - [ ] Checkpoint file when the project uses one.
 
 ## Project Makefile checklist
 
-- [ ] `make dev` runs `make kill` first, then starts the full local environment.
-- [ ] `make kill` stops only processes and ports owned by this project.
-- [ ] `make check` runs type check, format check, lint, tests, build, and migration validation where applicable.
-- [ ] Commands work for both frontend and backend.
+- [ ] `make dev` runs `make kill` first, then starts the full local environment or the meaningful category development workflow.
+- [ ] `make kill` stops only processes and ports or resources owned by this project.
+- [ ] `make check` runs type check where applicable, format check, lint, tests, build, migration validation, export checks, or size checks where applicable.
+- [ ] Commands work for every selected component.
 - [ ] Repeated `make dev` does not leave stale processes or port conflicts.
+- [ ] No fake targets that only echo success. Category equivalents are documented.
+- [ ] Embedded projects have real build, test, flash, size, and clean targets where applicable.
+- [ ] Game projects have real run, export, test, and clean targets where supported by the engine.
 
 ## Environment and secrets checklist
 
@@ -77,22 +86,25 @@ Use only the checklist that matches the current work.
 
 ## Verification checklist
 
-- [ ] Type check passed.
+- [ ] Type check passed where applicable.
 - [ ] Format and lint checks passed.
 - [ ] Tests passed.
-- [ ] Build passed.
+- [ ] Build, packet/export, or firmware size check passed.
 - [ ] Database migrations validated against the selected database.
 - [ ] Security checks completed as applicable.
-- [ ] Performance claims backed by measurement.
-- [ ] Deployment configuration checked.
-- [ ] Report states what was checked and what was not.
+- [ ] Performance and resource claims backed by measurement.
+- [ ] Claimed platforms, packaged desktop OS targets, exported game builds, or hardware targets tested and reported.
+- [ ] Deployment or flashing configuration checked.
+- [ ] Report states what was checked, what failed, and what was not checked.
 
 ## Skill maintenance checklist
 
 - [ ] `skills/tsir/SKILL.md` lists every active subskill.
-- [ ] Every listed subskill folder and `SKILL.md` exists.
+- [ ] Every listed subskill folder and `SKILL.md` exists and has `## When to use`.
 - [ ] Every referenced document exists.
 - [ ] No removed skill is referenced.
-- [ ] No conflicting technology rules remain.
-- [ ] No unsupported backend, frontend, or mobile framework is recommended.
-- [ ] Shared rules live in `reference/` instead of being repeated.
+- [ ] No conflicting technology rules remain between skills, docs, and ADRs.
+- [ ] No unsupported web backend, frontend, or mobile framework is recommended.
+- [ ] Game skills stay engine-specific; embedded skills stay hardware-aware.
+- [ ] Shared rules live in `reference/` or `docs/architecture.md` instead of being repeated.
+- [ ] `make test` and `make check-docs` pass.

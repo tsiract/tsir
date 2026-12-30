@@ -2,7 +2,7 @@
 
 ## When to use
 
-Use this skill for any frontend implementation or review.
+Use this skill for any web frontend implementation or review. For a Tauri desktop UI, also load `tauri-desktop`; the desktop app uses Svelte 5 for the interface but has different IPC, packaging, and platform rules.
 
 ## Fixed frontend standard
 

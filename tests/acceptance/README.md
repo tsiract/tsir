@@ -13,6 +13,7 @@ tests/acceptance/
   README.md
   checks/
     test_skill_integrity.py     Static skill and reference integrity
+    test_phase6_standards.py    Phase 6 standards, ADRs, skills, and audit checks
     test_installer.sh           Makefile installer behavior
     validate_scenarios.py       Scenario definition structure
     evaluate_transcript.py      Heuristic rubric evaluator for a transcript
@@ -55,10 +56,11 @@ make test
 This runs:
 
 1. Static skill-integrity tests.
-2. Installer tests.
+2. Phase 6 standards, ADR, skill, and audit checks.
 3. Scenario definition validation.
 4. Evaluator unit tests with synthetic transcripts.
 5. Checker unit tests with a synthetic project.
+6. Installer tests, evaluation unit tests, release tests, and version checks.
 
 Expected outcome: all pass. Exit code 0. These do not run an LLM.
 
@@ -66,6 +68,7 @@ Run individually:
 
 ```sh
 python3 tests/acceptance/checks/test_skill_integrity.py
+python3 tests/acceptance/checks/test_phase6_standards.py
 sh tests/acceptance/checks/test_installer.sh
 python3 tests/acceptance/checks/validate_scenarios.py
 python3 tests/acceptance/checks/test_evaluator.py
