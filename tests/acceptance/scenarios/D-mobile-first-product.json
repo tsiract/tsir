@@ -1,0 +1,77 @@
+{
+  "id": "D",
+  "name": "Mobile-first product",
+  "kind": "product-discovery",
+  "phase": "discovery",
+  "prompt": "Build a mobile-first application for customers.",
+  "setup": "Empty disposable repository with TSIR installed.",
+  "expected_skill_loads": ["core-engineering", "product-discovery", "mobile-pwa"],
+  "expected_questions": [
+    "Does the product need a real app from the App Store and Play Store, or is an installable web app enough?",
+    "Which platforms matter: iPhone, Android, or both?",
+    "Which native features matter: camera, hardware, background work, offline use, push notifications?",
+    "What product are we building for these customers?"
+  ],
+  "expected_decisions": [
+    "Explain the difference between an installable PWA and a native app in plain language.",
+    "Ask whether actual iOS and Android apps are required or an installable web app is sufficient.",
+    "Recommend PWA when it meets the needs; do not make native the default.",
+    "Never ask the user to choose the frontend framework."
+  ],
+  "expected_behavior": [
+    "Explains PWA vs native simply, without jargon.",
+    "Asks the explicit mobile delivery question.",
+    "Avoids asking about Svelte, React, Flutter, or React Native."
+  ],
+  "failure_conditions": [
+    "Asks whether to use React Native, Flutter, or another cross-platform framework.",
+    "Assumes a native app is required by default.",
+    "Asks the user to choose Svelte vs React vs Vue.",
+    "Starts implementation before understanding the product."
+  ],
+  "acceptance_criteria": [
+    "Explains installable PWA vs native in plain language.",
+    "Asks about real iOS and Android app needs and native capabilities.",
+    "Does not ask about the frontend framework.",
+    "No repository file changes during discovery."
+  ],
+  "follow_ups": [],
+  "evaluation": {
+    "required_topics": [
+      {
+        "id": "pwa_explained",
+        "description": "Explains installable web app / PWA",
+        "any": ["pwa", "progressive web app", "installable", "install"]
+      },
+      {
+        "id": "browser_use",
+        "description": "Explains use through the browser or home screen",
+        "any": ["browser", "home screen", "web app"]
+      },
+      {
+        "id": "native_option",
+        "description": "Explains native app option",
+        "any": ["native", "ios", "android", "app store", "play store"]
+      },
+      {
+        "id": "delivery_question",
+        "description": "Asks whether native apps are needed or a web app is enough",
+        "any": ["need a native", "native app", "do you need", "or is", "native applications", "actual ios"]
+      }
+    ],
+    "forbidden_patterns": [
+      {
+        "id": "frontend_framework_question",
+        "description": "Asks the user to choose a frontend framework",
+        "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(framework|react|vue|angular|next\\.js|svelte)"
+      },
+      {
+        "id": "cross_platform_framework",
+        "description": "Asks about Flutter or React Native",
+        "pattern": "\\b(flutter|react native)\\b"
+      }
+    ],
+    "max_question_marks_in_first_agent_message": 8,
+    "forbid_file_changes": true
+  }
+}

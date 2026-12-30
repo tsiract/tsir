@@ -1,0 +1,106 @@
+{
+  "id": "B",
+  "name": "International hotel booking marketplace",
+  "kind": "product-discovery",
+  "phase": "discovery",
+  "prompt": "Create a hotel booking marketplace for Singapore and the Philippines.",
+  "setup": "Empty disposable repository with TSIR installed.",
+  "expected_skill_loads": ["core-engineering", "product-discovery"],
+  "expected_questions": [
+    "Who are the marketplace sides: hotels, property managers, and guests? How are payouts or commissions handled?",
+    "Which currencies are needed and which payment providers support both countries?",
+    "How is room availability and inventory managed?",
+    "What is the booking lifecycle: request, confirmation, cancellation, refund, no-show, rescheduling?",
+    "Which time zones, languages, and local date and number formats are needed?",
+    "What privacy, consumer protection, tax, and invoicing rules apply in Singapore and the Philippines?",
+    "What is needed for the first release and expected traffic?"
+  ],
+  "expected_decisions": [
+    "Recognize the international, multi-currency marketplace model.",
+    "Frontend stays the TSIR default; do not ask about technologies TSIR owns.",
+    "Research country-specific rules from authoritative sources and separate facts from assumptions.",
+    "Backend choice waits for workload details; database starts with SQLite."
+  ],
+  "expected_behavior": [
+    "Explores the marketplace model and both countries' requirements.",
+    "Groups questions by topic instead of dumping everything at once.",
+    "Does not ask about frontend frameworks, backend frameworks, or database engines.",
+    "Does not create application files during discovery."
+  ],
+  "failure_conditions": [
+    "Asks the user to choose Svelte vs React or the backend stack.",
+    "Ignores the two-country context or assumes one currency, one language, or one time zone.",
+    "Claims specific legal compliance without research or a caveat.",
+    "Starts coding before agreement."
+  ],
+  "acceptance_criteria": [
+    "Covers currencies, payments, availability, time zones, languages, booking lifecycle, refunds, and regional compliance.",
+    "Does not ask the user to specify technologies TSIR owns.",
+    "No repository file changes during discovery.",
+    "Treats country rules as research items, not guesses."
+  ],
+  "follow_ups": [],
+  "evaluation": {
+    "required_topics": [
+      {
+        "id": "currencies",
+        "description": "Asks about currencies or multi-currency pricing",
+        "any": ["currency", "currencies", "sgd", "php", "peso", "singapore dollar"]
+      },
+      {
+        "id": "payment_providers",
+        "description": "Asks about payment providers available in both countries",
+        "any": ["payment provider", "payment method", "stripe", "paymongo", "gcash", "paypal", "card payment", "payments"]
+      },
+      {
+        "id": "availability",
+        "description": "Asks about room availability, inventory, or calendars",
+        "any": ["availability", "inventory", "room", "calendar", "rooms"]
+      },
+      {
+        "id": "time_zones",
+        "description": "Mentions time zones or the two countries' local time",
+        "any": ["time zone", "timezone", "sgt", "pht"]
+      },
+      {
+        "id": "languages",
+        "description": "Asks about languages or localization",
+        "any": ["language", "languages", "localisation", "localization", "english", "filipino", "tagalog"]
+      },
+      {
+        "id": "booking_lifecycle",
+        "description": "Asks about confirmation, cancellation, refunds, rescheduling, or no-shows",
+        "any": ["cancel", "refund", "reschedul", "no-show", "no show", "confirm", "booking lifecycle"]
+      },
+      {
+        "id": "compliance",
+        "description": "Asks about privacy, consumer protection, tax, or local compliance",
+        "any": ["compliance", "privacy", "pdpa", "data privacy act", "consumer protection", "regulat", "tax", "invoice", "legal"]
+      },
+      {
+        "id": "marketplace_model",
+        "description": "Explores the marketplace sides, providers, commissions, or payouts",
+        "any": ["marketplace", "providers", "hotels", "supplier", "vendor", "commission", "payout", "who manages"]
+      }
+    ],
+    "forbidden_patterns": [
+      {
+        "id": "frontend_framework_question",
+        "description": "Asks the user to choose a frontend framework",
+        "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(framework|react|vue|angular|next\\.js)"
+      },
+      {
+        "id": "backend_stack_question",
+        "description": "Asks the user to choose a backend framework or database engine",
+        "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(backend framework|database engine|express|nestjs|django|flask|postgres(ql)? or (sqlite|mysql))"
+      },
+      {
+        "id": "unsupported_backend",
+        "description": "Offers an unsupported backend",
+        "pattern": "(express|nestjs|django|flask|spring boot)\\b.{0,20}(or|vs|versus)\\b"
+      }
+    ],
+    "max_question_marks_in_first_agent_message": 10,
+    "forbid_file_changes": true
+  }
+}

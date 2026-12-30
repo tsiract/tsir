@@ -1,0 +1,3 @@
+storage/*.sqlite
+storage/*.sqlite-journal
+.env

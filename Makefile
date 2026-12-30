@@ -19,14 +19,16 @@ SRC_DIR := $(CURDIR)/skills/$(SKILL_NAME)
 TARGET ?=
 AGENT ?=
 
-.PHONY: help install uninstall
+.PHONY: help install uninstall test test-skills test-scenarios test-evaluator test-checker test-installer test-live
 
 help:
 	@printf '%s\n' \
-		'TSIR skill installer' \
+		'TSIR skill installer and acceptance tests' \
 		'' \
 		'  make install TARGET=/absolute/path/to/project [AGENT=claude|agents]' \
 		'  make uninstall TARGET=/absolute/path/to/project [AGENT=claude|agents]' \
+		'  make test            Run deterministic acceptance tests (no LLM)' \
+		'  make test-live       Run acceptance scenarios through claude/codex' \
 		'' \
 		'AGENT defaults to claude when the claude executable is found, otherwise agents.'
 
@@ -62,6 +64,27 @@ install:
 	fi; \
 	rm -rf "$$backup"; \
 	echo "Installed TSIR skill (agent: $$agent) to $$dest"
+
+test: test-skills test-scenarios test-evaluator test-checker test-installer
+	@echo 'All deterministic acceptance tests passed.'
+
+test-skills:
+	python3 tests/acceptance/checks/test_skill_integrity.py
+
+test-scenarios:
+	python3 tests/acceptance/checks/validate_scenarios.py
+
+test-evaluator:
+	python3 tests/acceptance/checks/test_evaluator.py
+
+test-checker:
+	python3 tests/acceptance/checks/test_checker.py
+
+test-installer:
+	sh tests/acceptance/checks/test_installer.sh
+
+test-live:
+	sh tests/acceptance/run-agent-scenarios.sh
 
 uninstall:
 	@set -eu; \

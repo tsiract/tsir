@@ -71,13 +71,45 @@ The repository's root `Makefile` is only an installer. A project built with TSIR
 ```text
 Makefile
 README.md
+commitlint.config.mjs      Commit message rules used by the commit-msg hook
 skills/tsir/
   SKILL.md                 Main product-first orchestrator
   reference/
     principles.md          Shared engineering principles
     checklists.md          Shared checklists
   <subskill>/SKILL.md      Subskills loaded on demand
+tests/acceptance/
+  README.md                How TSIR is tested
+  scenarios/               Scenario definitions A-I
+  fixtures/                Legacy app and bug-fix app fixtures
+  checks/                  Deterministic tests and evaluators
+  results/                 Deterministic results and live run status
+  run-agent-scenarios.sh   Live agent runner
 ```
+
+## Test TSIR
+
+Deterministic tests (no LLM):
+
+```sh
+make test
+```
+
+This checks skill integrity, installer behavior, scenario definitions, the transcript evaluator, and the project checker. All must pass.
+
+Live acceptance tests (real coding agent):
+
+```sh
+make test-live
+```
+
+This needs the `claude` or `codex` CLI with valid credentials. It installs TSIR into a disposable repo, runs each scenario, and saves the transcript and rubric result under `tests/acceptance/results/runs/`. Without an agent it exits 2 and marks nothing as passed.
+
+Static checks do not prove that an LLM follows the skills. Read `tests/acceptance/README.md` and `tests/acceptance/results/agent-runs.md` for the test rules and current results.
+
+## Commit messages
+
+The local `commit-msg` hook runs commitlint. The rules are in `commitlint.config.mjs` at the repository root (conventional commits, lowercase scope required, header up to 100 characters). Do not bypass the hook with `--no-verify`.
 
 ## Maintain TSIR
 

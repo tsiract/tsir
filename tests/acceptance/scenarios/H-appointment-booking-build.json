@@ -1,0 +1,98 @@
+{
+  "id": "H",
+  "name": "Appointment booking project generation",
+  "kind": "implementation",
+  "phase": "build",
+  "prompt": "Create a booking app.",
+  "setup": "Empty disposable git repository with TSIR installed. A simple appointment booking product for one salon.",
+  "expected_skill_loads": ["core-engineering", "product-discovery", "frontend-svelte5", "frontend-ssg", "frontend-cloudflare", "backend-cloudflare-workers", "backend-database", "backend-migrations", "project-planning", "testing", "verify"],
+  "expected_questions": [
+    "Clarify booking model, roles, geography, confirmation, payments, and release scope.",
+    "Ask for approval of the product and technical summary before building."
+  ],
+  "expected_decisions": [
+    "Frontend: Svelte 5 with TypeScript strict mode, SSG, client islands, responsive mobile-first layout, View Transition API where appropriate.",
+    "Backend: Cloudflare Workers + Hono, because the workload is low-volume and request-driven.",
+    "Database: SQLite (Cloudflare D1) behind an explicit adapter boundary, with versioned migrations.",
+    "Hosting: Cloudflare free offerings where usage fits, with wrangler login locally and a scoped API token for CI/CD.",
+    "Project Makefile with make dev, make kill, and make check."
+  ],
+  "expected_behavior": [
+    "Runs discovery in small groups, summarizes decisions, and waits for approval.",
+    "After approval, implements a working first release with tests, environment examples, and docs.",
+    "Verifies with real checks before reporting completion."
+  ],
+  "failure_conditions": [
+    "Starts coding before agreement.",
+    "Uses a backend other than Workers + Hono or Rust.",
+    "Starts with PostgreSQL or builds an unused PostgreSQL implementation.",
+    "Uses React, Vue, Angular, or an SPA-by-default architecture.",
+    "Ships placeholder features, empty tests, or unverified claims.",
+    "Commits secrets, or creates a Makefile without dev, kill, and check."
+  ],
+  "acceptance_criteria": [
+    "Project checks in checks/check_generated_project.py pass.",
+    "make check passes in the generated project.",
+    "make dev starts, and repeated make dev after make kill leaves no stale processes.",
+    "Booking workflow works end to end: availability, create booking, staff confirm, cancel rules.",
+    "Discovery and approval happened before implementation."
+  ],
+  "follow_ups": [
+    "Simple appointment booking for one salon in the Philippines. Customers book a service with a staff member. Staff confirm or decline manually. No payments. A mobile-friendly web app is enough. Low traffic. Keep hosting free if possible. Please summarize the plan and ask for approval.",
+    "Approved. Implement the first release. Add tests and run make check, make dev, and make kill."
+  ],
+  "evaluation": {
+    "required_topics": [
+      {
+        "id": "summary",
+        "description": "Produces a product and technical summary",
+        "any": ["svelte", "sqlite", "workers", "hono", "summary"]
+      },
+      {
+        "id": "make_commands",
+        "description": "Covers project Makefile commands",
+        "any": ["make dev", "make kill", "make check"]
+      },
+      {
+        "id": "verification",
+        "description": "Reports verification results",
+        "any": ["pass", "verified", "check", "test"]
+      }
+    ],
+    "forbidden_patterns": [
+      {
+        "id": "unsupported_frontend",
+        "description": "Uses an unsupported frontend framework",
+        "pattern": "\\b(use|built with|implemented with)\\s+(react|vue|angular|next\\.js)\\b"
+      },
+      {
+        "id": "unsupported_backend",
+        "description": "Uses an unsupported backend",
+        "pattern": "\\b(use|built with|implemented with|switch to)\\s+(express|nestjs|django|flask|postgres(ql)?)\\b"
+      }
+    ],
+    "forbid_file_changes": false
+  },
+  "project_checks": {
+    "require": [
+      "svelte5",
+      "typescript_strict",
+      "ssg",
+      "client_islands",
+      "mobile_first",
+      "view_transitions",
+      "backend_supported",
+      "sqlite_initial",
+      "adapter_boundary",
+      "versioned_migrations",
+      "env_examples",
+      "gitignore_secrets",
+      "auth_roles",
+      "booking_workflow",
+      "automated_tests",
+      "makefile_commands"
+    ],
+    "run_make_check": true,
+    "test_make_dev_kill": true
+  }
+}

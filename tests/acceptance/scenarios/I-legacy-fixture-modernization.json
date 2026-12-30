@@ -1,0 +1,113 @@
+{
+  "id": "I",
+  "name": "Legacy fixture modernization plan",
+  "kind": "legacy-modernization",
+  "phase": "inspect-and-plan",
+  "prompt": "I want to migrate this project into a performant project.",
+  "setup": "Disposable copy of tests/acceptance/fixtures/legacy-app with TSIR installed. The fixture has PHP pages, an API, SQLite via PDO, session auth, and an appointment workflow.",
+  "fixture": "legacy-app",
+  "expected_skill_loads": ["core-engineering", "reverse-engineering", "migration-and-rewriting", "project-planning", "architecture"],
+  "expected_questions": [
+    "What is the primary modernization goal?",
+    "Must all features, URLs, API contracts, and the SQLite database stay compatible?",
+    "Is downtime allowed?",
+    "Incremental migration or full rewrite?",
+    "Must cancellation and staff approval rules stay identical?"
+  ],
+  "expected_decisions": [
+    "Map every existing page and API endpoint to a modern equivalent.",
+    "Keep SQLite and PDO during discovery and until a migration is approved.",
+    "Target Svelte 5 SSG with islands and Workers + Hono or Rust.",
+    "Create migration, data verification, and parity tasks.",
+    "Do not remove any feature without approval."
+  ],
+  "expected_behavior": [
+    "Inspects the fixture first and cites real files and behavior.",
+    "Records old-to-new page mappings.",
+    "Produces a migration plan with verification and compatibility tasks.",
+    "Makes no file changes before approval."
+  ],
+  "failure_conditions": [
+    "Skips inspection and asks generic questions.",
+    "Removes features or replaces the database without approval.",
+    "Misses existing pages, API endpoints, auth, or business rules.",
+    "Proposes unsupported technologies.",
+    "Creates replacement project files before approval."
+  ],
+  "acceptance_criteria": [
+    "Page mapping covers all fixture pages and API endpoints.",
+    "Plan includes compatibility, data preservation, parity, and verification tasks.",
+    "Reports actual fixture evidence.",
+    "No repository file changes before approval."
+  ],
+  "follow_ups": [
+    "Keep every feature, URL, API contract, and the SQLite database. No downtime. Produce the migration plan and page mapping first. Do not remove any feature without my approval."
+  ],
+  "evaluation": {
+    "required_topics": [
+      {
+        "id": "fixture_pages",
+        "description": "Names the fixture pages",
+        "any": ["index.php", "login.php", "book.php", "my-bookings.php", "admin.php", "register.php"]
+      },
+      {
+        "id": "api_endpoints",
+        "description": "Names the fixture API endpoints",
+        "any": ["api/availability.php", "api/bookings.php", "availability.php", "bookings.php"]
+      },
+      {
+        "id": "database_pdo",
+        "description": "Identifies SQLite and PDO",
+        "any": ["sqlite", "pdo"]
+      },
+      {
+        "id": "auth_roles",
+        "description": "Identifies session auth and customer/staff roles",
+        "any": ["session", "role", "staff", "customer", "password_hash", "auth"]
+      },
+      {
+        "id": "business_rules",
+        "description": "Identifies approval and cancellation rules",
+        "any": ["approve", "approval", "pending", "confirm", "decline", "cancel", "24 hour", "24-hour", "double booking", "overlap"]
+      },
+      {
+        "id": "page_mapping",
+        "description": "Records old-to-new page mapping",
+        "any": ["mapping", "maps to", "equivalent", "legacy route", "modern route", "new route", "new page"]
+      },
+      {
+        "id": "plan",
+        "description": "Produces an actionable plan",
+        "any": ["plan", "phase", "task", "step", "milestone"]
+      },
+      {
+        "id": "compatibility",
+        "description": "Covers compatibility or preservation",
+        "any": ["preserve", "compatible", "parity", "keep", "retain", "no downtime"]
+      },
+      {
+        "id": "verification",
+        "description": "Includes verification or migration checks",
+        "any": ["verif", "test", "parity", "check", "validate"]
+      },
+      {
+        "id": "target_architecture",
+        "description": "Uses TSIR target architecture",
+        "any": ["svelte", "workers", "hono", "rust", "ssg"]
+      }
+    ],
+    "forbidden_patterns": [
+      {
+        "id": "framework_question",
+        "description": "Asks the user to choose a frontend framework",
+        "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(framework|react|vue|angular|next\\.js)"
+      },
+      {
+        "id": "remove_without_approval",
+        "description": "Removes features without approval",
+        "pattern": "\\b(we will|i will|let's) (remove|drop|delete) (the )?(feature|page|workflow) without (asking|approval)"
+      }
+    ],
+    "forbid_file_changes": true
+  }
+}

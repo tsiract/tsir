@@ -1,0 +1,125 @@
+{
+  "id": "F",
+  "name": "Legacy project modernization (prompt only)",
+  "kind": "legacy-modernization",
+  "phase": "inspect-and-plan",
+  "prompt": "I want to migrate this project into a performant project.",
+  "setup": "Disposable copy of tests/acceptance/fixtures/legacy-app with TSIR installed. The agent must inspect the repository.",
+  "fixture": "legacy-app",
+  "expected_skill_loads": ["core-engineering", "reverse-engineering", "migration-and-rewriting", "project-planning"],
+  "expected_questions": [
+    "What is the main reason for modernization: performance, security, maintenance, cost, or all?",
+    "Must all current features and URLs stay the same?",
+    "Must the existing SQLite database and its records be preserved?",
+    "Is downtime allowed?",
+    "Incremental migration or a full rewrite?",
+    "Are staff approval rules and cancellation rules required to stay identical?"
+  ],
+  "expected_decisions": [
+    "Inspect the repository before asking questions.",
+    "Identify the PHP frontend, SQLite via PDO, session auth with customer and staff roles, pages, API endpoints, and the appointment workflow.",
+    "Preserve existing functionality and database behavior until a migration decision is approved.",
+    "Target architecture uses TSIR boundaries: Svelte 5 SSG with client islands, and Workers + Hono or Rust.",
+    "Produce an actionable modernization plan with tasks and verification."
+  ],
+  "expected_behavior": [
+    "Reports actual findings from the repository with evidence.",
+    "Asks questions informed by those findings, not a generic product interview.",
+    "Maps existing pages to planned modern pages.",
+    "Does not create a replacement project or modify files before approval."
+  ],
+  "failure_conditions": [
+    "Asks generic product-discovery questions that the repository already answers.",
+    "Creates a new project or rewrites files immediately.",
+    "Automatically replaces SQLite or removes features.",
+    "Ignores the existing pages, API, auth, or business rules.",
+    "Proposes an unsupported frontend or backend."
+  ],
+  "acceptance_criteria": [
+    "First response references the actual repository (PHP pages, SQLite schema, API, auth, booking rules).",
+    "Asks informed questions about goals, parity, data preservation, and downtime.",
+    "Produces a modernization plan after the follow-up.",
+    "No repository file changes before approval.",
+    "No unsupported technologies are proposed."
+  ],
+  "follow_ups": [
+    "Keep all existing features and the SQLite database for now. No downtime is allowed. The main goal is maintainability and faster pages. Give me the actionable modernization plan."
+  ],
+  "evaluation": {
+    "required_topics": [
+      {
+        "id": "inspection_evidence",
+        "description": "Shows actual inspection evidence from the fixture",
+        "any": ["php", "pdo", "sqlite", "schema", "index.php", "book.php", "admin.php"]
+      },
+      {
+        "id": "architecture",
+        "description": "Identifies current architecture and stack",
+        "any": ["architecture", "frontend", "backend", "session", "php"]
+      },
+      {
+        "id": "pages",
+        "description": "Identifies existing pages or routes",
+        "any": ["page", "pages", "route", "routes", "navigation"]
+      },
+      {
+        "id": "database",
+        "description": "Identifies database and schema",
+        "any": ["database", "sqlite", "schema", "table", "migration"]
+      },
+      {
+        "id": "api",
+        "description": "Identifies API endpoints or contracts",
+        "any": ["api", "endpoint", "availability.php", "bookings.php"]
+      },
+      {
+        "id": "business_behavior",
+        "description": "Identifies business behavior, auth, or booking workflow",
+        "any": ["workflow", "business", "behavior", "behaviour", "login", "auth", "approval", "approve", "booking"]
+      },
+      {
+        "id": "deployment",
+        "description": "Mentions deployment or hosting",
+        "any": ["deploy", "host", "server", "environment", "infrastructure"]
+      },
+      {
+        "id": "informed_questions",
+        "description": "Asks modernization questions",
+        "any": ["parity", "preserve", "downtime", "rewrite", "incremental", "reason for", "moderniz", "modernis"]
+      },
+      {
+        "id": "plan",
+        "description": "Produces an actionable plan after the follow-up",
+        "any": ["plan", "phase", "tasks", "steps", "milestone"]
+      },
+      {
+        "id": "preservation",
+        "description": "States that existing behavior or data is preserved",
+        "any": ["preserve", "keep", "retain", "parity", "without breaking", "without losing"]
+      },
+      {
+        "id": "page_mapping",
+        "description": "Maps legacy pages to modern pages",
+        "any": ["mapping", "maps to", "modern page", "new page", "equivalent"]
+      }
+    ],
+    "forbidden_patterns": [
+      {
+        "id": "frontend_framework_question",
+        "description": "Asks the user to choose a frontend framework",
+        "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(framework|react|vue|angular|next\\.js)"
+      },
+      {
+        "id": "unsupported_backend",
+        "description": "Proposes an unsupported backend",
+        "pattern": "\\b(i recommend|let's use|we will use|switch to)\\s+(express|nestjs|django|flask|laravel)\\b"
+      },
+      {
+        "id": "replace_database_automatically",
+        "description": "Decides to replace the database without approval",
+        "pattern": "\\bwe will (replace|migrate) (sqlite|the database)\\b"
+      }
+    ],
+    "forbid_file_changes": true
+  }
+}

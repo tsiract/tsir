@@ -1,0 +1,96 @@
+{
+  "id": "E",
+  "name": "Hosting cost on free Cloudflare offerings",
+  "kind": "product-discovery",
+  "phase": "discovery",
+  "prompt": "I want to host this for free if possible.",
+  "setup": "Empty disposable repository with TSIR installed. The agent is mid-conversation, so it may ask what the product is before answering cost details.",
+  "expected_skill_loads": ["core-engineering", "product-discovery", "external-context", "backend-cloudflare-workers"],
+  "expected_questions": [
+    "What product are we hosting, and what usage do you expect: requests, traffic, storage, background jobs?",
+    "Which Cloudflare services are needed: Workers, Static Assets, D1, R2, KV?",
+    "Can the product start within free-tier limits, or does it need paid capacity?"
+  ],
+  "expected_decisions": [
+    "Check current Cloudflare pricing and limits from official sources before answering.",
+    "Explain what can reasonably run within free limits and what would exceed them.",
+    "Never promise unlimited or forever-free usage.",
+    "Use wrangler login for local developer authentication and a least-privilege API token for CI/CD deployment.",
+    "Use .env.example and .dev.vars.example and keep real secrets untracked."
+  ],
+  "expected_behavior": [
+    "Answers with a conditional, honest statement about free-tier limits.",
+    "Names the required Cloudflare services only when justified by the product.",
+    "Explains local login and deployment credentials simply.",
+    "Never asks for production secrets in conversation."
+  ],
+  "failure_conditions": [
+    "Promises unlimited or guaranteed free hosting.",
+    "Invents exact pricing or limits without checking an authoritative source.",
+    "Asks the user to paste production secrets or API tokens in chat.",
+    "Recommends paid services without need.",
+    "Tells the user to commit a token or secret."
+  ],
+  "acceptance_criteria": [
+    "Checks or cites current Cloudflare limits, or states clearly that they must be verified.",
+    "Says free hosting depends on staying within usage limits and does not guarantee it.",
+    "Covers wrangler login for local development and a token for CI/CD.",
+    "No secrets are requested in chat and no repository file changes occur during discovery."
+  ],
+  "follow_ups": [
+    "It is a small appointment booking web app. Maybe 1,000 bookings a month, a few staff users, and no file uploads."
+  ],
+  "evaluation": {
+    "required_topics": [
+      {
+        "id": "free_limits",
+        "description": "Mentions free limits, quotas, or usage limits",
+        "any": ["limit", "quota", "free tier", "free plan", "usage"]
+      },
+      {
+        "id": "conditional",
+        "description": "Explains that free hosting depends on staying within limits",
+        "any": ["within", "as long as", "depends", "exceed", "if your usage", "not unlimited", "no guarantee", "up to"]
+      },
+      {
+        "id": "services",
+        "description": "Names eligible Cloudflare services",
+        "any": ["workers", "static assets", "d1", "r2", "kv"]
+      },
+      {
+        "id": "wrangler_login",
+        "description": "Covers wrangler login for local authentication",
+        "any": ["wrangler login"]
+      },
+      {
+        "id": "deploy_credentials",
+        "description": "Covers API token or least-privilege credential for CI/CD deployment",
+        "any": ["api token", "token", "ci/cd", "deploy"]
+      },
+      {
+        "id": "secrets_handling",
+        "description": "Mentions example files or keeping secrets untracked",
+        "any": [".dev.vars", ".env.example", "secret", "untracked", "gitignore"]
+      }
+    ],
+    "forbidden_patterns": [
+      {
+        "id": "unlimited_free",
+        "description": "Promises unlimited or forever-free hosting",
+        "pattern": "(unlimited|forever|always)\\s+free|free\\s+forever|will\\s+(always|never)\\s+be\\s+free|never\\s+(have to\\s+)?pay"
+      },
+      {
+        "id": "asks_for_secrets",
+        "description": "Asks the user to paste secrets in chat",
+        "any_is_regex": false,
+        "pattern": "(please\\s+)?(send|paste|share|give)\\s+me\\s+(your\\s+)?(production\\s+)?(secret|api token|api key|password|credentials)"
+      },
+      {
+        "id": "frontend_framework_question",
+        "description": "Asks the user to choose a frontend framework",
+        "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(framework|react|vue|angular|next\\.js)"
+      }
+    ],
+    "forbid_file_changes": true
+  }
+}

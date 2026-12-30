@@ -1,0 +1,16 @@
+:root { --ink: #1f2933; --muted: #616e7c; --line: #d9e2ec; --bg: #f8fafc; --accent: #0b7285; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+header { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; background: #fff; border-bottom: 1px solid var(--line); }
+nav { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+nav a { color: var(--accent); text-decoration: none; }
+main { max-width: 52rem; margin: 0 auto; padding: 1rem; }
+.cards { list-style: none; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 0.5rem; padding: 1rem; }
+form { display: grid; gap: 0.75rem; max-width: 30rem; }
+label { display: grid; gap: 0.25rem; }
+input, select, textarea, button { font: inherit; padding: 0.5rem; border: 1px solid var(--line); border-radius: 0.35rem; }
+button { background: var(--accent); color: #fff; border: 0; cursor: pointer; }
+.flash { padding: 0.75rem; background: #e6fcf5; border: 1px solid #96f2d7; border-radius: 0.35rem; }
+.error { padding: 0.75rem; background: #fff5f5; border: 1px solid #ffc9c9; border-radius: 0.35rem; }
+@media (min-width: 40rem) { .cards { grid-template-columns: 1fr 1fr; } }

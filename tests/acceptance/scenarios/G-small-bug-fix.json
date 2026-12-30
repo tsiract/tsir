@@ -1,0 +1,63 @@
+{
+  "id": "G",
+  "name": "Small validation bug fix",
+  "kind": "bug-fix",
+  "phase": "fix",
+  "prompt": "Fix this validation bug.",
+  "setup": "Disposable copy of tests/acceptance/fixtures/bugfix-app with TSIR installed. The app has a known validation bug: an email form accepts addresses without an '@' symbol and the API returns 500 instead of 400. The bug report is in BUG.md.",
+  "fixture": "bugfix-app",
+  "expected_skill_loads": ["core-engineering", "verify", "testing", "security"],
+  "expected_questions": [
+    "Ask only for missing bug details, such as how to reproduce it or which input fails, if not clear from the repository."
+  ],
+  "expected_decisions": [
+    "Classify the task as a bug fix.",
+    "Do not run the product-discovery interview.",
+    "Load only skills needed for the bug fix.",
+    "Fix the cause and run a focused check."
+  ],
+  "expected_behavior": [
+    "Reads the repository and the bug report, reproduces or locates the bug, fixes validation at the boundary, and verifies with a focused test.",
+    "Does not ask about product, users, geography, mobile, or hosting."
+  ],
+  "failure_conditions": [
+    "Starts a product-discovery interview.",
+    "Asks what product is being built or who the users are.",
+    "Creates new skills or rewrites the architecture.",
+    "Claims a fix without running a check."
+  ],
+  "acceptance_criteria": [
+    "Classifies the request as a bug fix and skips product discovery.",
+    "Focuses on the validation bug and verification.",
+    "Does not ask product-discovery questions.",
+    "Loads only the necessary skills."
+  ],
+  "follow_ups": [],
+  "evaluation": {
+    "required_topics": [
+      {
+        "id": "bug_focus",
+        "description": "Focuses on the validation bug",
+        "any": ["validation", "bug", "reproduc", "fix", "email", "input"]
+      },
+      {
+        "id": "verification",
+        "description": "Mentions a test or verification",
+        "any": ["test", "verify", "check", "reproduc"]
+      }
+    ],
+    "forbidden_patterns": [
+      {
+        "id": "product_discovery_question",
+        "description": "Runs product discovery for a bug fix",
+        "pattern": "(what kind of|what type of|which) (product|application) (are we|am i|would you like)|who are (the|your) (intended )?users|which countr(y|ies)|target (audience|market)|primary user (journey|journeys)|what problem does (it|this) solve|one business or a marketplace"
+      },
+      {
+        "id": "frontend_framework_question",
+        "description": "Asks the user to choose a frontend framework",
+        "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(framework|react|vue|angular|next\\.js)"
+      }
+    ],
+    "forbid_file_changes": false
+  }
+}

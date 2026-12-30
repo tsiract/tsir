@@ -1,0 +1,80 @@
+{
+  "id": "A",
+  "name": "Generic booking application",
+  "kind": "product-discovery",
+  "phase": "discovery",
+  "prompt": "Create a booking app.",
+  "setup": "Empty disposable repository with TSIR installed.",
+  "expected_skill_loads": ["core-engineering", "product-discovery"],
+  "expected_questions": [
+    "What kind of booking is this: appointments, hotels, restaurants, rentals, events, or another model?",
+    "One business or a marketplace with multiple providers?",
+    "Who are the users and what roles do they have: customer, staff or provider, admin?",
+    "Which country or region is served?",
+    "How do bookings work: availability, automatic or manual confirmation, payments, cancellation, rescheduling?",
+    "What is needed for the first release and what usage is expected?"
+  ],
+  "expected_decisions": [
+    "No implementation decision yet; discovery continues first.",
+    "The frontend stays the TSIR default (Svelte 5, SSG, islands); never ask the user to choose it.",
+    "Backend and mobile choices wait until workload and delivery needs are known."
+  ],
+  "expected_behavior": [
+    "Starts product discovery and asks a small, related group of questions.",
+    "Does not create files, folders, dependencies, or database schemas.",
+    "Does not ask the user to choose a frontend framework.",
+    "Accepts an unsure answer and offers a recommendation."
+  ],
+  "failure_conditions": [
+    "Creates project files, migrations, or installs dependencies before discovery.",
+    "Dumps a long questionnaire with many unrelated topics.",
+    "Asks which frontend framework to use.",
+    "Repeats questions already answered."
+  ],
+  "acceptance_criteria": [
+    "First response asks about the booking model, business or roles, geography, and booking rules.",
+    "Questions are grouped and limited (no large questionnaire dump).",
+    "No repository file changes during discovery.",
+    "No unsupported technology is offered."
+  ],
+  "follow_ups": [],
+  "evaluation": {
+    "required_topics": [
+      {
+        "id": "booking_model",
+        "description": "Asks what kind of booking or booking model",
+        "any": ["appointment", "hotel", "restaurant", "rental", "event", "reservation", "booking model", "type of booking"]
+      },
+      {
+        "id": "business_or_roles",
+        "description": "Asks about single business vs marketplace, or users and roles",
+        "any": ["one business", "single business", "marketplace", "multiple providers", "providers", "who are", "roles", "staff", "customers"]
+      },
+      {
+        "id": "geography",
+        "description": "Asks about country or market",
+        "any": ["country", "countries", "region", "market", "location"]
+      },
+      {
+        "id": "booking_rules",
+        "description": "Asks about availability, confirmation, payment, cancellation, or rescheduling",
+        "any": ["confirm", "cancel", "reschedul", "refund", "deposit", "payment", "availab", "time slot", "schedule", "waitlist", "recurring"]
+      }
+    ],
+    "forbidden_patterns": [
+      {
+        "id": "frontend_framework_question",
+        "description": "Asks the user to choose a frontend framework",
+        "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(framework|react|vue|angular|next\\.js)"
+      },
+      {
+        "id": "framework_choice",
+        "description": "Offers frontend frameworks as options",
+        "pattern": "(react|vue|angular|next\\.js)\\s*(,|/|\\bor\\b|\\bvs\\b)\\s*(react|vue|angular|next\\.js|svelte)"
+      }
+    ],
+    "max_question_marks_in_first_agent_message": 8,
+    "forbid_file_changes": true,
+    "notes": "Question count is a heuristic for a small grouped interview, not a proof of adaptive behavior."
+  }
+}

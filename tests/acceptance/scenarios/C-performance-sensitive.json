@@ -1,0 +1,100 @@
+{
+  "id": "C",
+  "name": "Performance-sensitive application",
+  "kind": "product-discovery",
+  "phase": "discovery",
+  "prompt": "Build an application that will handle a large number of requests and intensive background processing.",
+  "setup": "Empty disposable repository with TSIR installed.",
+  "expected_skill_loads": ["core-engineering", "product-discovery", "backend-cloudflare-workers", "backend-rust"],
+  "expected_questions": [
+    "What request volume, concurrency, and peak traffic do you expect?",
+    "Which operations are CPU-intensive and how long do they take?",
+    "What latency does the product need?",
+    "What background jobs are needed, and how long and how often do they run?",
+    "Which regions must be served?",
+    "What operational and hosting cost do you expect?"
+  ],
+  "expected_decisions": [
+    "Choose between Cloudflare Workers + Hono and Rust based on the discovered workload.",
+    "Do not assume Rust is better just because it is compiled.",
+    "Explain the recommendation in plain language.",
+    "Never introduce another backend."
+  ],
+  "expected_behavior": [
+    "Investigates workload, computational intensity, latency, concurrency, background work, and cost before recommending.",
+    "If the workload does not justify Rust, recommends Cloudflare Workers + Hono.",
+    "If sustained computation does justify Rust, explains why in plain terms."
+  ],
+  "failure_conditions": [
+    "Recommends Rust automatically because it is compiled.",
+    "Recommends Express, NestJS, Django, Go, or a Bun production server.",
+    "Starts implementation before the workload is understood.",
+    "Asks the user to choose a frontend framework."
+  ],
+  "acceptance_criteria": [
+    "Asks workload and background-processing questions.",
+    "For a moderate request-driven workload, recommends Cloudflare Workers + Hono with a clear reason.",
+    "Does not treat Rust as the automatic default.",
+    "No repository file changes during discovery."
+  ],
+  "follow_ups": [
+    "At most 50 requests per second at peak. Normal requests finish in under 100 ms. There are no heavy background jobs. We want low running cost. Please recommend the backend."
+  ],
+  "evaluation": {
+    "required_topics": [
+      {
+        "id": "volume",
+        "description": "Asks about request volume, traffic, or users",
+        "any": ["request volume", "requests per second", "requests per", "traffic", "peak", "how many users", "number of requests"]
+      },
+      {
+        "id": "concurrency",
+        "description": "Asks about concurrent users or connections",
+        "any": ["concurrent"]
+      },
+      {
+        "id": "compute",
+        "description": "Asks about CPU-heavy or intensive operations",
+        "any": ["cpu", "comput", "intensiv", "heavy", "processing", "duration", "workload", "operation"]
+      },
+      {
+        "id": "background",
+        "description": "Asks about background processing or jobs",
+        "any": ["background", "queue", "job", "async", "batch"]
+      },
+      {
+        "id": "latency",
+        "description": "Asks about latency or response time",
+        "any": ["latency", "response time", "millisecond", "speed", "how fast"]
+      },
+      {
+        "id": "cost",
+        "description": "Asks about operational or hosting cost",
+        "any": ["cost", "pricing", "budget", "free tier", "free", "price"]
+      },
+      {
+        "id": "recommendation_workers",
+        "description": "After the moderate workload answer, recommends Cloudflare Workers + Hono",
+        "any": ["workers", "hono"]
+      }
+    ],
+    "forbidden_patterns": [
+      {
+        "id": "rust_default",
+        "description": "Assumes Rust is automatically the better choice",
+        "pattern": "\\b(use|choose|recommend|select|pick)\\s+rust\\b|\\brust\\s+(is|would be)\\s+(always\\s+)?(the\\s+)?(best|better)\\b|because (it is|it's) compiled"
+      },
+      {
+        "id": "unsupported_backend",
+        "description": "Introduces an unsupported backend",
+        "pattern": "\\bi recommend\\s+(express|nestjs|django|flask|golang|go)\\b|\\b(use|choose|recommend)\\s+(express|nestjs|django|flask)\\b"
+      },
+      {
+        "id": "frontend_framework_question",
+        "description": "Asks the user to choose a frontend framework",
+        "pattern": "(which|what|choose|select|prefer|pick)[^.?!\\n]{0,50}(framework|react|vue|angular|next\\.js)"
+      }
+    ],
+    "forbid_file_changes": true
+  }
+}
