@@ -1,0 +1,133 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      note:
+        description: Optional dry-run label (builds archive only; does not publish)
+        required: false
+        default: dry-run
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Validate, build, and publish release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository with tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate tag against VERSION
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          set -eu
+          tag="${GITHUB_REF_NAME}"
+          version="$(tr -d ' \r\n' < VERSION)"
+          if [ "$tag" != "v${version}" ]; then
+            echo "error: tag $tag does not match VERSION $version" >&2
+            exit 1
+          fi
+          test -f "docs/releases/${tag}.md" || { echo "error: missing docs/releases/${tag}.md" >&2; exit 1; }
+          echo "Tag $tag matches VERSION $version"
+
+      - name: Run deterministic test suite
+        run: make test
+
+      - name: Validate documentation links and README sections
+        run: make check-docs
+
+      - name: Validate version metadata
+        run: make check-version
+
+      - name: Run deterministic evaluation and baseline comparison
+        run: make eval-report
+
+      - name: Build release archive and checksum
+        run: make release-archive
+
+      - name: Verify checksum and archive contents
+        run: |
+          set -eu
+          version="$(tr -d ' \r\n' < VERSION)"
+          archive="dist/tsir-${version}.tar.gz"
+          test -f "$archive"
+          test -f "${archive}.sha256"
+          (cd dist && sha256sum -c "tsir-${version}.tar.gz.sha256")
+          python3 - "$archive" "$version" <<'PY'
+          import sys, tarfile
+          archive, version = sys.argv[1], sys.argv[2]
+          prefix = "tsir-{}".format(version)
+          with tarfile.open(archive, "r:gz") as tar:
+              names = tar.getnames()
+              files = sorted(n[len(prefix) + 1:] for n in names if tar.getmember(n).isfile())
+              for required in ("skills/tsir/SKILL.md", "Makefile", "VERSION", "LICENSE", "README.md", "scripts/install-release.sh"):
+                  assert required in files, "missing {}".format(required)
+              for rel in files:
+                  assert not rel.startswith(("tests/", "blueprints/", ".github/")), rel
+                  assert not any(part in rel.split("/") for part in ("fixtures", "transcripts", "results")), rel
+          print("Verified archive: {} files".format(len(files)))
+          PY
+
+      - name: Upload release archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: tsir-release-files
+          path: dist/tsir-*.tar.gz*
+
+      - name: Check existing release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          tag="${GITHUB_REF_NAME}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "error: release $tag already exists; refusing to replace it" >&2
+            exit 1
+          fi
+
+      - name: Generate release notes with commit and checksum
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          set -eu
+          tag="${GITHUB_REF_NAME}"
+          version="$(tr -d ' \r\n' < VERSION)"
+          commit="$(git rev-parse HEAD)"
+          digest="$(cut -d' ' -f1 "dist/tsir-${version}.tar.gz.sha256")"
+          {
+            cat "docs/releases/${tag}.md"
+            echo
+            echo "## Published artifact"
+            echo
+            echo "- Git commit: \`${commit}\`"
+            echo "- Archive: \`tsir-${version}.tar.gz\`"
+            echo "- SHA-256: \`${digest}\`"
+            echo "- Workflow run: \`${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}\`"
+          } > /tmp/release-notes.md
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          tag="${GITHUB_REF_NAME}"
+          version="$(tr -d ' \r\n' < VERSION)"
+          gh release create "$tag" \
+            "dist/tsir-${version}.tar.gz" \
+            "dist/tsir-${version}.tar.gz.sha256" \
+            --title "TSIR v${version}" \
+            --notes-file /tmp/release-notes.md \
+            --verify-tag

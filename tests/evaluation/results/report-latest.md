@@ -1,8 +1,8 @@
 # TSIR Evaluation Report
 
 - Kind: `report`
-- Generated: `2026-12-30T05:49:18Z`
-- TSIR commit: `cd64e7f39945c4d6a6bb68b67c740c9383ea81b8` (branch `main`, dirty: True)
+- Generated: `2026-12-30T06:24:26Z`
+- TSIR commit: `ee96e680462dd418ffff8af24118a53518c3f997` (branch `main`, dirty: True)
 - Evaluation version: `phase4-v1`
 - Thresholds profile: `baseline-v1`
 
@@ -106,8 +106,8 @@ Status: **COMPARED**. 4 unchanged baseline limitation(s)
 
 ## Reproducibility
 
-- TSIR commit: `cd64e7f39945c4d6a6bb68b67c740c9383ea81b8`; branch: `main`; worktree dirty at evaluation: True
-- Generated (UTC): `2026-12-30T05:49:18Z`
+- TSIR commit: `ee96e680462dd418ffff8af24118a53518c3f997`; branch: `main`; worktree dirty at evaluation: True
+- Generated (UTC): `2026-12-30T06:24:26Z`
 - Thresholds snapshot: `baseline-v1`
 - Live runs: none. No transcript or artifact references exist.
 

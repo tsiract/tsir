@@ -1,3 +1,11 @@
+# Release archives are generated artifacts.
+/dist/
+
+# Local evaluation transcripts and live run directories.
+/tests/evaluation/transcripts/*/
+/tests/acceptance/results/runs/
+
+# Local OS and editor files.
+.DS_Store
 __pycache__/
 *.pyc
-.DS_Store

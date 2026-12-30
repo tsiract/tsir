@@ -1,0 +1,68 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  deterministic:
+    name: Deterministic checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run deterministic test suite
+        run: make test
+
+      - name: Validate documentation links and README sections
+        run: make check-docs
+
+      - name: Validate version metadata
+        run: make check-version
+
+      - name: Run deterministic evaluation and baseline comparison
+        run: make eval-report
+
+      - name: Build release archive
+        run: make release-archive
+
+      - name: Verify release checksum
+        run: cd dist && sha256sum -c "tsir-$(cat ../VERSION).tar.gz.sha256"
+
+      - name: Verify archive contents
+        run: |
+          python3 - <<'PY'
+          import tarfile
+          from pathlib import Path
+          version = Path("VERSION").read_text(encoding="utf-8").strip()
+          archive = Path("dist") / "tsir-{}.tar.gz".format(version)
+          prefix = "tsir-{}".format(version)
+          with tarfile.open(str(archive), "r:gz") as tar:
+              names = tar.getnames()
+              files = [n[len(prefix) + 1:] for n in names if tar.getmember(n).isfile()]
+              assert "skills/tsir/SKILL.md" in files, "missing SKILL.md"
+              assert "scripts/install-release.sh" in files, "missing install-release.sh"
+              assert "VERSION" in files and "LICENSE" in files, "missing metadata"
+              for rel in files:
+                  assert not rel.startswith(("tests/", "blueprints/", ".github/")), rel
+                  assert not any(part in rel.split("/") for part in ("fixtures", "transcripts", "results")), rel
+                  assert Path(rel).name not in (".env", ".dev.vars"), rel
+          print("Archive content check passed ({} files)".format(len(files)))
+          PY
+
+      - name: Upload release archive artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tsir-release-archive
+          path: dist/tsir-*.tar.gz*
+          retention-days: 14

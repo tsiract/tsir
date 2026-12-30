@@ -1,0 +1,69 @@
+name: Live Evaluation (manual, paid)
+
+# Live agent evaluations can consume paid model credits. They are manual only and
+# are not required for ordinary commits or deterministic release validation.
+# Required repository secrets:
+#   TSIR_EVAL_AGENT_CMD - command that reads EVAL_PROMPT on stdin and writes agent text on stdout
+#   TSIR_EVAL_JUDGE_CMD - command that reads judge JSON on stdin and writes rubric JSON on stdout
+# Optional repository variable or secret:
+#   TSIR_EVAL_MODEL - non-secret model identifier recorded in results
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: Scenario pack to run
+        required: true
+        default: quick-smoke
+        type: choice
+        options:
+          - quick-smoke
+          - critical-gate
+          - full-suite
+          - architecture-boundaries
+          - migration-security
+
+permissions:
+  contents: read
+
+jobs:
+  live-eval:
+    name: Live agent evaluation
+    runs-on: ubuntu-latest
+    env:
+      TSIR_EVAL_ADAPTER: generic
+      TSIR_EVAL_AGENT_CMD: ${{ secrets.TSIR_EVAL_AGENT_CMD }}
+      TSIR_EVAL_JUDGE_CMD: ${{ secrets.TSIR_EVAL_JUDGE_CMD }}
+      TSIR_EVAL_MODEL: ${{ vars.TSIR_EVAL_MODEL }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check required evaluation configuration
+        run: |
+          if [ -z "${TSIR_EVAL_AGENT_CMD}" ]; then
+            echo "NOT RUN: secret TSIR_EVAL_AGENT_CMD is not configured. No live run was executed." >&2
+            exit 2
+          fi
+          if [ -z "${TSIR_EVAL_JUDGE_CMD}" ]; then
+            echo "NOT RUN: secret TSIR_EVAL_JUDGE_CMD is not configured. Unjudged runs never pass." >&2
+            exit 2
+          fi
+
+      - name: Run live evaluation through generic adapter
+        run: make eval-live SCENARIO=${{ inputs.scenario }}
+
+      - name: Upload live evaluation result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tsir-live-evaluation
+          path: |
+            tests/evaluation/results/live-latest.json
+            tests/evaluation/transcripts/
+          retention-days: 14
