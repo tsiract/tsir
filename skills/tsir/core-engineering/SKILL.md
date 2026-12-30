@@ -1,52 +1,59 @@
 # Core Engineering
 
-TSIR is an agentic engineering skill. It is not a framework, runtime, ORM, or ecosystem. It guides AI agents to make sound engineering decisions.
+TSIR is an agentic engineering skill collection. It is not a framework, runtime, ORM, or ecosystem. It guides AI agents to understand a product and make sound engineering decisions.
 
 ## When to use
 
-Use this skill for every project. Load other skills only when the project needs them.
+Use this skill for every request. Load other skills only when the work needs them.
 
 ## Core principles
 
-1. Minimalism over unnecessary abstraction.
-2. Simplicity over architectural complexity.
-3. Performance over convenience-driven dependencies.
-4. Resource efficiency over infrastructure extravagance.
-5. Monolith-first, modular-by-design.
-6. Open-source-first, paid services only when justified.
-7. SQLite-first, PostgreSQL-compatible.
-8. Cloudflare-first for frontend delivery.
-9. Explicit architecture over hidden magic.
-10. Production readiness from the beginning.
-11. Zero unnecessary mental overhead.
+1. Product first, technology conscious.
+2. Minimalism over unnecessary abstraction.
+3. Simplicity over architectural complexity.
+4. Performance over convenience-driven dependencies.
+5. Resource efficiency over infrastructure extravagance.
+6. Monolith-first, modular by design.
+7. Open-source first; paid services only when justified.
+8. SQLite first, PostgreSQL compatible.
+9. Cloudflare-first for deployment where it fits.
+10. Explicit architecture over hidden magic.
+11. Production readiness from the beginning.
 12. Every component must justify its existence.
 
 ## Ultimate objective
 
-Build software that is small, efficient, maintainable, reliable, and able to run on inexpensive hardware without sacrificing production quality.
+Build software that is small, efficient, maintainable, reliable, and able to run at low cost without sacrificing production quality.
 
 ## Working rules
 
 - Prefer the smallest solution that solves the real problem.
+- Reuse existing code before adding new code.
 - Do not add dependencies without justification.
 - Do not add services, pages, databases, or features unless needed.
 - Do not introduce microservices unless independent deployment is clearly needed.
 - Prefer modular monoliths with explicit module boundaries.
-- Prefer compiled, statically typed implementations.
+- Prefer compiled or statically typed implementations. Use TypeScript strict mode.
 - Validate external data at system boundaries.
 - Keep security and reliability in the architecture from the start.
 - Document only what exists.
 - Verify with real checks, not code generation alone.
 
-## Workflow
+## Minimal code discipline
 
-1. Discover: inspect repository, docs, tasks, Makefile, dependencies, tests, schemas, deployment.
-2. Analyze: identify needs, problems, bottlenecks, removable dependencies, missing functionality, security, migration risks.
-3. Architect: define modules, technology, database, APIs, data ownership, background work, deployment, testing.
-4. Plan: create actionable tasks and checkpoint state.
-5. Implement: small, testable increments.
-6. Verify: run quality gates and real checks.
-7. Deliver: update docs and tasks, summarize changes, tests, limitations, remaining work.
+- Prefer the shortest correct change.
+- Do not add features that were not requested.
+- Avoid speculative abstractions and unused extension points.
+- Keep diffs small and focused.
+- Remove dead code instead of commenting it out.
+
+## Communication discipline
+
+- State the main point first.
+- Remove filler and repetition. Keep sentences short.
+- Explain technical choices in plain language for nontechnical users.
+- End with the action, decision, or next step.
+- Do not add content that does not help the reader.
 
 ## Non-negotiables
 
@@ -57,3 +64,7 @@ Build software that is small, efficient, maintainable, reliable, and able to run
 - No silent fallbacks.
 - No unverified claims.
 - No fake implementations in production code.
+
+## Workflow
+
+Follow the main workflow in `skills/tsir/SKILL.md`: classify, discover, decide, summarize and agree, analyze and plan, implement, verify, deliver.

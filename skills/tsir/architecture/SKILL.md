@@ -2,7 +2,7 @@
 
 ## When to use
 
-Use this skill when defining or reviewing module boundaries, deployment shape, or system structure.
+Use this skill when defining or reviewing module boundaries, rendering strategy, deployment shape, or system structure.
 
 ## Default architecture
 
@@ -18,29 +18,36 @@ Use a modular monolith first. Organize code around business capabilities. Keep o
 - Explicit ownership of business logic.
 - No unnecessary shared abstractions.
 
-## Dockerized mindset
+## Frontend architecture
 
-Design the application as a small, self-contained, production-ready unit.
+- Default to static pages generated with Svelte 5.
+- Add client islands only for components that need browser interactivity.
+- Use progressive enhancement: pages should work before JavaScript loads where practical.
+- Use the View Transition API for navigation and transitions.
+- Do not split the app into a separate client-rendered SPA because it has admin pages or forms.
+- Keep public pages and authenticated or admin areas separated by clear routes and layout, not by different rendering stacks.
+- Verify current Svelte 5 and SvelteKit capabilities in official documentation before relying on an island pattern. Do not assume native island support exists.
 
-- Minimal runtime dependencies.
-- Multi-stage builds when useful.
-- Minimal base images.
-- Non-root execution.
-- Explicit filesystem requirements.
-- Configurable persistent volumes.
-- Health checks.
-- Graceful shutdown.
-- Predictable startup.
-- Reproducible builds.
-- Clear environment configuration.
+## Backend architecture
 
-Prefer one application image with modular internal components. Separate containers only for real operational or isolation needs.
+- Backend is Cloudflare Workers + Hono or Rust. See the relevant backend skill.
+- Keep HTTP handlers thin. Put business rules in modules with explicit interfaces.
+- Define API contracts explicitly and validate inputs at the boundary.
+- Keep persistence behind an explicit database interface so SQLite and PostgreSQL adapters stay swappable.
+- Prefer synchronous request handling and explicit background work over hidden async magic.
+
+## Deployment shape
+
+Choose the deployment target from real requirements.
+
+- Cloudflare: Workers for the backend, Workers Static Assets for the static frontend, and only the Cloudflare resources the product needs.
+- Self-hosted: a small number of well-understood services on inexpensive hardware. See `infrastructure-self-hosting`.
+
+Avoid unnecessary infrastructure separation, Kubernetes, service meshes, message brokers, and heavyweight observability unless genuinely needed.
 
 ## Low-resource engineering
 
-Design for inexpensive mini PCs and modest self-hosted hardware.
-
-Avoid assuming large RAM, many CPUs, GPUs, expensive managed databases, Kubernetes, or multiple servers.
+Design for modest hardware and low running cost.
 
 Priorities:
 
@@ -49,25 +56,20 @@ Priorities:
 3. Minimize storage.
 4. Minimize network traffic.
 5. Minimize background processes.
-6. Minimize image size.
-7. Minimize startup time.
-8. Minimize operational complexity.
+6. Minimize startup time.
+7. Minimize operational complexity.
 
 Engineering rules:
 
-- Bounded concurrency.
+- Bounded concurrency and bounded queues.
 - No unnecessary worker pools.
 - No unbounded in-memory caches.
 - No excessive database connections.
-- No unnecessary polling.
-- Event-driven execution when appropriate.
+- No unnecessary polling. Use events or scheduled work when appropriate.
 - Lazy initialization when beneficial.
-- Efficient serialization.
-- Avoid unnecessary allocations.
-- Support ARM64 and x86_64 when practical.
+- Efficient serialization. Avoid unnecessary allocations.
 - Graceful operation under resource pressure.
-- Avoid Kubernetes, service meshes, message brokers, and heavyweight observability unless genuinely needed.
 
 ## Decisions
 
-Explain significant decisions with concise ADRs. Keep them short and factual.
+Record significant decisions as short, factual ADRs: context, decision, alternatives, consequences. Use `design-lineage` to keep decisions aligned with the code.

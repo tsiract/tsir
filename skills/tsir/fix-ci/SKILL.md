@@ -11,3 +11,4 @@ Use this skill when CI fails.
 - Do not weaken tests to make CI pass.
 - Report the root cause and the fix.
 - Verify the failing check locally when possible.
+- Keep workflow changes minimal and secure.

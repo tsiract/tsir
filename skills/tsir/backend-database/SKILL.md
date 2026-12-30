@@ -2,83 +2,60 @@
 
 ## When to use
 
-Use this skill for database design and data access.
+Use this skill for database design, persistence interfaces, database selection, and schema strategy.
 
-## Core rule
+## Supported databases
 
-SQLite is the mandatory starting database for new projects. PostgreSQL is the second supported adapter and must be switchable through configuration.
+TSIR supports SQLite and PostgreSQL only.
 
-## Adapter architecture
+## New projects
 
-Support two adapters:
+SQLite is the mandatory starting database.
 
-1. SQLite (default).
-2. PostgreSQL.
+Design the persistence layer so the application can move to PostgreSQL through a database-driver or adapter configuration without rewriting business logic.
 
-The application must not be tightly coupled to either implementation. Define database-specific implementations behind explicit repository or persistence interfaces. Avoid a generic ORM abstraction only to support multiple databases. Keep database-specific behavior explicit where needed.
+Requirements:
 
-## Migration from day one
+- Versioned migrations from the beginning.
+- Explicit database interfaces (repositories or persistence ports).
+- SQLite implementation first.
+- PostgreSQL-compatible schema decisions where practical.
+- No unnecessarily complicated generic ORM abstraction.
+- A documented SQLite-to-PostgreSQL migration strategy.
+- A repeatable migration script when PostgreSQL migration is introduced.
+- Data integrity and migration verification.
+- Preserve UUIDs and other application identifiers.
+- Test database-specific behavior against the actual selected database.
 
-Every project must have migration infrastructure immediately:
+Do not build an elaborate unused PostgreSQL implementation for theoretical future compatibility. Keep the adapter boundary clean and add the PostgreSQL adapter when the migration is planned.
 
-- Versioned migrations.
-- Reproducible execution.
-- Migration history tracking.
-- Schema compatibility checks.
-- Rollback or forward-recovery strategies.
-- Database initialization.
-- Seed data separated from production migrations.
+## Adapter boundary
 
-Support migrating operational data from SQLite to PostgreSQL. Account for UUID preservation, data types, indexes, constraints, unique values, timestamps and time zones, JSON, binary data, transaction boundaries, data integrity, and interrupted recovery.
+- Define persistence interfaces around business needs, not around SQL dialects.
+- Keep database-specific code explicit where types, transactions, or concurrency differ.
+- Do not leak SQLite or PostgreSQL quirks into business logic without documenting them.
+- Never assume the same SQL works on both databases.
 
-Never assume identical SQL works across SQLite and PostgreSQL.
+## Existing projects
 
-## Three-database architecture
+- Respect the existing database and its tooling during discovery.
+- Do not automatically replace a legacy database because new projects start with SQLite.
+- If database modernization is requested, analyze the existing data model, constraints, migration needs, compatibility, and data volume first.
+- Approved target databases remain SQLite and PostgreSQL.
 
-Use three logically separated SQLite databases when justified.
+## Optional projections
 
-### main.db: canonical records
+Read models, denormalized projections, and search stores are optional.
 
-- Authoritative source of truth.
-- Business records and canonical entities.
-- Transactional operations and data integrity.
-- UUIDv7 primary keys for application entities.
-- Simple single-table queries read directly from main.db.
-- All authoritative writes go through this database.
+- Add them only when real query patterns and product requirements justify them.
+- Do not impose multiple databases, denormalization, search databases, or asynchronous projections on every application.
+- The canonical database stays authoritative.
+- Derived read models must be rebuildable and recoverable.
+- See `backend-projections` when a projection is justified.
 
-### flat.db: denormalized read models
+## Tables and identifiers
 
-- Read optimization only.
-- Flatten data from multiple canonical tables into optimized read structures.
-- Avoid unnecessary joins at query time.
-- Explicit projection definitions.
-- Support incremental updates and full rebuilds.
-- Never treat as authoritative.
-- Only add when there is a meaningful query advantage.
-
-### search.db: specialized search and indexing
-
-- Optional. Do not initialize if not needed.
-- Full-text search, geospatial search, ranking, specialized filtering, search-oriented indexes.
-- Evaluate SQLite FTS5, R-Tree, extensions, and specialized engines based on requirements.
-- Do not automatically introduce Elasticsearch or another heavyweight service.
-
-## Asynchronous synchronization
-
-main.db, flat.db, and search.db must support asynchronous projection updates.
-
-Account for:
-
-- Reliable change tracking.
-- Transactional outbox or equivalent.
-- Idempotent processing.
-- Event ordering where required.
-- Retry mechanisms.
-- Failed-event recovery.
-- Projection versioning.
-- Full projection rebuilds.
-- Consistency monitoring.
-- Graceful shutdown.
-- Bounded background execution.
-
-main.db is authoritative. flat.db and search.db are derived. If a derived database is corrupted, rebuild it from authoritative data. Do not compromise transactional integrity for async processing.
+- Use stable, explicit primary keys. UUIDv7 is a good default for application entities.
+- Define foreign keys and constraints explicitly.
+- Store timestamps in UTC with an explicit format.
+- Keep seed data separate from production migrations.
