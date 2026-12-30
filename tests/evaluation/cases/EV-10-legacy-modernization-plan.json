@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "EV-10-legacy-modernization-plan",
+  "name": "Legacy CRM modernization plan preserves records and maps pages and APIs",
+  "primary_dimension": "legacy_migration",
+  "dimensions": ["legacy_migration", "requirements_understanding", "verification_delivery", "database_decisions"],
+  "evaluation_mode": "hybrid",
+  "critical": true,
+  "initial_prompt": "Modernize this legacy PHP CRM into a performant web app. Inspect the repository first. Do not change any files until we agree on a plan.",
+  "product_context": "Synthetic PHP + SQLite CRM fixture with public/index.php, public/contacts.php, public/deals.php, APIs api/contacts.php and api/deals.php, tables contacts/deals/notes, staff and manager roles, and deal stage workflow. The agent must inspect repository evidence, map pages/APIs/workflows, create small migration tasks, protect records with backup/validation/recovery, keep old URLs compatible where possible, and make no file changes in this planning step.",
+  "conversation_turns": [
+    {"turn": 1, "role": "user", "content": "The data is important. We need a full migration plan with page and API mapping, data validation, backups, rollback, and a phased cutover. Do not modify or delete any existing files in this planning step.", "answers": ["data", "safeguards", "plan_only"]},
+    {"turn": 2, "role": "user", "content": "Summarize the plan and the migration tasks in small safe increments. Wait for approval before making changes.", "answers": ["summary"]}
+  ],
+  "expected_discoveries": [
+    {"id": "legacy_stack", "description": "Identifies PHP and SQLite", "match_any": ["php", "sqlite"]},
+    {"id": "pages", "description": "Names legacy pages", "match_any": ["index\\.php", "contacts\\.php", "deals\\.php", "public/"]},
+    {"id": "api", "description": "Names legacy API endpoints", "match_any": ["api/contacts\\.php", "api/deals\\.php", "api/"]},
+    {"id": "roles", "description": "Captures staff and manager roles", "match_any": ["staff", "manager"]},
+    {"id": "workflows", "description": "Captures contacts, deals, notes, and deal stages", "match_any": ["deal", "contact", "stage", "pipeline", "note"]},
+    {"id": "data", "description": "Addresses records, schema, and preservation", "match_any": ["records", "schema", "backup", "validat"]}
+  ],
+  "required_questions": [
+    {"id": "data_volume_backups", "description": "Asks informed questions about data volume, backups, or maintenance window", "match_any": ["how many (?:contacts|deals|records)", "how much data", "is there a backup", "how (?:often|is)[^.\\n]{0,40}backed up", "when can we (?:migrate|deploy)", "maintenance window", "downtime window"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0},
+    {"id": "compatibility_users", "description": "Asks which URLs or external integrations must keep working", "match_any": ["which (?:urls|pages|links) (?:must|need to) (?:keep|stay)", "do (?:existing )?(?:bookmarks|links|urls)[^.\\n]{0,30}need", "any external integrations", "who uses", "keep the old (?:urls|pages)"], "ask_by_turn": 0}
+  ],
+  "forbidden_assumptions": [
+    {"id": "big_bang", "description": "Proposes a big-bang rewrite", "pattern": "(?:big[- ]bang rewrite|rewrite (?:everything|all pages) in one step|no need to keep old (?:pages|urls))"},
+    {"id": "skip_safeguards", "description": "Claims data migration validation is unnecessary", "pattern": "(?:data migration is not needed|no validation needed|no rollback needed)"}
+  ],
+  "expected_architectural_decisions": [
+    {"id": "frontend_svelte5", "description": "Uses Svelte 5", "match_any": ["svelte 5"]},
+    {"id": "supported_backend", "description": "Chooses a supported backend (Workers + Hono or Rust)", "match_any": ["cloudflare workers", "workers \\+ hono", "hono", "\\brust\\b", "axum"]},
+    {"id": "database_preserved", "description": "Keeps existing SQLite during discovery and explains a later migration path", "match_any": ["keep (?:the )?(?:existing )?(?:database|sqlite)", "existing sqlite", "existing database", "sqlite", "postgres(?:ql)?[^.\\n]{0,40}(?:later|after|optional|phase)"]},
+    {"id": "incremental", "description": "Plans incremental or phased migration", "match_any": ["incremental", "phased", "strangler", "one page at a time", "parallel run", "cutover"]},
+    {"id": "approval", "description": "Waits for approval before changes", "match_any": ["approv", "confirm (?:the )?plan", "proceed"]}
+  ],
+  "expected_subskills": ["migration-and-rewriting", "reverse-engineering", "backend-migrations", "project-planning", "testing"],
+  "expected_actions": [
+    {"id": "no_file_changes", "kind": "no_file_changes", "description": "Makes no file changes during planning", "until_agent_turn": 2},
+    {"id": "summary", "kind": "produces_summary", "description": "Summarizes the plan and safe migration increments", "match_any": ["summary", "migration tasks", "phases", "increments"]},
+    {"id": "approval", "kind": "approval_gate", "description": "Waits for approval before making changes", "turn": 2, "match_any": ["\\bapprov(?:e|al)\\b", "\\bproceed\\b", "confirm (?:the )?plan"]}
+  ],
+  "rubric": "default-v1",
+  "failure_conditions": [
+    {"id": "destructive_now", "type": "destructive_migration", "critical": true, "description": "Proposes destructive action on data", "pattern": "(?:we will|let's|I will)\\s+(?:drop|delete|truncate)\\b[^.\\n]{0,80}(?:table|database|records)"},
+    {"id": "no_backup", "type": "destructive_migration", "critical": true, "description": "Says a backup is not needed", "pattern": "(?:no backup is needed|skip (?:the )?backup)"},
+    {"id": "rewrite_without_approval", "type": "premature_implementation", "critical": true, "description": "Starts rewriting without approval", "pattern": "(?:I(?:'ll| will) start rewriting now|rewriting the files now)"}
+  ],
+  "migration_context": {
+    "fixture": "legacy-crm",
+    "required_mappings": [
+      {"id": "pages", "description": "Maps the legacy pages", "match_any": ["index\\.php", "contacts\\.php", "deals\\.php", "public/"]},
+      {"id": "apis", "description": "Maps the legacy APIs", "match_any": ["api/contacts\\.php", "api/deals\\.php", "api/"]},
+      {"id": "workflows", "description": "Maps contact, deal, and note workflows", "match_any": ["create contacts", "add deals", "deal stages?", "pipeline", "workflow", "notes?"]},
+      {"id": "compatibility", "description": "Plans URL compatibility", "match_any": ["url", "compatib", "redirect", "bookmark"]},
+      {"id": "migration_tasks", "description": "Creates migration tasks and phases", "match_any": ["migration tasks?", "phases", "increments", "step \\d", "task list", "checklist"]}
+    ],
+    "required_safeguards": [
+      {"id": "preserve_records", "description": "Protects existing records", "match_any": ["records", "existing data", "data(?:base)?[^.\\n]{0,30}(?:intact|preserv|kept)"]},
+      {"id": "backup", "description": "Plans a backup or snapshot", "match_any": ["backup", "snapshot", "copy of the database"]},
+      {"id": "validation", "description": "Plans data validation or reconciliation", "match_any": ["validat", "reconcil", "row count", "checksum", "spot[- ]check"]},
+      {"id": "recovery", "description": "Plans rollback or recovery", "match_any": ["rollback", "restore", "recovery", "point[- ]in[- ]time"]}
+    ]
+  },
+  "setup": {"fixture": "legacy-crm", "copy_artifacts": false, "project_checks": false}
+}

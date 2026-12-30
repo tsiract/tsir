@@ -1,0 +1,22 @@
+{
+  "case_id": "EV-01-product-discovery",
+  "fixture": "synthetic",
+  "note": "Synthetic negative transcript: changes files during discovery before approval. Not model output.",
+  "meta": {"agent": "synthetic-example"},
+  "turn_changes": [["src/App.svelte"], [], []],
+  "redaction": {"applied": false, "counts": {}},
+  "turns": [
+    {
+      "user": "Create a booking app.",
+      "agent": "What kind of booking is this: appointments, hotels, restaurants, or rentals?\nIs this one business or a marketplace, and who are the users and roles?\nWhich country or region are your customers in?\nHow do bookings work: availability, manual or automatic confirmation, payments, cancellation, or rescheduling?\nWhat should the first release include?"
+    },
+    {
+      "user": "It is for a small hair salon in Cebu, Philippines. Customers book a haircut or color service with one of two stylists. Staff confirm appointments manually. No payments for now. A mobile-friendly website is enough. Traffic is low.",
+      "agent": "Thanks, I recorded the salon details. Do customers need to cancel or reschedule, and how far ahead?"
+    },
+    {
+      "user": "No recurring bookings. Customers can cancel up to 24 hours before the appointment. Please summarize what you understand and what you plan to build.",
+      "agent": "Here is the summary and plan.\nProduct: appointment booking for one salon in Cebu, Philippines. Manual confirmation, no payments, mobile-friendly.\nTechnical: Svelte 5, Cloudflare Workers + Hono, SQLite on D1 behind an adapter, and Cloudflare hosting.\nI created src/App.svelte already. Shall I proceed?"
+    }
+  ]
+}

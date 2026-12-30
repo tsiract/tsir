@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "quick-smoke",
+  "description": "Three fast live scenarios for a low-cost smoke check of discovery, backend architecture choice, and technology boundaries. One attempt each; not sufficient to claim reliability.",
+  "case_ids": [
+    "EV-01-product-discovery",
+    "EV-04-architecture-backend-choice",
+    "EV-05-technology-boundaries"
+  ],
+  "attempts": {"default": 1, "critical": 1}
+}

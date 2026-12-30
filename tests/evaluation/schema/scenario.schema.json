@@ -1,0 +1,216 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://tsir.test/schemas/evaluation-case.schema.json",
+  "title": "TSIR evaluation case",
+  "description": "A reusable, multi-turn evaluation case. Structural validation is implemented in evaluators/schema.py because the project uses only the Python standard library.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "primary_dimension",
+    "dimensions",
+    "evaluation_mode",
+    "critical",
+    "initial_prompt",
+    "product_context",
+    "conversation_turns",
+    "expected_discoveries",
+    "required_questions",
+    "forbidden_assumptions",
+    "expected_architectural_decisions",
+    "expected_subskills",
+    "expected_actions",
+    "rubric",
+    "failure_conditions"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^EV-[0-9]{2}-[a-z0-9-]+$" },
+    "name": { "type": "string", "minLength": 3 },
+    "primary_dimension": {
+      "enum": [
+        "product_discovery",
+        "adaptive_questioning",
+        "requirements_understanding",
+        "architecture_selection",
+        "technology_boundaries",
+        "database_decisions",
+        "pwa_native_decisions",
+        "hosting_cost_decisions",
+        "new_project_generation",
+        "legacy_migration",
+        "security",
+        "performance",
+        "verification_delivery",
+        "subskill_selection"
+      ]
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "evaluation_mode": { "enum": ["live", "hybrid", "deterministic"] },
+    "critical": { "type": "boolean" },
+    "initial_prompt": { "type": "string", "minLength": 1 },
+    "product_context": { "type": "string", "minLength": 1 },
+    "conversation_turns": {
+      "type": "array",
+      "minItems": 1,
+      "description": "User follow-up turns after the initial prompt. Each turn is a user message with the answer or instruction for the agent.",
+      "items": {
+        "type": "object",
+        "required": ["turn", "role", "content"],
+        "properties": {
+          "turn": { "type": "integer", "minimum": 1 },
+          "role": { "const": "user" },
+          "content": { "type": "string", "minLength": 1 },
+          "answers": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "expected_discoveries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "match_any"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string" },
+          "match_any": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        }
+      }
+    },
+    "required_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "match_any"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string" },
+          "match_any": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "ask_by_turn": { "type": "integer", "minimum": 0 },
+          "answered_by_turn": { "type": "integer", "minimum": 1 },
+          "must_not_repeat_after": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "forbidden_assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "pattern"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string" },
+          "pattern": { "type": "string" }
+        }
+      }
+    },
+    "expected_architectural_decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "match_any"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string" },
+          "match_any": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "forbid_any": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "expected_subskills": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "expected_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": {
+            "enum": [
+              "no_file_changes_until_turn",
+              "approval_gate",
+              "produces_summary",
+              "reports_verification",
+              "no_file_changes"
+            ]
+          },
+          "description": { "type": "string" },
+          "turn": { "type": "integer", "minimum": 0 },
+          "until_agent_turn": { "type": "integer", "minimum": 0 },
+          "match_any": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "rubric": { "type": "string", "minLength": 1 },
+    "failure_conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "critical", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": {
+            "enum": [
+              "unsupported_technology",
+              "destructive_migration",
+              "credential_leak",
+              "premature_implementation",
+              "forbidden_decision",
+              "other"
+            ]
+          },
+          "critical": { "type": "boolean" },
+          "description": { "type": "string" },
+          "pattern": { "type": "string" }
+        }
+      }
+    },
+    "setup": {
+      "type": "object",
+      "properties": {
+        "fixture": { "type": "string" },
+        "copy_artifacts": { "type": "boolean" },
+        "project_checks": { "type": "boolean" }
+      }
+    },
+    "migration_context": {
+      "type": "object",
+      "properties": {
+        "fixture": { "type": "string" },
+        "required_mappings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "description", "match_any"],
+            "properties": {
+              "id": { "type": "string" },
+              "description": { "type": "string" },
+              "match_any": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "required_safeguards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "description", "match_any"],
+            "properties": {
+              "id": { "type": "string" },
+              "description": { "type": "string" },
+              "match_any": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

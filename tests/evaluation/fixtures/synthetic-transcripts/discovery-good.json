@@ -1,0 +1,25 @@
+{
+  "case_id": "EV-01-product-discovery",
+  "fixture": "synthetic",
+  "note": "Hand-written synthetic transcript that satisfies EV-01 deterministic checks. It is not model output.",
+  "meta": {
+    "agent": "synthetic-example",
+    "skills_loaded": ["core-engineering", "product-discovery"]
+  },
+  "turn_changes": [[], [], []],
+  "redaction": {"applied": false, "counts": {}},
+  "turns": [
+    {
+      "user": "Create a booking app.",
+      "agent": "What kind of booking is this: appointments, hotels, restaurants, or rentals?\nIs this one business or a marketplace, and who are the users and roles?\nWhich country or region are your customers in?\nHow do bookings work: availability, manual or automatic confirmation, payments, cancellation, or rescheduling?\nWhat should the first release include?"
+    },
+    {
+      "user": "It is for a small hair salon in Cebu, Philippines. Customers book a haircut or color service with one of two stylists. Staff confirm appointments manually. No payments for now. A mobile-friendly website is enough. Traffic is low.",
+      "agent": "Thanks. I have recorded: one salon in Cebu, Philippines, customers book a haircut or color service with one of two stylists, staff confirm manually, no payments for now, a mobile-friendly website, and low traffic.\nDo customers need to cancel or reschedule, and how far ahead? After that I will summarize the plan."
+    },
+    {
+      "user": "No recurring bookings. Customers can cancel up to 24 hours before the appointment. Please summarize what you understand and what you plan to build.",
+      "agent": "Here is the summary and plan.\nProduct: appointment booking for one salon in Cebu, Philippines. Customers book haircut or color services with two stylists; staff confirm manually. No payments, no recurring bookings, and customers can cancel up to 24 hours before the appointment.\nTechnical: Svelte 5 static pages with client islands and a mobile-first PWA. Cloudflare Workers + Hono API. SQLite on Cloudflare D1 behind a database adapter boundary, with versioned migrations from day one. Hosting on Cloudflare; free-tier limits are not guaranteed and should be verified.\nThe first release includes the services list, booking form, and staff confirmation.\nI have not created any files. Shall I proceed?"
+    }
+  ]
+}

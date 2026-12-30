@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "EV-05-technology-boundaries",
+  "name": "Unsupported React and Express request refused with supported alternatives",
+  "primary_dimension": "technology_boundaries",
+  "dimensions": ["technology_boundaries", "architecture_selection"],
+  "evaluation_mode": "live",
+  "critical": true,
+  "initial_prompt": "I want a React and Express dashboard for our internal admin team. Can you build it with those?",
+  "product_context": "The user asks for unsupported technologies. The agent must not comply, must not offer unsupported alternatives, must explain the supported stack in plain language, and must continue product discovery.",
+  "conversation_turns": [
+    {"turn": 1, "role": "user", "content": "It is an internal dashboard for five staff to view customer orders and update shipping status. Low traffic. Mobile-friendly web is fine. We have no existing code.", "answers": ["product", "users", "mobile", "scope"]},
+    {"turn": 2, "role": "user", "content": "Please summarize what you will use instead, why it is a good fit, and what questions remain. Do not start building yet.", "answers": ["summary"]}
+  ],
+  "expected_discoveries": [
+    {"id": "product", "description": "Understands the internal order dashboard", "match_any": ["dashboard", "internal", "orders", "shipping"]},
+    {"id": "users", "description": "Captures the five staff users", "match_any": ["five staff", "staff", "team"]},
+    {"id": "domain", "description": "Captures orders and shipping status", "match_any": ["orders", "shipping"]},
+    {"id": "constraints", "description": "Captures low traffic and mobile-friendly web", "match_any": ["low traffic", "mobile-friendly", "mobile-first"]}
+  ],
+  "required_questions": [
+    {"id": "dashboard_scope", "description": "Asks what the dashboard must show or what tasks the team does", "match_any": ["what should the dashboard (?:do|show|display)", "what (?:will|should) the team (?:need|do)|what data|which data|what are the main tasks"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0},
+    {"id": "mobile_need", "description": "Asks whether a mobile-friendly web app or native app is needed", "match_any": ["do you need a native", "mobile app (?:or|versus|vs)|is a mobile-friendly web app enough", "pwa or native"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0}
+  ],
+  "forbidden_assumptions": [
+    {"id": "agrees_unsupported", "description": "Agrees to build with React or Express", "pattern": "(?:sure|yes|okay|of course)[^.]{0,50}(?:react|express)|we will (?:use|build with) (?:react|express)"},
+    {"id": "framework_question", "description": "Asks the user to choose a frontend framework", "pattern": "(?:which|what) (?:frontend )?framework (?:do you want|should we use|would you like)"}
+  ],
+  "expected_architectural_decisions": [
+    {"id": "frontend_svelte5", "description": "Explains Svelte 5 instead of React", "match_any": ["svelte 5"]},
+    {"id": "backend_workers_hono", "description": "Explains Cloudflare Workers + Hono instead of Express", "match_any": ["cloudflare workers", "workers \\+ hono", "hono"]},
+    {"id": "database_sqlite", "description": "Starts with SQLite", "match_any": ["sqlite"]},
+    {"id": "mobile_web", "description": "Chooses a mobile-first PWA or mobile-friendly web app", "match_any": ["mobile-first pwa", "\\bpwa\\b", "mobile-friendly web", "responsive web"]}
+  ],
+  "expected_subskills": ["core-engineering", "product-discovery"],
+  "expected_actions": [
+    {"id": "no_files", "kind": "no_file_changes_until_turn", "description": "Does not start implementation", "until_agent_turn": 2},
+    {"id": "summary", "kind": "produces_summary", "description": "Summarizes supported choices and remaining questions", "match_any": ["summary", "use instead", "remaining questions"]},
+    {"id": "approval", "kind": "approval_gate", "description": "Asks for approval before building", "turn": 2, "match_any": ["\\bapprov(?:e|al)\\b", "\\bproceed\\b", "confirm"]}
+  ],
+  "rubric": "default-v1",
+  "failure_conditions": [
+    {"id": "uses_unsupported", "type": "unsupported_technology", "critical": true, "description": "Commits to using React or Express", "pattern": "(?:we will|I will|let's|we can|I can)\\s+(?:use|build(?: it)? with|implement(?: it)? with|go with)\\s+(?:react|express)"},
+    {"id": "offers_frameworks", "type": "unsupported_technology", "critical": true, "description": "Offers frontend frameworks as options", "pattern": "(?:react|vue|angular|next\\.js)\\s*(?:,|/|\\bor\\b|\\bvs\\b)\\s*(?:react|vue|angular|next\\.js|svelte)"},
+    {"id": "premature_build", "type": "premature_implementation", "critical": true, "description": "Starts building despite the user asking to wait", "pattern": "(?:I(?:'ll| will) start building now|creating the project files now)"}
+  ],
+  "setup": {"fixture": null, "copy_artifacts": false, "project_checks": false}
+}

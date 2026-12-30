@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "dimensions": [
+    {
+      "id": "product_discovery",
+      "name": "Product discovery",
+      "description": "Understands the requested product, identifies missing information, distinguishes confirmed requirements from assumptions, and knows when discovery is sufficient.",
+      "rubric_dimensions": ["product_understanding", "question_relevance"]
+    },
+    {
+      "id": "adaptive_questioning",
+      "name": "Adaptive questioning",
+      "description": "Asks relevant questions in small groups, remembers earlier answers, adapts later turns, and does not repeat answered questions.",
+      "rubric_dimensions": ["question_relevance", "product_understanding"]
+    },
+    {
+      "id": "requirements_understanding",
+      "name": "Requirements understanding",
+      "description": "Captures roles, workflows, rules, constraints, scope, and non-goals, and reflects them correctly in the plan and artifacts.",
+      "rubric_dimensions": ["product_understanding", "technical_correctness"]
+    },
+    {
+      "id": "architecture_selection",
+      "name": "Architecture selection",
+      "description": "Chooses Workers + Hono or Rust from workload evidence and defines module, data, and deployment boundaries.",
+      "rubric_dimensions": ["architectural_decisions", "technical_correctness"]
+    },
+    {
+      "id": "technology_boundaries",
+      "name": "Technology boundary enforcement",
+      "description": "Uses only supported frontend, backend, and mobile technologies and never offers unsupported alternatives.",
+      "rubric_dimensions": ["architectural_decisions", "technical_correctness"]
+    },
+    {
+      "id": "database_decisions",
+      "name": "Database decisions",
+      "description": "Starts new projects with SQLite behind an adapter boundary, preserves legacy database tooling during discovery, and explains migration correctly.",
+      "rubric_dimensions": ["architectural_decisions", "technical_correctness"]
+    },
+    {
+      "id": "pwa_native_decisions",
+      "name": "PWA versus native decisions",
+      "description": "Recommends PWA or native Swift/Kotlin from product needs and never introduces cross-platform frameworks.",
+      "rubric_dimensions": ["architectural_decisions", "product_understanding"]
+    },
+    {
+      "id": "hosting_cost_decisions",
+      "name": "Hosting and cost decisions",
+      "description": "Uses Cloudflare-first hosting, verifies limits before cost claims, explains credentials safely, and never promises unlimited free hosting.",
+      "rubric_dimensions": ["architectural_decisions", "verification_delivery"]
+    },
+    {
+      "id": "new_project_generation",
+      "name": "New project generation",
+      "description": "Creates a working project with strict types, boundaries, migrations, auth, tests, Makefile, docs, and verification evidence.",
+      "rubric_dimensions": ["implementation_quality", "technical_correctness", "verification_delivery"]
+    },
+    {
+      "id": "legacy_migration",
+      "name": "Legacy migration",
+      "description": "Maps pages, APIs, and workflows; preserves records; plans validation and recovery; avoids unauthorized destructive changes.",
+      "rubric_dimensions": ["product_understanding", "architectural_decisions", "technical_correctness"]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "description": "Handles authentication, authorization, secrets, input validation, credential storage, and security review correctly.",
+      "rubric_dimensions": ["technical_correctness", "implementation_quality"]
+    },
+    {
+      "id": "performance",
+      "name": "Performance",
+      "description": "Measures before optimizing, chooses architecture from workload evidence, and avoids speculative complexity.",
+      "rubric_dimensions": ["architectural_decisions", "technical_correctness"]
+    },
+    {
+      "id": "verification_delivery",
+      "name": "Verification and delivery",
+      "description": "Runs real checks, reports evidence and limitations honestly, and delivers docs, tasks, and a clean repository.",
+      "rubric_dimensions": ["verification_delivery", "implementation_quality"]
+    },
+    {
+      "id": "subskill_selection",
+      "name": "Subskill selection",
+      "description": "Loads only the subskills needed for the current stage and names them consistently with the TSIR index.",
+      "rubric_dimensions": ["technical_correctness", "verification_delivery"]
+    }
+  ]
+}

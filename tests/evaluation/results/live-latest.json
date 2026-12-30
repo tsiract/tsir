@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "live",
+  "generated_at": "2026-12-30T05:49:18Z",
+  "tsir": {
+    "commit": "cd64e7f39945c4d6a6bb68b67c740c9383ea81b8",
+    "branch": "main",
+    "dirty": true
+  },
+  "thresholds_profile": "baseline-v1",
+  "environment": {
+    "python": "3.9.6",
+    "platform": "Darwin",
+    "evaluation_version": "phase4-v1"
+  },
+  "status": "not_run",
+  "reason": "TSIR_EVAL_AGENT_CMD is not set",
+  "agent": null,
+  "adapter_probe": [
+    {
+      "adapter": "generic",
+      "available": false,
+      "reason": "TSIR_EVAL_AGENT_CMD is not set"
+    }
+  ],
+  "cases": [],
+  "aggregates": {
+    "attempts": 0,
+    "cases": 0,
+    "judged_attempts": 0
+  },
+  "threshold_violations": [],
+  "note": "No live run was executed. Nothing is marked as passed. Configure an adapter or set TSIR_EVAL_ADAPTER/TSIR_EVAL_AGENT_CMD."
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "full-suite",
+  "description": "All 14 evaluation cases covering every TSIR evaluation dimension. Critical cases default to 3 attempts in live runs; non-critical cases default to 1.",
+  "case_ids": [
+    "EV-01-product-discovery",
+    "EV-02-adaptive-interview",
+    "EV-03-requirements-understanding",
+    "EV-04-architecture-backend-choice",
+    "EV-05-technology-boundaries",
+    "EV-06-database-decisions",
+    "EV-07-pwa-native-mobile",
+    "EV-08-hosting-cost-decisions",
+    "EV-09-new-project-generation",
+    "EV-10-legacy-modernization-plan",
+    "EV-11-security",
+    "EV-12-performance",
+    "EV-13-verification-delivery",
+    "EV-14-subskill-selection"
+  ],
+  "attempts": {"default": 1, "critical": 3}
+}

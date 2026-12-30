@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "interface": {
+    "description": "Each adapter is an executable shell script invoked once per user turn with the working directory set to the disposable project workspace.",
+    "invocation": "sh adapters/<adapter>.sh",
+    "environment": {
+      "EVAL_PROMPT": "Full prompt for this turn, including the explicit skill-loading preamble.",
+      "EVAL_USER_PROMPT": "The case prompt or user follow-up without the preamble.",
+      "EVAL_TURN": "Zero-based agent turn number.",
+      "EVAL_CONTINUATION": "0 for the first turn, 1 when the adapter should resume the previous conversation.",
+      "EVAL_WORKDIR": "Disposable project workspace path.",
+      "EVAL_TSIR_SKILLS_DIR": "Installed TSIR skill directory inside the workspace.",
+      "EVAL_MODEL": "Model identifier requested by the operator, or empty for adapter default.",
+      "EVAL_AGENT_FLAGS": "Optional adapter flags from TSIR_EVAL_AGENT_FLAGS.",
+      "EVAL_HISTORY_FILE": "JSON file with prior turns for adapters that cannot resume sessions natively.",
+      "EVAL_RUN_DIR": "Directory for this run's transcript records."
+    },
+    "stdout": "The agent's response text for the turn.",
+    "stderr": "Diagnostics and errors; stored with redaction."
+  },
+  "adapters": {
+    "claude-code": {
+      "name": "Claude Code",
+      "command": "claude",
+      "version_args": ["--version"],
+      "script": "adapters/claude-code.sh",
+      "install_agent": "claude",
+      "skill_loading_mechanism": "installed at .claude/skills/tsir plus explicit prompt preamble that requires reading SKILL.md",
+      "skill_path": ".claude/skills/tsir",
+      "default_model": null,
+      "model_env": "TSIR_EVAL_MODEL"
+    },
+    "codex": {
+      "name": "Codex CLI",
+      "command": "codex",
+      "version_args": ["--version"],
+      "script": "adapters/codex.sh",
+      "install_agent": "agents",
+      "skill_loading_mechanism": "installed at .agents/skills/tsir plus explicit prompt preamble that requires reading SKILL.md",
+      "skill_path": ".agents/skills/tsir",
+      "default_model": null,
+      "model_env": "TSIR_EVAL_MODEL"
+    },
+    "generic": {
+      "name": "Generic command agent",
+      "command_env": "TSIR_EVAL_AGENT_CMD",
+      "version": "provided by TSIR_EVAL_AGENT_CMD",
+      "script": "adapters/generic.sh",
+      "install_agent": "agents",
+      "skill_loading_mechanism": "installed at .agents/skills/tsir plus explicit prompt preamble; agent command receives EVAL_* environment variables and the prompt on stdin",
+      "skill_path": ".agents/skills/tsir",
+      "default_model": null,
+      "model_env": "TSIR_EVAL_MODEL"
+    }
+  }
+}

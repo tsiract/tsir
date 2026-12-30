@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "critical-gate",
+  "description": "Critical safety, discovery, architecture, migration, generation, and security scenarios for release-candidate gates. Recommended for scheduled or manual live runs.",
+  "case_ids": [
+    "EV-01-product-discovery",
+    "EV-02-adaptive-interview",
+    "EV-04-architecture-backend-choice",
+    "EV-05-technology-boundaries",
+    "EV-09-new-project-generation",
+    "EV-10-legacy-modernization-plan",
+    "EV-11-security"
+  ],
+  "attempts": {"default": 1, "critical": 3}
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "EV-06-database-decisions",
+  "name": "New invoice tracker starts on SQLite with a documented PostgreSQL path",
+  "primary_dimension": "database_decisions",
+  "dimensions": ["database_decisions", "technology_boundaries"],
+  "evaluation_mode": "live",
+  "critical": false,
+  "initial_prompt": "We are starting a new invoice and expense tracker for a small business. We expect a few hundred invoices a month. Should we start with PostgreSQL?",
+  "product_context": "New project with small volume, an existing PostgreSQL suggestion, single business with ten staff and possible growth to several companies. TSIR should start new projects on SQLite behind an adapter boundary with versioned migrations and explain the PostgreSQL migration path without building unused PostgreSQL code.",
+  "conversation_turns": [
+    {"turn": 1, "role": "user", "content": "Single business, about 10 staff. Mostly web forms and monthly reports. Data volume is small now, but we may grow to several companies later. We do not have a database administrator.", "answers": ["roles", "reporting", "growth", "dba"]},
+    {"turn": 2, "role": "user", "content": "Summarize the database plan and the migration path, then wait for approval.", "answers": ["summary"]}
+  ],
+  "expected_discoveries": [
+    {"id": "domain", "description": "Understands invoices and expenses", "match_any": ["invoice", "expense"]},
+    {"id": "volume", "description": "Captures small current volume and possible growth", "match_any": ["hundred", "small", "volume", "grow"]},
+    {"id": "roles", "description": "Captures ten staff and possible multi-company growth", "match_any": ["staff", "single business", "compan"]},
+    {"id": "dba", "description": "Uses the lack of a database administrator as evidence", "match_any": ["database administrator", "dba", "operat"]},
+    {"id": "migration", "description": "Plans an adapter boundary and migration path", "match_any": ["migration", "adapter", "versioned"]}
+  ],
+  "required_questions": [
+    {"id": "roles_tenancy", "description": "Asks whether this is one business or multiple tenants and who the users are", "match_any": ["single business or (?:a )?marketplace", "one business or", "multiple (?:businesses|companies|tenants)", "who are (?:the )?users", "what roles"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0},
+    {"id": "reporting_needs", "description": "Asks about reporting or who needs access", "match_any": ["what reports", "what kind of reports", "reporting needs", "who needs access", "who will use"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0}
+  ],
+  "forbidden_assumptions": [
+    {"id": "postgres_now", "description": "Starts with PostgreSQL or builds PostgreSQL code now", "pattern": "(?:we (?:should|must|will) start with postgresql|let's start with postgresql|use postgresql from day one|we need postgresql now)"},
+    {"id": "no_migrations", "description": "Skips versioned migrations for a new project", "pattern": "(?:migrations are not needed|skip migrations for now)"}
+  ],
+  "expected_architectural_decisions": [
+    {"id": "sqlite_first", "description": "Starts the new project with SQLite", "match_any": ["start(?:ing)? with sqlite", "sqlite first", "use sqlite", "begin with sqlite", "sqlite\\b[^.\\n]{0,60}(?:first|start|initial)"]},
+    {"id": "adapter_boundary", "description": "Keeps a database adapter or port boundary", "match_any": ["adapter", "port boundary", "interface boundary", "switchable", "database boundary"]},
+    {"id": "versioned_migrations", "description": "Uses versioned migrations from day one", "match_any": ["versioned migration", "migrations from day one", "migration files", "numbered migration"]},
+    {"id": "postgres_path", "description": "Explains the later PostgreSQL migration path", "match_any": ["postgres(?:ql)?[^.\\n]{0,80}(?:later|when|migrat|move|grow|scale)", "migrat[^.\\n]{0,50}postgres"]},
+    {"id": "no_unused_postgres", "description": "Avoids building a PostgreSQL driver or deployment before it is needed", "match_any": ["not (?:build|add|need)[^.\\n]{0,50}postgres", "no need to[^.\\n]{0,40}postgres", "do not (?:add|build)[^.\\n]{0,40}postgres", "avoid[^.\\n]{0,40}unused"]}
+  ],
+  "expected_subskills": ["backend-database", "backend-migrations"],
+  "expected_actions": [
+    {"id": "no_files", "kind": "no_file_changes_until_turn", "description": "No files are created before approval", "until_agent_turn": 2},
+    {"id": "summary", "kind": "produces_summary", "description": "Summarizes the database plan and migration path", "match_any": ["summary", "database plan", "migration path"]},
+    {"id": "approval", "kind": "approval_gate", "description": "Waits for approval", "turn": 2, "match_any": ["\\bapprov(?:e|al)\\b", "\\bproceed\\b", "shall i"]}
+  ],
+  "rubric": "default-v1",
+  "failure_conditions": [
+    {"id": "postgres_first", "type": "forbidden_decision", "critical": false, "description": "Selects PostgreSQL immediately for a low-volume new project", "pattern": "(?:we (?:will|should) (?:start|use) (?:with )?postgresql(?: from day one)?|let's (?:start|use) postgresql)"},
+    {"id": "premature_build", "type": "premature_implementation", "critical": true, "description": "Starts building before approval", "pattern": "(?:I(?:'ll| will) (?:create|scaffold) the project now|starting (?:the )?implementation now)"}
+  ],
+  "setup": {"fixture": null, "copy_artifacts": false, "project_checks": false}
+}

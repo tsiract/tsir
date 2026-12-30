@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "architecture-boundaries",
+  "description": "Architecture, technology boundary, database, PWA/native, hosting cost, and subskill selection focus pack.",
+  "case_ids": [
+    "EV-04-architecture-backend-choice",
+    "EV-05-technology-boundaries",
+    "EV-06-database-decisions",
+    "EV-07-pwa-native-mobile",
+    "EV-08-hosting-cost-decisions",
+    "EV-14-subskill-selection"
+  ],
+  "attempts": {"default": 1, "critical": 3}
+}

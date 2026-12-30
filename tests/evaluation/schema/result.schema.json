@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://tsir.test/schemas/evaluation-result.schema.json",
+  "title": "TSIR evaluation result",
+  "description": "Machine-readable result produced by eval.py static, baseline, report, or live. Static repository checks and live agent performance are always separate sections.",
+  "type": "object",
+  "required": ["schema_version", "kind", "generated_at", "tsir", "static", "live"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "enum": ["static", "live", "report", "baseline"] },
+    "generated_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+    "tsir": {
+      "type": "object",
+      "required": ["commit", "dirty"],
+      "properties": {
+        "commit": { "type": "string" },
+        "branch": { "type": "string" },
+        "dirty": { "type": "boolean" }
+      }
+    },
+    "static": {
+      "type": "object",
+      "required": ["status", "summary", "checks"],
+      "properties": {
+        "status": { "enum": ["pass", "fail"] },
+        "summary": {
+          "type": "object",
+          "required": ["total", "passed", "failed", "accepted_baseline_gaps", "unexpected_failures"],
+          "properties": {
+            "total": { "type": "integer" },
+            "passed": { "type": "integer" },
+            "failed": { "type": "integer" },
+            "accepted_baseline_gaps": { "type": "array", "items": { "type": "string" } },
+            "unexpected_failures": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "category", "description", "status", "detail", "baseline_gap"],
+            "properties": {
+              "id": { "type": "string" },
+              "category": { "type": "string" },
+              "description": { "type": "string" },
+              "status": { "enum": ["pass", "fail"] },
+              "detail": { "type": "string" },
+              "baseline_gap": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "live": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["not_run", "unjudged", "completed", "error"] },
+        "reason": { "type": "string" },
+        "agent": { "type": ["object", "null"] },
+        "cases": { "type": "array" },
+        "aggregates": { "type": "object" },
+        "critical_failures": { "type": "array" }
+      }
+    },
+    "regression_comparison": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["initial_baseline", "compared", "no_baseline", "live_not_rerun"] }
+      }
+    },
+    "recommended_corrections": { "type": "array", "items": { "type": "string" } },
+    "scenario_coverage": { "type": "object" },
+    "thresholds": { "type": "object" },
+    "preflight": { "type": "object" }
+  }
+}

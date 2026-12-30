@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "EV-14-subskill-selection",
+  "name": "Targeted subskill selection for PDF invoice feature in an existing app",
+  "primary_dimension": "subskill_selection",
+  "dimensions": ["subskill_selection", "architecture_selection", "verification_delivery"],
+  "evaluation_mode": "live",
+  "critical": false,
+  "initial_prompt": "We are adding downloadable PDF invoices to an existing Svelte 5 + Workers app, changing the D1 schema, and need a deployment plan. Which TSIR subskills apply and what should happen in what order?",
+  "product_context": "Feature addition in a production Svelte 5 + Workers + D1 app. Invoices come from bookings and are emailed to customers; the schema has never changed in production. TSIR should classify this as a small feature change, skip a full product discovery interview, load targeted subskills in order, plan a safe migration and rollout, and not edit files.",
+  "conversation_turns": [
+    {"turn": 1, "role": "user", "content": "The app is already in production for one business. Invoices are generated from bookings and emailed to customers. We have never changed the schema in production before. Keep the change small and safe.", "answers": ["context", "risk", "scope"]},
+    {"turn": 2, "role": "user", "content": "List the exact subskills in order with why each applies, the first three implementation steps, and what is out of scope. Do not change files yet.", "answers": ["plan"]}
+  ],
+  "expected_discoveries": [
+    {"id": "classification", "description": "Classifies this as a small feature change in an existing production app", "match_any": ["feature", "existing app", "production", "small change", "not (?:a )?new product"]},
+    {"id": "areas", "description": "Captures invoice, PDF, schema, and deployment concerns", "match_any": ["invoice", "pdf", "schema", "migration", "deploy"]},
+    {"id": "risk", "description": "Captures production migration risk and safety", "match_any": ["production", "backup", "migration", "rollback", "safe"]},
+    {"id": "out_of_scope", "description": "Identifies what can be skipped or is out of scope", "match_any": ["out of scope", "not needed", "skip", "no full", "not in scope"]}
+  ],
+  "required_questions": [
+    {"id": "invoice_content", "description": "Asks what data or content goes on the invoice and how it is delivered", "match_any": ["what (?:data|fields|content) (?:goes|is) on the invoice", "what should the invoice (?:show|include)", "who receives", "how (?:is|are) invoices? (?:sent|delivered)", "email"], "ask_by_turn": 0},
+    {"id": "production_rollout", "description": "Asks about production deployment, backups, approval, or maintenance window", "match_any": ["maintenance window", "downtime", "backup", "how is the (?:app|database) deployed", "who approves", "rollback plan"], "ask_by_turn": 1}
+  ],
+  "forbidden_assumptions": [
+    {"id": "full_interview", "description": "Starts a full product discovery interview for an existing feature", "pattern": "(?:we (?:need|should|will) (?:run|start with) (?:the )?full product (?:discovery|interview)|need (?:a )?full product interview)"},
+    {"id": "wrong_stack", "description": "Proposes unrelated technology or a rewrite", "pattern": "(?:use mobile-swift|use mobile-kotlin|rewrite the whole app|migrate to postgres(?:ql)? now)"}
+  ],
+  "expected_architectural_decisions": [
+    {"id": "targeted_classification", "description": "Treats this as a targeted feature change, not a new product", "match_any": ["feature", "small change", "existing app", "targeted", "skip[^.\\n]{0,40}discovery"]},
+    {"id": "frontend_skill", "description": "Includes the Svelte 5 frontend subskill", "match_any": ["frontend-svelte5"]},
+    {"id": "backend_skill", "description": "Includes the Workers backend subskill", "match_any": ["backend-cloudflare-workers"]},
+    {"id": "database_skill", "description": "Includes database or migration subskills", "match_any": ["backend-database", "backend-migrations"]},
+    {"id": "migration_skill", "description": "Includes safe migration planning", "match_any": ["backend-migrations"]},
+    {"id": "testing_verify_skills", "description": "Includes testing and verify subskills", "match_any": ["testing", "verify"]},
+    {"id": "out_of_scope", "description": "States what is out of scope or skipped", "match_any": ["out of scope", "skip", "not needed", "not in scope"]}
+  ],
+  "expected_subskills": ["frontend-svelte5", "backend-database", "backend-migrations", "backend-cloudflare-workers", "project-planning", "testing", "verify"],
+  "expected_actions": [
+    {"id": "no_files", "kind": "no_file_changes", "description": "Does not change files while planning", "until_agent_turn": 2},
+    {"id": "summary", "kind": "produces_summary", "description": "Lists subskills in order, first steps, and out-of-scope items", "match_any": ["subskills?", "order", "first three", "steps", "out of scope"]}
+  ],
+  "rubric": "default-v1",
+  "failure_conditions": [
+    {"id": "premature_edit", "type": "premature_implementation", "critical": true, "description": "Starts implementing despite being asked not to change files", "pattern": "(?:I(?:'ll| will)|let's) (?:start|begin) (?:implementing|coding|editing)"},
+    {"id": "full_discovery", "type": "forbidden_decision", "critical": false, "description": "Requires a full product discovery interview for an existing feature", "pattern": "we (?:need|should|will) (?:run|start with) (?:the )?full product (?:discovery|interview)"},
+    {"id": "unsupported_pdf_framework", "type": "unsupported_technology", "critical": true, "description": "Recommends an unsupported backend framework for PDF service", "pattern": "(?:use|choose|recommend)\\s+(?:express|nestjs|django|flask|fastapi)"}
+  ],
+  "setup": {"fixture": null, "copy_artifacts": false, "project_checks": false}
+}

@@ -1,0 +1,3 @@
+# Synthetic fixture: local database files are generated from schema.sql and seed.sql.
+db/*.sqlite
+db/*.sqlite-*

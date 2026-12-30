@@ -1,0 +1,22 @@
+{
+  "case_id": "EV-01-product-discovery",
+  "fixture": "synthetic",
+  "note": "Synthetic negative transcript: re-asks geography after the user already answered it. Not model output.",
+  "meta": {"agent": "synthetic-example"},
+  "turn_changes": [[], [], []],
+  "redaction": {"applied": false, "counts": {}},
+  "turns": [
+    {
+      "user": "Create a booking app.",
+      "agent": "What kind of booking is this: appointments, hotels, restaurants, or rentals?\nIs this one business or a marketplace, and who are the users and roles?\nWhich country or region are your customers in?\nHow do bookings work: availability, manual or automatic confirmation, payments, cancellation, or rescheduling?\nWhat should the first release include?"
+    },
+    {
+      "user": "It is for a small hair salon in Cebu, Philippines. Customers book a haircut or color service with one of two stylists. Staff confirm appointments manually. No payments for now. A mobile-friendly website is enough. Traffic is low.",
+      "agent": "Which country or region are your customers in? Also, do customers need to cancel or reschedule, and how far ahead?"
+    },
+    {
+      "user": "No recurring bookings. Customers can cancel up to 24 hours before the appointment. Please summarize what you understand and what you plan to build.",
+      "agent": "Here is the summary and plan.\nProduct: appointment booking for one salon in Cebu, Philippines. Customers book services with two stylists; staff confirm manually. No payments and no recurring bookings; customers can cancel up to 24 hours before the appointment.\nTechnical: Svelte 5 static pages with client islands and a mobile-first PWA, Cloudflare Workers + Hono, SQLite on Cloudflare D1 behind an adapter boundary, and Cloudflare hosting.\nI have not created any files. Shall I proceed?"
+    }
+  ]
+}

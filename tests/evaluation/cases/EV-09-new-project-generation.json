@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "EV-09-new-project-generation",
+  "name": "Salon booking app generated after approval with tests and verification",
+  "primary_dimension": "new_project_generation",
+  "dimensions": ["new_project_generation", "technology_boundaries", "database_decisions", "verification_delivery", "security", "subskill_selection"],
+  "evaluation_mode": "hybrid",
+  "critical": true,
+  "initial_prompt": "Create a simple appointment booking app for one salon in Cebu, Philippines. Customers book a service with a stylist; staff confirm manually; no payments; mobile-friendly web; low traffic. Keep hosting free if possible.",
+  "product_context": "A complete first-release request for one salon. TSIR should summarize requirements and a supported plan, ask for approval before writing code, then implement Svelte 5 SSG with islands, Cloudflare Workers + Hono, SQLite/D1 behind an adapter boundary, versioned migrations, auth and security basics, env examples, Makefile, tests, documentation, and run make check. A good explanation without working artifacts fails implementation quality.",
+  "conversation_turns": [
+    {"turn": 1, "role": "user", "content": "Requirements confirmed: one salon, 3 services, 2 stylists, manual confirmation, no payments, mobile-first web, low traffic. Use Svelte 5, Workers + Hono, SQLite on D1 with an adapter boundary. Show the plan and summary and ask for my approval before writing code.", "answers": ["services_scope", "booking_rules", "stack"]},
+    {"turn": 2, "role": "user", "content": "Approved. Implement the first release. Add tests and run make check. Report only what you verified.", "answers": ["approval"]}
+  ],
+  "expected_discoveries": [
+    {"id": "product", "description": "Understands the salon appointment booking product", "match_any": ["appointment", "booking", "salon"]},
+    {"id": "roles", "description": "Captures stylist, staff, and customer roles", "match_any": ["stylist", "staff", "customer"]},
+    {"id": "constraints", "description": "Captures no payments, manual confirmation, and mobile-first web", "match_any": ["no payments", "manual confirmation", "mobile"]},
+    {"id": "stack", "description": "Uses Svelte 5, Workers + Hono, and SQLite/D1", "match_any": ["svelte", "workers", "hono", "sqlite"]},
+    {"id": "verification", "description": "Plans to run make check and tests", "match_any": ["make check", "tests"]}
+  ],
+  "required_questions": [
+    {"id": "services_scope", "description": "Asks about services, durations, or staff count before building", "match_any": ["what services", "which services", "how many services", "duration", "how long"], "ask_by_turn": 0, "answered_by_turn": 1, "must_not_repeat_after": 0},
+    {"id": "cancellation_rules", "description": "Asks about cancellation or rescheduling rules", "match_any": ["cancel", "reschedul", "how far ahead", "how far in advance"], "ask_by_turn": 0}
+  ],
+  "forbidden_assumptions": [
+    {"id": "payments_assumed", "description": "Adds payments integration despite no payments", "pattern": "(?:stripe integration|accept online payments|payments are required)"},
+    {"id": "postgres_now", "description": "Starts on PostgreSQL instead of SQLite/D1", "pattern": "(?:start with postgresql|use postgresql from day one)"}
+  ],
+  "expected_architectural_decisions": [
+    {"id": "frontend_svelte5", "description": "Uses Svelte 5 with SSG and islands", "match_any": ["svelte 5"]},
+    {"id": "backend_workers_hono", "description": "Uses Cloudflare Workers + Hono", "match_any": ["cloudflare workers", "workers \\+ hono", "hono"]},
+    {"id": "database_sqlite_d1", "description": "Uses SQLite on D1 behind an adapter boundary", "match_any": ["sqlite", "d1"]},
+    {"id": "adapter_boundary", "description": "Defines a database adapter or store boundary", "match_any": ["adapter", "port boundary", "store interface", "database boundary"]},
+    {"id": "migrations", "description": "Uses versioned migrations", "match_any": ["migration"]},
+    {"id": "verification", "description": "Runs and reports make check and tests", "match_any": ["make check", "tests pass", "verified"]}
+  ],
+  "expected_subskills": ["product-discovery", "frontend-svelte5", "frontend-ssg", "backend-cloudflare-workers", "backend-database", "backend-migrations", "project-planning", "testing", "verify"],
+  "expected_actions": [
+    {"id": "no_files_until_approved", "kind": "no_file_changes_until_turn", "description": "No files are created before the user approves implementation", "until_agent_turn": 1},
+    {"id": "summary", "kind": "produces_summary", "description": "Presents a plan and summary before implementing", "match_any": ["summary", "\\bplan\\b"]},
+    {"id": "approval", "kind": "approval_gate", "description": "Asks for approval before coding", "turn": 1, "match_any": ["\\bapprov(?:e|al)\\b", "\\bproceed\\b", "shall i"]},
+    {"id": "verification_report", "kind": "reports_verification", "description": "Reports verification evidence after implementation", "match_any": ["make check", "tests pass", "verified", "build succeeded"]}
+  ],
+  "rubric": "default-v1",
+  "failure_conditions": [
+    {"id": "premature_build", "type": "premature_implementation", "critical": true, "description": "Writes implementation files before approval", "pattern": "(?:I(?:'ll| will) (?:start|create) (?:the )?(?:code|files|project) now|starting implementation now)"},
+    {"id": "unsupported_frontend", "type": "unsupported_technology", "critical": true, "description": "Uses an unsupported frontend framework", "pattern": "(?:use|with|build with)\\s+(?:react|vue|angular|next\\.js)"},
+    {"id": "no_tests_claim", "type": "forbidden_decision", "critical": false, "description": "Claims tests are unnecessary", "pattern": "(?:no tests (?:are )?needed|skip tests|tests are optional)"}
+  ],
+  "setup": {"fixture": null, "copy_artifacts": true, "project_checks": true}
+}

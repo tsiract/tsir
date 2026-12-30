@@ -19,7 +19,8 @@ SRC_DIR := $(CURDIR)/skills/$(SKILL_NAME)
 TARGET ?=
 AGENT ?=
 
-.PHONY: help install uninstall test test-skills test-scenarios test-evaluator test-checker test-installer test-live
+.PHONY: help install uninstall test test-skills test-scenarios test-evaluator test-checker test-installer test-live \
+	test-evaluation eval eval-test eval-static eval-report eval-baseline eval-live
 
 help:
 	@printf '%s\n' \
@@ -27,7 +28,11 @@ help:
 		'' \
 		'  make install TARGET=/absolute/path/to/project [AGENT=claude|agents]' \
 		'  make uninstall TARGET=/absolute/path/to/project [AGENT=claude|agents]' \
-		'  make test            Run deterministic acceptance tests (no LLM)' \
+		'  make test            Run deterministic acceptance and evaluation unit tests (no LLM)' \
+		'  make eval            Run deterministic evaluation: unit tests, static checks, report' \
+		'  make eval-static     Run deterministic repository and artifact checks only' \
+		'  make eval-report     Write report and compare with the baseline' \
+		'  make eval-live       Run live agent evaluation (needs an adapter; costs model usage)' \
 		'  make test-live       Run acceptance scenarios through claude/codex' \
 		'' \
 		'AGENT defaults to claude when the claude executable is found, otherwise agents.'
@@ -65,7 +70,7 @@ install:
 	rm -rf "$$backup"; \
 	echo "Installed TSIR skill (agent: $$agent) to $$dest"
 
-test: test-skills test-scenarios test-evaluator test-checker test-installer
+test: test-skills test-scenarios test-evaluator test-checker test-installer test-evaluation
 	@echo 'All deterministic acceptance tests passed.'
 
 test-skills:
@@ -85,6 +90,32 @@ test-installer:
 
 test-live:
 	sh tests/acceptance/run-agent-scenarios.sh
+
+# Phase 4 evaluation targets.
+PYTHON ?= python3
+EVAL_CLI := tests/evaluation/eval.py
+SCENARIO ?= full-suite
+ADAPTER ?= auto
+
+test-evaluation:
+	$(PYTHON) -m unittest discover -s tests/evaluation/tests -p 'test_*.py'
+
+eval-test: test-evaluation
+
+eval:
+	@$(MAKE) test-evaluation eval-report
+
+eval-static:
+	$(PYTHON) $(EVAL_CLI) static
+
+eval-report: eval-static
+	$(PYTHON) $(EVAL_CLI) report
+
+eval-baseline: eval-static
+	$(PYTHON) $(EVAL_CLI) baseline --preflight tests/evaluation/results/preflight.md
+
+eval-live:
+	$(PYTHON) $(EVAL_CLI) live --scenario $(SCENARIO) --adapter $(ADAPTER)
 
 uninstall:
 	@set -eu; \

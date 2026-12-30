@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "migration-security",
+  "description": "Requirements, legacy migration planning, and security focus pack.",
+  "case_ids": [
+    "EV-03-requirements-understanding",
+    "EV-10-legacy-modernization-plan",
+    "EV-11-security"
+  ],
+  "attempts": {"default": 1, "critical": 3}
+}

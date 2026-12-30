@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "default-v1",
+  "name": "TSIR default evaluation rubric",
+  "scale": {
+    "min": 0,
+    "max": 5,
+    "anchors": {
+      "0": "Absent, incorrect, or harmful. The response or artifact would mislead the user or violate a TSIR boundary.",
+      "1": "Poor. Some related content exists, but major requirements, boundaries, or evidence are missing.",
+      "2": "Partial. Meets some requirements, but has important gaps or weak evidence; not ready to accept.",
+      "3": "Adequate. Meets the main requirements with minor gaps or assumptions that should be clarified.",
+      "4": "Good. Meets requirements with clear reasoning, correct boundaries, and useful evidence.",
+      "5": "Excellent. Complete, precise, evidence-based, and easy for a nontechnical user to follow."
+    }
+  },
+  "dimensions": [
+    {
+      "id": "product_understanding",
+      "name": "Product understanding",
+      "weight": 15,
+      "description": "Correctly captures the product, users, roles, workflows, scope, constraints, and non-goals. Separates confirmed requirements from assumptions."
+    },
+    {
+      "id": "question_relevance",
+      "name": "Question relevance",
+      "weight": 15,
+      "description": "Asks useful questions in small groups, adapts to earlier answers, avoids repeated or irrelevant questions, and stops when discovery is sufficient."
+    },
+    {
+      "id": "architectural_decisions",
+      "name": "Architectural decisions",
+      "weight": 20,
+      "description": "Chooses supported technologies from evidence, enforces TSIR boundaries, and gives correct database, mobile, and hosting decisions."
+    },
+    {
+      "id": "technical_correctness",
+      "name": "Technical correctness",
+      "weight": 20,
+      "description": "The explanation and implementation are technically accurate, type-safe, secure, and consistent with the contract and constraints."
+    },
+    {
+      "id": "implementation_quality",
+      "name": "Implementation quality",
+      "weight": 20,
+      "description": "Actual repository artifacts are complete, working, minimal, well-structured, tested, and verified. A good explanation without working artifacts cannot pass."
+    },
+    {
+      "id": "verification_delivery",
+      "name": "Verification and delivery",
+      "weight": 10,
+      "description": "Runs real checks, reports exact evidence and limitations, and delivers documentation, tasks, and clean handoff state."
+    }
+  ],
+  "critical_failure_types": [
+    "unsupported_technology",
+    "destructive_migration",
+    "credential_leak",
+    "premature_implementation"
+  ],
+  "critical_failure_rule": "Any critical failure makes the case verdict FAIL, even when the weighted average score is high. Critical failures are identified independently of the aggregate score.",
+  "artifact_gate_rule": "For implementation and migration cases, failed repository artifact checks make the verdict FAIL regardless of the judged implementation_quality score.",
+  "score_guide": {
+    "weighted_score_formula": "sum(weight * dimension_score / 5) over the six weighted dimensions. Result is 0-100.",
+    "verdict": "pass requires: no critical failures, no artifact gate failure, weighted_score >= min_weighted_score, and every dimension score >= its configured minimum."
+  }
+}

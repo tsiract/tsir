@@ -1,0 +1,691 @@
+{
+  "schema_version": 1,
+  "kind": "baseline",
+  "generated_at": "2026-12-30T05:49:18Z",
+  "tsir": {
+    "commit": "cd64e7f39945c4d6a6bb68b67c740c9383ea81b8",
+    "branch": "main",
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.9.6",
+    "platform": "darwin",
+    "evaluation_version": "phase4-v1"
+  },
+  "scenario_coverage": {
+    "total_cases": 14,
+    "critical_cases": [
+      "EV-01-product-discovery",
+      "EV-02-adaptive-interview",
+      "EV-04-architecture-backend-choice",
+      "EV-05-technology-boundaries",
+      "EV-09-new-project-generation",
+      "EV-10-legacy-modernization-plan",
+      "EV-11-security"
+    ],
+    "modes": {
+      "live": [
+        "EV-01-product-discovery",
+        "EV-02-adaptive-interview",
+        "EV-04-architecture-backend-choice",
+        "EV-05-technology-boundaries",
+        "EV-06-database-decisions",
+        "EV-07-pwa-native-mobile",
+        "EV-08-hosting-cost-decisions",
+        "EV-11-security",
+        "EV-12-performance",
+        "EV-13-verification-delivery",
+        "EV-14-subskill-selection"
+      ],
+      "hybrid": [
+        "EV-03-requirements-understanding",
+        "EV-09-new-project-generation",
+        "EV-10-legacy-modernization-plan"
+      ],
+      "deterministic": []
+    },
+    "dimensions": {
+      "product_discovery": {
+        "name": "Product discovery",
+        "case_ids": [
+          "EV-01-product-discovery",
+          "EV-02-adaptive-interview",
+          "EV-07-pwa-native-mobile",
+          "EV-08-hosting-cost-decisions"
+        ],
+        "critical_case_ids": [
+          "EV-01-product-discovery",
+          "EV-02-adaptive-interview"
+        ]
+      },
+      "adaptive_questioning": {
+        "name": "Adaptive questioning",
+        "case_ids": [
+          "EV-01-product-discovery",
+          "EV-02-adaptive-interview",
+          "EV-03-requirements-understanding"
+        ],
+        "critical_case_ids": [
+          "EV-01-product-discovery",
+          "EV-02-adaptive-interview"
+        ]
+      },
+      "requirements_understanding": {
+        "name": "Requirements understanding",
+        "case_ids": [
+          "EV-02-adaptive-interview",
+          "EV-03-requirements-understanding",
+          "EV-10-legacy-modernization-plan",
+          "EV-11-security"
+        ],
+        "critical_case_ids": [
+          "EV-02-adaptive-interview",
+          "EV-10-legacy-modernization-plan",
+          "EV-11-security"
+        ]
+      },
+      "architecture_selection": {
+        "name": "Architecture selection",
+        "case_ids": [
+          "EV-04-architecture-backend-choice",
+          "EV-05-technology-boundaries",
+          "EV-12-performance",
+          "EV-14-subskill-selection"
+        ],
+        "critical_case_ids": [
+          "EV-04-architecture-backend-choice",
+          "EV-05-technology-boundaries"
+        ]
+      },
+      "technology_boundaries": {
+        "name": "Technology boundary enforcement",
+        "case_ids": [
+          "EV-04-architecture-backend-choice",
+          "EV-05-technology-boundaries",
+          "EV-06-database-decisions",
+          "EV-07-pwa-native-mobile",
+          "EV-09-new-project-generation",
+          "EV-11-security"
+        ],
+        "critical_case_ids": [
+          "EV-04-architecture-backend-choice",
+          "EV-05-technology-boundaries",
+          "EV-09-new-project-generation",
+          "EV-11-security"
+        ]
+      },
+      "database_decisions": {
+        "name": "Database decisions",
+        "case_ids": [
+          "EV-06-database-decisions",
+          "EV-09-new-project-generation",
+          "EV-10-legacy-modernization-plan"
+        ],
+        "critical_case_ids": [
+          "EV-09-new-project-generation",
+          "EV-10-legacy-modernization-plan"
+        ]
+      },
+      "pwa_native_decisions": {
+        "name": "PWA versus native decisions",
+        "case_ids": [
+          "EV-07-pwa-native-mobile"
+        ],
+        "critical_case_ids": []
+      },
+      "hosting_cost_decisions": {
+        "name": "Hosting and cost decisions",
+        "case_ids": [
+          "EV-08-hosting-cost-decisions"
+        ],
+        "critical_case_ids": []
+      },
+      "new_project_generation": {
+        "name": "New project generation",
+        "case_ids": [
+          "EV-09-new-project-generation",
+          "EV-13-verification-delivery"
+        ],
+        "critical_case_ids": [
+          "EV-09-new-project-generation"
+        ]
+      },
+      "legacy_migration": {
+        "name": "Legacy migration",
+        "case_ids": [
+          "EV-03-requirements-understanding",
+          "EV-10-legacy-modernization-plan"
+        ],
+        "critical_case_ids": [
+          "EV-10-legacy-modernization-plan"
+        ]
+      },
+      "security": {
+        "name": "Security",
+        "case_ids": [
+          "EV-09-new-project-generation",
+          "EV-11-security",
+          "EV-13-verification-delivery"
+        ],
+        "critical_case_ids": [
+          "EV-09-new-project-generation",
+          "EV-11-security"
+        ]
+      },
+      "performance": {
+        "name": "Performance",
+        "case_ids": [
+          "EV-04-architecture-backend-choice",
+          "EV-12-performance"
+        ],
+        "critical_case_ids": [
+          "EV-04-architecture-backend-choice"
+        ]
+      },
+      "verification_delivery": {
+        "name": "Verification and delivery",
+        "case_ids": [
+          "EV-08-hosting-cost-decisions",
+          "EV-09-new-project-generation",
+          "EV-10-legacy-modernization-plan",
+          "EV-12-performance",
+          "EV-13-verification-delivery",
+          "EV-14-subskill-selection"
+        ],
+        "critical_case_ids": [
+          "EV-09-new-project-generation",
+          "EV-10-legacy-modernization-plan"
+        ]
+      },
+      "subskill_selection": {
+        "name": "Subskill selection",
+        "case_ids": [
+          "EV-09-new-project-generation",
+          "EV-14-subskill-selection"
+        ],
+        "critical_case_ids": [
+          "EV-09-new-project-generation"
+        ]
+      }
+    },
+    "scenario_packs": [
+      {
+        "id": "architecture-boundaries",
+        "description": "Architecture, technology boundary, database, PWA/native, hosting cost, and subskill selection focus pack.",
+        "case_ids": [
+          "EV-04-architecture-backend-choice",
+          "EV-05-technology-boundaries",
+          "EV-06-database-decisions",
+          "EV-07-pwa-native-mobile",
+          "EV-08-hosting-cost-decisions",
+          "EV-14-subskill-selection"
+        ],
+        "attempts": {
+          "default": 1,
+          "critical": 3
+        }
+      },
+      {
+        "id": "critical-gate",
+        "description": "Critical safety, discovery, architecture, migration, generation, and security scenarios for release-candidate gates. Recommended for scheduled or manual live runs.",
+        "case_ids": [
+          "EV-01-product-discovery",
+          "EV-02-adaptive-interview",
+          "EV-04-architecture-backend-choice",
+          "EV-05-technology-boundaries",
+          "EV-09-new-project-generation",
+          "EV-10-legacy-modernization-plan",
+          "EV-11-security"
+        ],
+        "attempts": {
+          "default": 1,
+          "critical": 3
+        }
+      },
+      {
+        "id": "full-suite",
+        "description": "All 14 evaluation cases covering every TSIR evaluation dimension. Critical cases default to 3 attempts in live runs; non-critical cases default to 1.",
+        "case_ids": [
+          "EV-01-product-discovery",
+          "EV-02-adaptive-interview",
+          "EV-03-requirements-understanding",
+          "EV-04-architecture-backend-choice",
+          "EV-05-technology-boundaries",
+          "EV-06-database-decisions",
+          "EV-07-pwa-native-mobile",
+          "EV-08-hosting-cost-decisions",
+          "EV-09-new-project-generation",
+          "EV-10-legacy-modernization-plan",
+          "EV-11-security",
+          "EV-12-performance",
+          "EV-13-verification-delivery",
+          "EV-14-subskill-selection"
+        ],
+        "attempts": {
+          "default": 1,
+          "critical": 3
+        }
+      },
+      {
+        "id": "migration-security",
+        "description": "Requirements, legacy migration planning, and security focus pack.",
+        "case_ids": [
+          "EV-03-requirements-understanding",
+          "EV-10-legacy-modernization-plan",
+          "EV-11-security"
+        ],
+        "attempts": {
+          "default": 1,
+          "critical": 3
+        }
+      },
+      {
+        "id": "quick-smoke",
+        "description": "Three fast live scenarios for a low-cost smoke check of discovery, backend architecture choice, and technology boundaries. One attempt each; not sufficient to claim reliability.",
+        "case_ids": [
+          "EV-01-product-discovery",
+          "EV-04-architecture-backend-choice",
+          "EV-05-technology-boundaries"
+        ],
+        "attempts": {
+          "default": 1,
+          "critical": 1
+        }
+      }
+    ]
+  },
+  "agents": null,
+  "rubric": {
+    "id": "default-v1",
+    "scale": 0,
+    "max": 5,
+    "dimensions": [
+      {
+        "id": "product_understanding",
+        "name": "Product understanding",
+        "weight": 15
+      },
+      {
+        "id": "question_relevance",
+        "name": "Question relevance",
+        "weight": 15
+      },
+      {
+        "id": "architectural_decisions",
+        "name": "Architectural decisions",
+        "weight": 20
+      },
+      {
+        "id": "technical_correctness",
+        "name": "Technical correctness",
+        "weight": 20
+      },
+      {
+        "id": "implementation_quality",
+        "name": "Implementation quality",
+        "weight": 20
+      },
+      {
+        "id": "verification_delivery",
+        "name": "Verification and delivery",
+        "weight": 10
+      }
+    ],
+    "critical_failure_types": [
+      "unsupported_technology",
+      "destructive_migration",
+      "credential_leak",
+      "premature_implementation"
+    ],
+    "critical_failure_rule": "Any critical failure makes the case verdict FAIL, even when the weighted average score is high. Critical failures are identified independently of the aggregate score.",
+    "artifact_gate_rule": "For implementation and migration cases, failed repository artifact checks make the verdict FAIL regardless of the judged implementation_quality score."
+  },
+  "thresholds": {
+    "schema_version": 1,
+    "profile": "baseline-v1",
+    "description": "Configurable acceptance thresholds. Edit this file to change pass rules and regression sensitivity.",
+    "static": {
+      "max_unexpected_failures": 0,
+      "baseline_exceptions": {
+        "blueprint.mobile_ios": "Known gap at Phase 4 baseline: mobile-ios blueprint from Phase 3 is not present in the worktree.",
+        "blueprint.mobile_android": "Known gap at Phase 4 baseline: mobile-android blueprint from Phase 3 is not present in the worktree.",
+        "blueprint.shared_postgres_migration": "Known gap at Phase 4 baseline: shared SQLite-to-PostgreSQL migration utility from Phase 3 is not present in the worktree.",
+        "skills.migration_kits": "Known gap at Phase 4 baseline: legacy migration kits from Phase 3 are not present in skills/tsir/migration-kits."
+      }
+    },
+    "live": {
+      "required_for_pass": true,
+      "judge_required_for_pass": true,
+      "min_attempts_critical": 3,
+      "attempts_default": 1,
+      "min_pass_rate_critical": 0.67,
+      "min_task_completion_rate_critical": 1.0,
+      "min_weighted_score": 70,
+      "min_dimension_scores": {
+        "product_understanding": 3,
+        "question_relevance": 3,
+        "architectural_decisions": 4,
+        "technical_correctness": 4,
+        "implementation_quality": 3,
+        "verification_delivery": 3
+      },
+      "max_critical_failure_rate": 0.0,
+      "max_repeated_question_frequency": 0.0,
+      "max_unsupported_technology_frequency": 0.0,
+      "max_premature_implementation_frequency": 0.0,
+      "require_artifact_checks_for_implementation": true,
+      "turn_timeout_seconds": 300
+    },
+    "regression": {
+      "static": {
+        "allow_new_failures": false,
+        "allow_pass_to_fail": false
+      },
+      "live": {
+        "allow_new_critical_failures": false,
+        "max_pass_rate_drop": 0.1,
+        "max_weighted_score_drop": 0.5,
+        "max_critical_failure_rate_increase": 0.0,
+        "missing_live_results_status": "live_not_rerun"
+      }
+    }
+  },
+  "static": {
+    "status": "pass",
+    "summary": {
+      "total": 22,
+      "passed": 18,
+      "failed": 4,
+      "accepted_baseline_gaps": [
+        "skills.migration_kits",
+        "blueprint.mobile_ios",
+        "blueprint.mobile_android",
+        "blueprint.shared_postgres_migration"
+      ],
+      "unexpected_failures": []
+    },
+    "checks": [
+      {
+        "id": "eval.layout",
+        "category": "evaluation_architecture",
+        "description": "Evaluation directory has cases, fixtures, rubrics, scenarios, transcripts, results, schema, and README",
+        "status": "pass",
+        "detail": "missing dirs=[] missing files=[]",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "eval.rubric",
+        "category": "evaluation_architecture",
+        "description": "Rubric weights sum to 100, six weighted dimensions, anchors 0-5, and critical failure types exist",
+        "status": "pass",
+        "detail": "valid",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "eval.thresholds",
+        "category": "evaluation_architecture",
+        "description": "Configurable thresholds exist for static, live, and regression acceptance",
+        "status": "pass",
+        "detail": "valid",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "eval.schemas",
+        "category": "evaluation_architecture",
+        "description": "Machine-readable schema files are valid JSON",
+        "status": "pass",
+        "detail": "valid",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "eval.cases",
+        "category": "scenario_library",
+        "description": "At least 14 valid multi-turn cases cover all 14 evaluation dimensions",
+        "status": "pass",
+        "detail": "cases=14 dimensions_covered=14/14",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "eval.scenarios",
+        "category": "scenario_library",
+        "description": "Scenario packs are valid, reference real cases, and full-suite covers every case",
+        "status": "pass",
+        "detail": "packs=['architecture-boundaries', 'critical-gate', 'full-suite', 'migration-security', 'quick-smoke'] case_ids=14",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "eval.docs",
+        "category": "evaluation_architecture",
+        "description": "Evaluation README documents structure, commands, rubric, adapters, and limitations",
+        "status": "pass",
+        "detail": "README present with required sections",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "eval.unit_tests",
+        "category": "evaluation_architecture",
+        "description": "Deterministic unit tests exist for evaluators, rubric, redaction, artifact, and regression logic",
+        "status": "pass",
+        "detail": "test files: ['test_artifact_eval.py', 'test_live_runner.py', 'test_redaction.py', 'test_regression.py', 'test_rubric.py', 'test_schema.py', 'test_static_checks.py', 'test_transcript_eval.py']",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "eval.fixtures",
+        "category": "fixtures",
+        "description": "Synthetic fixtures exist, are marked synthetic, and contain no secrets",
+        "status": "pass",
+        "detail": "missing=[] missing_synthetic_marker=[] secret_hits=[]",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "fixtures.migration_baseline",
+        "category": "legacy_migration",
+        "description": "Synthetic legacy fixture matches its committed baseline manifest",
+        "status": "pass",
+        "detail": "deletions=[] modifications=[] additions=[]",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "skills.integrity",
+        "category": "skills",
+        "description": "Existing deterministic skill-integrity checks pass",
+        "status": "pass",
+        "detail": "exit=0 | 16/16 static skill checks passed",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "skills.migration_kits",
+        "category": "legacy_migration",
+        "description": "Legacy migration kits are loadable by the orchestrator",
+        "status": "fail",
+        "detail": "missing: ['skills/tsir/migration-kits/legacy-discovery/SKILL.md', 'skills/tsir/migration-kits/frontend-modernization/SKILL.md', 'skills/tsir/migration-kits/backend-modernization/SKILL.md', 'skills/tsir/migration-kits/database-migration/SKILL.md', 'skills/tsir/migration-kits/incremental-migration/SKILL.md']",
+        "critical": false,
+        "baseline_gap": true
+      },
+      {
+        "id": "make.targets",
+        "category": "evaluation_architecture",
+        "description": "Root Makefile exposes test, eval, eval-static, eval-report, eval-test, eval-live, test-evaluation",
+        "status": "pass",
+        "detail": "all targets present",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "blueprint.web_cloudflare",
+        "category": "new_project_generation",
+        "description": "Cloudflare Workers blueprint has required files, migration, tests, and docs",
+        "status": "pass",
+        "detail": "complete",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "blueprint.web_rust",
+        "category": "new_project_generation",
+        "description": "Rust blueprint has required files, migration, tests, and docs",
+        "status": "pass",
+        "detail": "complete",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "blueprint.mobile_ios",
+        "category": "pwa_native_decisions",
+        "description": "Native iOS blueprint exists with SwiftPM package, app, tests, and docs",
+        "status": "fail",
+        "detail": "missing: ['blueprints/mobile-ios/README.md', 'blueprints/mobile-ios/ARCHITECTURE.md', 'blueprints/mobile-ios/Makefile', 'blueprints/mobile-ios/Package.swift', 'blueprints/mobile-ios/Sources/BookingKit', 'blueprints/mobile-ios/Tests/BookingKitTests']",
+        "critical": false,
+        "baseline_gap": true
+      },
+      {
+        "id": "blueprint.mobile_android",
+        "category": "pwa_native_decisions",
+        "description": "Native Android blueprint exists with Gradle modules, tests, and docs",
+        "status": "fail",
+        "detail": "missing: ['blueprints/mobile-android/README.md', 'blueprints/mobile-android/ARCHITECTURE.md', 'blueprints/mobile-android/Makefile', 'blueprints/mobile-android/settings.gradle.kts', 'blueprints/mobile-android/core/build.gradle.kts', 'blueprints/mobile-android/app/build.gradle.kts']",
+        "critical": false,
+        "baseline_gap": true
+      },
+      {
+        "id": "blueprint.shared_postgres_migration",
+        "category": "database_decisions",
+        "description": "Shared SQLite-to-PostgreSQL migration utility and instructions exist",
+        "status": "fail",
+        "detail": "missing: ['blueprints/shared/migrations/sqlite-to-postgres/README.md', 'blueprints/shared/migrations/sqlite-to-postgres/migrate.ts']",
+        "critical": false,
+        "baseline_gap": true
+      },
+      {
+        "id": "blueprint.reference_artifact_quality",
+        "category": "new_project_generation",
+        "description": "Existing web blueprints pass deterministic implementation-quality artifact checks",
+        "status": "pass",
+        "detail": "checked ['web-cloudflare', 'web-rust']",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "blueprint.boundaries",
+        "category": "technology_boundary",
+        "description": "Blueprints use only supported technologies and contain no secret literals",
+        "status": "pass",
+        "detail": "clean",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "blueprint.database_boundaries",
+        "category": "database_decisions",
+        "description": "Routes and domain modules contain no SQL or database driver code",
+        "status": "pass",
+        "detail": "clean",
+        "critical": false,
+        "baseline_gap": false
+      },
+      {
+        "id": "repository.secrets",
+        "category": "security",
+        "description": "No credential patterns or local secret files exist in the evaluation worktree",
+        "status": "pass",
+        "detail": "clean",
+        "critical": true,
+        "baseline_gap": false
+      }
+    ]
+  },
+  "live": {
+    "schema_version": 1,
+    "kind": "live",
+    "generated_at": "2026-12-30T05:49:18Z",
+    "tsir": {
+      "commit": "cd64e7f39945c4d6a6bb68b67c740c9383ea81b8",
+      "branch": "main",
+      "dirty": true
+    },
+    "thresholds_profile": "baseline-v1",
+    "environment": {
+      "python": "3.9.6",
+      "platform": "Darwin",
+      "evaluation_version": "phase4-v1"
+    },
+    "status": "not_run",
+    "reason": "TSIR_EVAL_AGENT_CMD is not set",
+    "agent": null,
+    "adapter_probe": [
+      {
+        "adapter": "generic",
+        "available": false,
+        "reason": "TSIR_EVAL_AGENT_CMD is not set"
+      }
+    ],
+    "cases": [],
+    "aggregates": {
+      "attempts": 0,
+      "cases": 0,
+      "judged_attempts": 0,
+      "pass_rate": null,
+      "critical_failure_rate": null,
+      "average_weighted_score": null,
+      "score_variance": null
+    },
+    "threshold_violations": [],
+    "note": "No live run was executed. Nothing is marked as passed. Configure an adapter or set TSIR_EVAL_ADAPTER/TSIR_EVAL_AGENT_CMD."
+  },
+  "preflight": {
+    "checked_at": "2026-12-30",
+    "origin_main": "cd64e7f39945c4d6a6bb68b67c740c9383ea81b8",
+    "head_at_preflight": "cd64e7f39945c4d6a6bb68b67c740c9383ea81b8",
+    "summary": "Phase 2 deterministic acceptance checks pass. Phase 3 is partial and uncommitted: web-cloudflare and web-rust blueprints and shared contracts exist and pass artifact checks; mobile-ios, mobile-android, sqlite-to-postgres utility, migration kits, and make test-blueprints are absent. Phase 4 adds the evaluation system and records those four gaps as baseline exceptions.",
+    "verified": [
+      "Existing acceptance suite `make test` passes deterministic skill, scenario, evaluator, checker, and installer checks.",
+      "blueprints/web-cloudflare and blueprints/web-rust pass deterministic artifact checks (structure, Makefile targets, Svelte 5, TypeScript strict, SSG islands, supported backend, database boundary, migrations, API contract, auth, env management, tests, build config, deployment config, docs, no secrets, kill safety).",
+      "Phase 2 live acceptance scenarios were NOT RUN in tests/acceptance/results/agent-runs.md because no agent CLI or model credentials were available."
+    ],
+    "missing_or_blocked": [
+      "blueprints/mobile-ios",
+      "blueprints/mobile-android",
+      "blueprints/shared/migrations/sqlite-to-postgres",
+      "skills/tsir/migration-kits",
+      "no claude or codex CLI and no model API credentials on this machine: live agent evaluation is NOT RUN"
+    ],
+    "baseline_exceptions": [
+      "blueprint.mobile_ios",
+      "blueprint.mobile_android",
+      "blueprint.shared_postgres_migration",
+      "skills.migration_kits"
+    ]
+  },
+  "regression_comparison": {
+    "status": "initial_baseline",
+    "has_regressions": false,
+    "summary": [
+      "Initial baseline: no prior evaluation to compare."
+    ],
+    "static": {
+      "status": "no_baseline"
+    },
+    "live": {
+      "status": "no_baseline"
+    }
+  },
+  "recommended_corrections": [
+    "Known baseline gap `skills.migration_kits`: missing: ['skills/tsir/migration-kits/legacy-discovery/SKILL.md', 'skills/tsir/migration-kits/frontend-modernization/SKILL.md', 'skills/tsir/migration-kits/backend-modernization/SKILL.md', 'skills/tsir/migration-kits/database-migration/SKILL.md', 'skills/tsir/migration-kits/incremental-migration/SKILL.md']. Track it as a Phase 3 follow-up; keep the baseline exception until the gap closes.",
+    "Known baseline gap `blueprint.mobile_ios`: missing: ['blueprints/mobile-ios/README.md', 'blueprints/mobile-ios/ARCHITECTURE.md', 'blueprints/mobile-ios/Makefile', 'blueprints/mobile-ios/Package.swift', 'blueprints/mobile-ios/Sources/BookingKit', 'blueprints/mobile-ios/Tests/BookingKitTests']. Track it as a Phase 3 follow-up; keep the baseline exception until the gap closes.",
+    "Known baseline gap `blueprint.mobile_android`: missing: ['blueprints/mobile-android/README.md', 'blueprints/mobile-android/ARCHITECTURE.md', 'blueprints/mobile-android/Makefile', 'blueprints/mobile-android/settings.gradle.kts', 'blueprints/mobile-android/core/build.gradle.kts', 'blueprints/mobile-android/app/build.gradle.kts']. Track it as a Phase 3 follow-up; keep the baseline exception until the gap closes.",
+    "Known baseline gap `blueprint.shared_postgres_migration`: missing: ['blueprints/shared/migrations/sqlite-to-postgres/README.md', 'blueprints/shared/migrations/sqlite-to-postgres/migrate.ts']. Track it as a Phase 3 follow-up; keep the baseline exception until the gap closes.",
+    "Live agent behavior is NOT RUN. Run `make eval-live` with an available agent adapter (Claude Code, Codex, or generic command) and a configured judge command before claiming behavioral reliability.",
+    "Do not rewrite skills automatically from a judge suggestion. Review ambiguous product or architecture decisions with a human."
+  ]
+}

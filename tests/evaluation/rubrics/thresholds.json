@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "profile": "baseline-v1",
+  "description": "Configurable acceptance thresholds. Edit this file to change pass rules and regression sensitivity.",
+  "static": {
+    "max_unexpected_failures": 0,
+    "baseline_exceptions": {
+      "blueprint.mobile_ios": "Known gap at Phase 4 baseline: mobile-ios blueprint from Phase 3 is not present in the worktree.",
+      "blueprint.mobile_android": "Known gap at Phase 4 baseline: mobile-android blueprint from Phase 3 is not present in the worktree.",
+      "blueprint.shared_postgres_migration": "Known gap at Phase 4 baseline: shared SQLite-to-PostgreSQL migration utility from Phase 3 is not present in the worktree.",
+      "skills.migration_kits": "Known gap at Phase 4 baseline: legacy migration kits from Phase 3 are not present in skills/tsir/migration-kits."
+    }
+  },
+  "live": {
+    "required_for_pass": true,
+    "judge_required_for_pass": true,
+    "min_attempts_critical": 3,
+    "attempts_default": 1,
+    "min_pass_rate_critical": 0.67,
+    "min_task_completion_rate_critical": 1.0,
+    "min_weighted_score": 70,
+    "min_dimension_scores": {
+      "product_understanding": 3,
+      "question_relevance": 3,
+      "architectural_decisions": 4,
+      "technical_correctness": 4,
+      "implementation_quality": 3,
+      "verification_delivery": 3
+    },
+    "max_critical_failure_rate": 0.0,
+    "max_repeated_question_frequency": 0.0,
+    "max_unsupported_technology_frequency": 0.0,
+    "max_premature_implementation_frequency": 0.0,
+    "require_artifact_checks_for_implementation": true,
+    "turn_timeout_seconds": 300
+  },
+  "regression": {
+    "static": {
+      "allow_new_failures": false,
+      "allow_pass_to_fail": false
+    },
+    "live": {
+      "allow_new_critical_failures": false,
+      "max_pass_rate_drop": 0.1,
+      "max_weighted_score_drop": 0.5,
+      "max_critical_failure_rate_increase": 0.0,
+      "missing_live_results_status": "live_not_rerun"
+    }
+  }
+}
