@@ -4,12 +4,7 @@
   "description": "Configurable acceptance thresholds. Edit this file to change pass rules and regression sensitivity.",
   "static": {
     "max_unexpected_failures": 0,
-    "baseline_exceptions": {
-      "blueprint.mobile_ios": "Known gap at Phase 4 baseline: mobile-ios blueprint from Phase 3 is not present in the worktree.",
-      "blueprint.mobile_android": "Known gap at Phase 4 baseline: mobile-android blueprint from Phase 3 is not present in the worktree.",
-      "blueprint.shared_postgres_migration": "Known gap at Phase 4 baseline: shared SQLite-to-PostgreSQL migration utility from Phase 3 is not present in the worktree.",
-      "skills.migration_kits": "Known gap at Phase 4 baseline: legacy migration kits from Phase 3 are not present in skills/tsir/migration-kits."
-    }
+    "baseline_exceptions": {}
   },
   "live": {
     "required_for_pass": true,

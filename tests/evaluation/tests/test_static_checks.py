@@ -15,34 +15,27 @@ class StaticCheckTests(unittest.TestCase):
     def setUpClass(cls):
         cls.result = run_static_checks(EVAL_ROOT, REPO_ROOT)
 
-    def test_static_evaluation_passes_with_only_known_baseline_gaps(self):
+    def test_static_evaluation_passes_without_baseline_gaps(self):
         static = self.result["static"]
         summary = static["summary"]
         self.assertEqual(static["status"], "pass")
         self.assertEqual(summary["unexpected_failures"], [])
-        self.assertEqual(
-            set(summary["accepted_baseline_gaps"]),
-            {
-                "blueprint.mobile_ios",
-                "blueprint.mobile_android",
-                "blueprint.shared_postgres_migration",
-                "skills.migration_kits",
-            },
-        )
+        self.assertEqual(summary["accepted_baseline_gaps"], [])
         failed = {check["id"] for check in static["checks"] if check["status"] == "fail"}
-        self.assertEqual(failed, set(summary["accepted_baseline_gaps"]))
+        self.assertEqual(failed, set())
         for check in static["checks"]:
-            if check["id"] in summary["accepted_baseline_gaps"]:
-                self.assertTrue(check["baseline_gap"])
-            else:
-                self.assertNotEqual(check["status"], "fail", check["id"])
+            self.assertNotEqual(check["status"], "fail", check["id"])
+            self.assertFalse(check["baseline_gap"], check["id"])
 
     def test_required_check_categories_are_present(self):
         ids = {check["id"] for check in self.result["static"]["checks"]}
         for expected in (
             "eval.layout", "eval.rubric", "eval.thresholds", "eval.cases", "eval.scenarios",
             "eval.docs", "eval.unit_tests", "eval.fixtures", "fixtures.migration_baseline",
-            "skills.integrity", "make.targets", "blueprint.web_cloudflare", "blueprint.web_rust",
+            "skills.integrity", "skills.migration_kits", "make.targets",
+            "blueprint.web_cloudflare", "blueprint.web_rust",
+            "blueprint.mobile_ios", "blueprint.mobile_android",
+            "blueprint.shared_postgres_migration",
             "blueprint.reference_artifact_quality", "blueprint.boundaries",
             "blueprint.database_boundaries", "repository.secrets",
         ):

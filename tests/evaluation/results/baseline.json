@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "kind": "baseline",
-  "generated_at": "2026-12-30T05:49:18Z",
+  "generated_at": "2026-12-30T09:04:38Z",
   "tsir": {
-    "commit": "cd64e7f39945c4d6a6bb68b67c740c9383ea81b8",
+    "commit": "744fbb4e964afa58d02b8e3ada193f670fef9806",
     "branch": "main",
     "dirty": true
   },
@@ -346,12 +346,7 @@
     "description": "Configurable acceptance thresholds. Edit this file to change pass rules and regression sensitivity.",
     "static": {
       "max_unexpected_failures": 0,
-      "baseline_exceptions": {
-        "blueprint.mobile_ios": "Known gap at Phase 4 baseline: mobile-ios blueprint from Phase 3 is not present in the worktree.",
-        "blueprint.mobile_android": "Known gap at Phase 4 baseline: mobile-android blueprint from Phase 3 is not present in the worktree.",
-        "blueprint.shared_postgres_migration": "Known gap at Phase 4 baseline: shared SQLite-to-PostgreSQL migration utility from Phase 3 is not present in the worktree.",
-        "skills.migration_kits": "Known gap at Phase 4 baseline: legacy migration kits from Phase 3 are not present in skills/tsir/migration-kits."
-      }
+      "baseline_exceptions": {}
     },
     "live": {
       "required_for_pass": true,
@@ -394,14 +389,9 @@
     "status": "pass",
     "summary": {
       "total": 22,
-      "passed": 18,
-      "failed": 4,
-      "accepted_baseline_gaps": [
-        "skills.migration_kits",
-        "blueprint.mobile_ios",
-        "blueprint.mobile_android",
-        "blueprint.shared_postgres_migration"
-      ],
+      "passed": 22,
+      "failed": 0,
+      "accepted_baseline_gaps": [],
       "unexpected_failures": []
     },
     "checks": [
@@ -508,15 +498,15 @@
         "id": "skills.migration_kits",
         "category": "legacy_migration",
         "description": "Legacy migration kits are loadable by the orchestrator",
-        "status": "fail",
-        "detail": "missing: ['skills/tsir/migration-kits/legacy-discovery/SKILL.md', 'skills/tsir/migration-kits/frontend-modernization/SKILL.md', 'skills/tsir/migration-kits/backend-modernization/SKILL.md', 'skills/tsir/migration-kits/database-migration/SKILL.md', 'skills/tsir/migration-kits/incremental-migration/SKILL.md']",
+        "status": "pass",
+        "detail": "all 5 kits present",
         "critical": false,
-        "baseline_gap": true
+        "baseline_gap": false
       },
       {
         "id": "make.targets",
         "category": "evaluation_architecture",
-        "description": "Root Makefile exposes test, eval, eval-static, eval-report, eval-test, eval-live, test-evaluation",
+        "description": "Root Makefile exposes test, test-blueprints, eval, eval-static, eval-report, eval-test, eval-live, test-evaluation",
         "status": "pass",
         "detail": "all targets present",
         "critical": false,
@@ -544,28 +534,28 @@
         "id": "blueprint.mobile_ios",
         "category": "pwa_native_decisions",
         "description": "Native iOS blueprint exists with SwiftPM package, app, tests, and docs",
-        "status": "fail",
-        "detail": "missing: ['blueprints/mobile-ios/README.md', 'blueprints/mobile-ios/ARCHITECTURE.md', 'blueprints/mobile-ios/Makefile', 'blueprints/mobile-ios/Package.swift', 'blueprints/mobile-ios/Sources/BookingKit', 'blueprints/mobile-ios/Tests/BookingKitTests']",
+        "status": "pass",
+        "detail": "complete",
         "critical": false,
-        "baseline_gap": true
+        "baseline_gap": false
       },
       {
         "id": "blueprint.mobile_android",
         "category": "pwa_native_decisions",
         "description": "Native Android blueprint exists with Gradle modules, tests, and docs",
-        "status": "fail",
-        "detail": "missing: ['blueprints/mobile-android/README.md', 'blueprints/mobile-android/ARCHITECTURE.md', 'blueprints/mobile-android/Makefile', 'blueprints/mobile-android/settings.gradle.kts', 'blueprints/mobile-android/core/build.gradle.kts', 'blueprints/mobile-android/app/build.gradle.kts']",
+        "status": "pass",
+        "detail": "complete",
         "critical": false,
-        "baseline_gap": true
+        "baseline_gap": false
       },
       {
         "id": "blueprint.shared_postgres_migration",
         "category": "database_decisions",
         "description": "Shared SQLite-to-PostgreSQL migration utility and instructions exist",
-        "status": "fail",
-        "detail": "missing: ['blueprints/shared/migrations/sqlite-to-postgres/README.md', 'blueprints/shared/migrations/sqlite-to-postgres/migrate.ts']",
+        "status": "pass",
+        "detail": "complete",
         "critical": false,
-        "baseline_gap": true
+        "baseline_gap": false
       },
       {
         "id": "blueprint.reference_artifact_quality",
@@ -645,27 +635,23 @@
   },
   "preflight": {
     "checked_at": "2026-12-30",
-    "origin_main": "cd64e7f39945c4d6a6bb68b67c740c9383ea81b8",
-    "head_at_preflight": "cd64e7f39945c4d6a6bb68b67c740c9383ea81b8",
-    "summary": "Phase 2 deterministic acceptance checks pass. Phase 3 is partial and uncommitted: web-cloudflare and web-rust blueprints and shared contracts exist and pass artifact checks; mobile-ios, mobile-android, sqlite-to-postgres utility, migration kits, and make test-blueprints are absent. Phase 4 adds the evaluation system and records those four gaps as baseline exceptions.",
+    "origin_main": "744fbb4",
+    "head_at_preflight": "744fbb4",
+    "summary": "Phase 3 gaps are closed: mobile-ios and mobile-android blueprints, the shared SQLite-to-PostgreSQL migration utility, the five migration-kit skills, and the root make test-blueprints target now exist. Deterministic acceptance checks and static evaluation pass with no baseline exceptions. Live agent evaluation remains NOT RUN because no agent CLI or model credentials are available.",
     "verified": [
-      "Existing acceptance suite `make test` passes deterministic skill, scenario, evaluator, checker, and installer checks.",
-      "blueprints/web-cloudflare and blueprints/web-rust pass deterministic artifact checks (structure, Makefile targets, Svelte 5, TypeScript strict, SSG islands, supported backend, database boundary, migrations, API contract, auth, env management, tests, build config, deployment config, docs, no secrets, kill safety).",
-      "Phase 2 live acceptance scenarios were NOT RUN in tests/acceptance/results/agent-runs.md because no agent CLI or model credentials were available."
+      "Existing acceptance suite make test passes deterministic skill, scenario, evaluator, checker, installer, evaluation, release, standards, and version checks.",
+      "blueprints/web-cloudflare and blueprints/web-rust pass their make check targets.",
+      "blueprints/mobile-ios builds and passes 46 BookingKit checks with the Swift 6 toolchain on the host. iOS simulator/device runs were not performed.",
+      "blueprints/mobile-android core JVM tests pass. The Android app module needs an Android SDK and was not built here.",
+      "blueprints/shared/migrations/sqlite-to-postgres passes 8 Bun tests, including 5 integration tests against a temporary PostgreSQL 16 cluster.",
+      "make test-blueprints reports 4 passed, 1 partial (Android app build skipped without SDK), 0 skipped, 0 failed."
     ],
     "missing_or_blocked": [
-      "blueprints/mobile-ios",
-      "blueprints/mobile-android",
-      "blueprints/shared/migrations/sqlite-to-postgres",
-      "skills/tsir/migration-kits",
-      "no claude or codex CLI and no model API credentials on this machine: live agent evaluation is NOT RUN"
+      "no claude or codex CLI and no model API credentials on this machine: live agent evaluation is NOT RUN",
+      "Android SDK/emulator/device not available: Android app build and device run NOT RUN",
+      "Xcode/iOS simulator not available: iOS app run NOT RUN"
     ],
-    "baseline_exceptions": [
-      "blueprint.mobile_ios",
-      "blueprint.mobile_android",
-      "blueprint.shared_postgres_migration",
-      "skills.migration_kits"
-    ]
+    "baseline_exceptions": []
   },
   "regression_comparison": {
     "status": "initial_baseline",
@@ -681,10 +667,6 @@
     }
   },
   "recommended_corrections": [
-    "Known baseline gap `skills.migration_kits`: missing: ['skills/tsir/migration-kits/legacy-discovery/SKILL.md', 'skills/tsir/migration-kits/frontend-modernization/SKILL.md', 'skills/tsir/migration-kits/backend-modernization/SKILL.md', 'skills/tsir/migration-kits/database-migration/SKILL.md', 'skills/tsir/migration-kits/incremental-migration/SKILL.md']. Track it as a Phase 3 follow-up; keep the baseline exception until the gap closes.",
-    "Known baseline gap `blueprint.mobile_ios`: missing: ['blueprints/mobile-ios/README.md', 'blueprints/mobile-ios/ARCHITECTURE.md', 'blueprints/mobile-ios/Makefile', 'blueprints/mobile-ios/Package.swift', 'blueprints/mobile-ios/Sources/BookingKit', 'blueprints/mobile-ios/Tests/BookingKitTests']. Track it as a Phase 3 follow-up; keep the baseline exception until the gap closes.",
-    "Known baseline gap `blueprint.mobile_android`: missing: ['blueprints/mobile-android/README.md', 'blueprints/mobile-android/ARCHITECTURE.md', 'blueprints/mobile-android/Makefile', 'blueprints/mobile-android/settings.gradle.kts', 'blueprints/mobile-android/core/build.gradle.kts', 'blueprints/mobile-android/app/build.gradle.kts']. Track it as a Phase 3 follow-up; keep the baseline exception until the gap closes.",
-    "Known baseline gap `blueprint.shared_postgres_migration`: missing: ['blueprints/shared/migrations/sqlite-to-postgres/README.md', 'blueprints/shared/migrations/sqlite-to-postgres/migrate.ts']. Track it as a Phase 3 follow-up; keep the baseline exception until the gap closes.",
     "Live agent behavior is NOT RUN. Run `make eval-live` with an available agent adapter (Claude Code, Codex, or generic command) and a configured judge command before claiming behavioral reliability.",
     "Do not rewrite skills automatically from a judge suggestion. Review ambiguous product or architecture decisions with a human."
   ]

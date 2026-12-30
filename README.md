@@ -114,7 +114,7 @@ For an existing project, the agent inspects real files first. It maps pages, API
 
 ## Subskills
 
-TSIR has 44 on-demand subskills. Load a subskill only when its purpose matches the current stage. The full loading conditions are in [`skills/tsir/SKILL.md`](skills/tsir/SKILL.md).
+TSIR has 44 on-demand subskills and 5 migration kits. Load a subskill only when its purpose matches the current stage. The full loading conditions are in [`skills/tsir/SKILL.md`](skills/tsir/SKILL.md).
 
 | Group | Subskills |
 | --- | --- |
@@ -131,7 +131,7 @@ TSIR has 44 on-demand subskills. Load a subskill only when its purpose matches t
 | Quality | `security`, `performance`, `testing`, `verify`, `code-review`, `find-simplifications`, `fix-ci`, `repo-hygiene`, `actions-audit` |
 | Context and documents | `external-context`, `design-lineage`, `deepinit` |
 
-Shared reference files live in [`principles.md`](skills/tsir/reference/principles.md) and [`checklists.md`](skills/tsir/reference/checklists.md). See [Agent Skills](docs/agent-skills.md) for loading rules and maintenance.
+The migration kits under [`skills/tsir/migration-kits/`](skills/tsir/migration-kits/legacy-discovery/SKILL.md) add focused guidance for legacy discovery, frontend modernization, backend modernization, database migration, and incremental migration. Shared reference files live in [`principles.md`](skills/tsir/reference/principles.md) and [`checklists.md`](skills/tsir/reference/checklists.md). See [Agent Skills](docs/agent-skills.md) for loading rules and maintenance.
 
 ## Booking application example
 
@@ -245,6 +245,7 @@ make test              # skills, scenarios, evaluator, checker, installer, evalu
 make check-docs        # README sections and relative documentation links
 make check-version     # VERSION, CHANGELOG, release notes, Makefile agreement
 make test-standards    # Phase 6 standards, ADRs, skills, and audit records
+make test-blueprints   # build and test blueprints when their toolchains exist; print SKIP honestly
 make eval-static       # deterministic evaluation and repository checks
 make eval-report       # JSON and Markdown report with baseline comparison
 make test-release      # pinned install, update, revert, uninstall, archive reproducibility
@@ -283,13 +284,13 @@ VERSION                    Single authoritative version
 CHANGELOG.md               Release history
 README.md                  Public starting point
 Makefile                   Installer, validation, and release targets
-skills/tsir/               Orchestrator, 44 subskills, and references
+skills/tsir/               Orchestrator, 44 subskills, 5 migration kits, and references
 docs/                      Architecture, technology selection, compatibility, embedded, development, project creation, skills, ADRs, versioning, maintenance, releases, readiness
 scripts/                   Pinned install, archive builder, docs and version checks
 tests/acceptance/          Deterministic acceptance and live scenario runner
 tests/evaluation/          Multi-turn evaluation and regression system
 tests/release/             Release workflow tests
-blueprints/                Tested web reference implementations and shared contracts
+blueprints/                Web, iOS, and Android references; shared contracts and migration utility
 TASKS.md                   Repository task inventory and audit findings
 .checkpoint.md             Authoritative interruption and recovery record
 .github/                   Validation, live evaluation, release workflows, templates
@@ -298,7 +299,7 @@ TASKS.md                   Repository task inventory and audit findings
 ## Known limitations of this release candidate
 
 - Live agent sessions are NOT RUN. Actual skill loading in Claude Code and Codex is not verified here.
-- The baseline evaluation shows four accepted static gaps from incomplete Phase 3 work: mobile iOS blueprint, mobile Android blueprint, shared SQLite-to-PostgreSQL utility, and migration kits. The tested web reference blueprints are committed under `blueprints/`, but they are not included in the release archive allowlist.
+- Reference blueprints cover web (Cloudflare Workers and Rust), native iOS (Swift host build and 46 checks), and native Android (core JVM tests). The Android app build needs an Android SDK and prints SKIP without it; iOS simulator and device runs need Xcode. Blueprints are not included in the release archive allowlist.
 - Phase 6 adds systems, networking, desktop, game, and embedded standards and skills. Existing implementations were audited, but no reference desktop, game, networking, or embedded project was built or tested on hardware in this phase. See [TASKS.md](TASKS.md) and [.checkpoint.md](.checkpoint.md).
 - Evaluation keyword checks are heuristics. Read transcripts and reviewer notes for ambiguous cases.
 

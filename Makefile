@@ -20,7 +20,7 @@ TARGET ?=
 AGENT ?=
 
 .PHONY: help install uninstall test test-skills test-standards test-scenarios test-evaluator test-checker test-installer test-live \
-	test-evaluation eval eval-test eval-static eval-report eval-baseline eval-live \
+	test-blueprints test-evaluation eval eval-test eval-static eval-report eval-baseline eval-live \
 	test-release check-docs check-version release-archive version verify-install
 
 help:
@@ -33,6 +33,7 @@ help:
 		'  make verify-install TARGET=... [AGENT=claude|agents]  Verify installed files and version' \
 		'  make test            Run deterministic acceptance, evaluation, and release tests (no LLM)' \
 		'  make test-standards  Validate Phase 6 standards, ADRs, skills, and audit records' \
+		'  make test-blueprints Run each blueprint check; skip only when a toolchain is missing' \
 		'  make check-docs      Validate documentation links and required README sections' \
 		'  make check-version   Verify VERSION, changelog, release notes, and Makefile agree' \
 		'  make test-release    Test version-pinned install, update, revert, uninstall, and archive' \
@@ -94,6 +95,9 @@ test-skills:
 
 test-standards:
 	python3 tests/acceptance/checks/test_phase6_standards.py
+
+test-blueprints:
+	sh scripts/test-blueprints.sh
 
 test-scenarios:
 	python3 tests/acceptance/checks/validate_scenarios.py

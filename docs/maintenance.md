@@ -11,6 +11,7 @@ Use this loop for future TSIR changes. Keep the skill set small. Add a skill onl
    - `make test`
    - `make check-docs`
    - `make check-version`
+   - `make test-blueprints`
    - `make eval-report`
 5. Run relevant live agent evaluations when an agent adapter and judge are available:
    - `make eval-live SCENARIO=quick-smoke`

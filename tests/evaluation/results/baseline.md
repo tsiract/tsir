@@ -1,8 +1,8 @@
 # TSIR Evaluation Report
 
 - Kind: `baseline`
-- Generated: `2026-12-30T05:49:18Z`
-- TSIR commit: `cd64e7f39945c4d6a6bb68b67c740c9383ea81b8` (branch `main`, dirty: True)
+- Generated: `2026-12-30T09:04:38Z`
+- TSIR commit: `744fbb4e964afa58d02b8e3ada193f670fef9806` (branch `main`, dirty: True)
 - Evaluation version: `phase4-v1`
 - Thresholds profile: `baseline-v1`
 
@@ -10,7 +10,7 @@
 
 | Area | Status | Notes |
 | --- | --- | --- |
-| Deterministic repository checks | **PASS** | 18/22 checks passed; 4 accepted baseline gap(s); 0 unexpected failure(s) |
+| Deterministic repository checks | **PASS** | 22/22 checks passed; 0 accepted baseline gap(s); 0 unexpected failure(s) |
 | Live agent evaluation | **NOT_RUN** | TSIR_EVAL_AGENT_CMD is not set |
 | Regression comparison | **INITIAL_BASELINE** | Initial baseline: no prior evaluation to compare. |
 
@@ -59,13 +59,13 @@ No live agent was executed. No agent name, model, scores, or transcripts exist f
 | `eval.fixtures` | fixtures | PASS | missing=[] missing_synthetic_marker=[] secret_hits=[] |
 | `fixtures.migration_baseline` | legacy_migration | PASS | deletions=[] modifications=[] additions=[] |
 | `skills.integrity` | skills | PASS | exit=0 \| 16/16 static skill checks passed |
-| `skills.migration_kits` | legacy_migration | FAIL (baseline gap) | missing: ['skills/tsir/migration-kits/legacy-discovery/SKILL.md', 'skills/tsir/migration-kits/frontend-modernization/SKILL.md', 'skills/tsir/migration-kits/backend-modernization/SKILL.md', 'skills/tsir/migration-kits/database-migration/SKIL |
+| `skills.migration_kits` | legacy_migration | PASS | all 5 kits present |
 | `make.targets` | evaluation_architecture | PASS | all targets present |
 | `blueprint.web_cloudflare` | new_project_generation | PASS | complete |
 | `blueprint.web_rust` | new_project_generation | PASS | complete |
-| `blueprint.mobile_ios` | pwa_native_decisions | FAIL (baseline gap) | missing: ['blueprints/mobile-ios/README.md', 'blueprints/mobile-ios/ARCHITECTURE.md', 'blueprints/mobile-ios/Makefile', 'blueprints/mobile-ios/Package.swift', 'blueprints/mobile-ios/Sources/BookingKit', 'blueprints/mobile-ios/Tests/BookingK |
-| `blueprint.mobile_android` | pwa_native_decisions | FAIL (baseline gap) | missing: ['blueprints/mobile-android/README.md', 'blueprints/mobile-android/ARCHITECTURE.md', 'blueprints/mobile-android/Makefile', 'blueprints/mobile-android/settings.gradle.kts', 'blueprints/mobile-android/core/build.gradle.kts', 'bluepri |
-| `blueprint.shared_postgres_migration` | database_decisions | FAIL (baseline gap) | missing: ['blueprints/shared/migrations/sqlite-to-postgres/README.md', 'blueprints/shared/migrations/sqlite-to-postgres/migrate.ts'] |
+| `blueprint.mobile_ios` | pwa_native_decisions | PASS | complete |
+| `blueprint.mobile_android` | pwa_native_decisions | PASS | complete |
+| `blueprint.shared_postgres_migration` | database_decisions | PASS | complete |
 | `blueprint.reference_artifact_quality` | new_project_generation | PASS | checked ['web-cloudflare', 'web-rust'] |
 | `blueprint.boundaries` | technology_boundary | PASS | clean |
 | `blueprint.database_boundaries` | database_decisions | PASS | clean |
@@ -103,25 +103,17 @@ Initial baseline. Future reports compare against `results/baseline.json`.
 
 ## Reproducibility
 
-- TSIR commit: `cd64e7f39945c4d6a6bb68b67c740c9383ea81b8`; branch: `main`; worktree dirty at evaluation: True
-- Generated (UTC): `2026-12-30T05:49:18Z`
+- TSIR commit: `744fbb4e964afa58d02b8e3ada193f670fef9806`; branch: `main`; worktree dirty at evaluation: True
+- Generated (UTC): `2026-12-30T09:04:38Z`
 - Thresholds snapshot: `baseline-v1`
 - Live runs: none. No transcript or artifact references exist.
-- Preflight verification: `Phase 2 deterministic acceptance checks pass. Phase 3 is partial and uncommitted: web-cloudflare and web-rust blueprints and shared contracts exist and pass artifact checks; mobile-ios, mobile-android, sqlite-to-postgres utility, migration kits, and make test-blueprints are absent. Phase 4 adds the evaluation system and records those four gaps as baseline exceptions.`
+- Preflight verification: `Phase 3 gaps are closed: mobile-ios and mobile-android blueprints, the shared SQLite-to-PostgreSQL migration utility, the five migration-kit skills, and the root make test-blueprints target now exist. Deterministic acceptance checks and static evaluation pass with no baseline exceptions. Live agent evaluation remains NOT RUN because no agent CLI or model credentials are available.`
 
 ## Recommended corrections
 
-- Known baseline gap `skills.migration_kits`: missing: ['skills/tsir/migration-kits/legacy-discovery/SKILL.md', 'skills/tsir/migration-kits/frontend-modernization/SKILL.md', 'skills/tsir/migration-kits/backend-modernization/SKILL.md', 'skills/tsir/migration-kits/database-migration/SKILL.md', 'skills/tsir/migration-kits/incremental-migration/SKILL.md']. Track it as a Phase 3 follow-up; keep the baseline exception until the gap closes.
-- Known baseline gap `blueprint.mobile_ios`: missing: ['blueprints/mobile-ios/README.md', 'blueprints/mobile-ios/ARCHITECTURE.md', 'blueprints/mobile-ios/Makefile', 'blueprints/mobile-ios/Package.swift', 'blueprints/mobile-ios/Sources/BookingKit', 'blueprints/mobile-ios/Tests/BookingKitTests']. Track it as a Phase 3 follow-up; keep the baseline exception until the gap closes.
-- Known baseline gap `blueprint.mobile_android`: missing: ['blueprints/mobile-android/README.md', 'blueprints/mobile-android/ARCHITECTURE.md', 'blueprints/mobile-android/Makefile', 'blueprints/mobile-android/settings.gradle.kts', 'blueprints/mobile-android/core/build.gradle.kts', 'blueprints/mobile-android/app/build.gradle.kts']. Track it as a Phase 3 follow-up; keep the baseline exception until the gap closes.
-- Known baseline gap `blueprint.shared_postgres_migration`: missing: ['blueprints/shared/migrations/sqlite-to-postgres/README.md', 'blueprints/shared/migrations/sqlite-to-postgres/migrate.ts']. Track it as a Phase 3 follow-up; keep the baseline exception until the gap closes.
 - Live agent behavior is NOT RUN. Run `make eval-live` with an available agent adapter (Claude Code, Codex, or generic command) and a configured judge command before claiming behavioral reliability.
 - Do not rewrite skills automatically from a judge suggestion. Review ambiguous product or architecture decisions with a human.
 
 ## Known limitations
 
 - Live agent behavior was not tested. No behavioral regression or reliability claim is possible from this report.
-- Baseline gap `skills.migration_kits`: missing: ['skills/tsir/migration-kits/legacy-discovery/SKILL.md', 'skills/tsir/migration-kits/frontend-modernization/SKILL.md', 'skills/tsir/migration-kits/backend-modernization/SKILL.md', 'skills/tsir/migration-kits/database-migration/SKILL.md', 'skills/tsir/migration-kits/incremental-migration/SKILL.md']
-- Baseline gap `blueprint.mobile_ios`: missing: ['blueprints/mobile-ios/README.md', 'blueprints/mobile-ios/ARCHITECTURE.md', 'blueprints/mobile-ios/Makefile', 'blueprints/mobile-ios/Package.swift', 'blueprints/mobile-ios/Sources/BookingKit', 'blueprints/mobile-ios/Tests/BookingKitTests']
-- Baseline gap `blueprint.mobile_android`: missing: ['blueprints/mobile-android/README.md', 'blueprints/mobile-android/ARCHITECTURE.md', 'blueprints/mobile-android/Makefile', 'blueprints/mobile-android/settings.gradle.kts', 'blueprints/mobile-android/core/build.gradle.kts', 'blueprints/mobile-android/app/build.gradle.kts']
-- Baseline gap `blueprint.shared_postgres_migration`: missing: ['blueprints/shared/migrations/sqlite-to-postgres/README.md', 'blueprints/shared/migrations/sqlite-to-postgres/migrate.ts']

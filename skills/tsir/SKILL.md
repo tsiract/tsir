@@ -253,6 +253,18 @@ Load a subskill only when its purpose matches the current stage.
 | `find-simplifications` | Removing dead code, duplication, speculative abstractions, or AI-generated slop. |
 | `infrastructure-self-hosting` | Deploying a Rust or other self-hosted backend on a server or container. |
 
+### Migration kits
+
+The five focused kits under `migration-kits/` extend `migration-and-rewriting` for legacy modernization work. Load only the kit for the current step; the main migration skill still owns discovery, approval, and safety rules.
+
+| Kit | Load when |
+| --- | --- |
+| `migration-kits/legacy-discovery` | Inspecting a legacy system, its pages, APIs, data, integrations, and deployment before planning a migration. |
+| `migration-kits/frontend-modernization` | Mapping and replacing legacy pages or templates with the Svelte 5 static-page and island frontend. |
+| `migration-kits/backend-modernization` | Mapping and replacing legacy routes, jobs, auth, and side effects with a supported backend. |
+| `migration-kits/database-migration` | Planning or running schema and data migration, including SQLite to PostgreSQL, backup, verification, and rollback. |
+| `migration-kits/incremental-migration` | Splitting a working legacy system into small, reversible modernization slices instead of a full rewrite. |
+
 ## Shared references
 
 - `reference/principles.md` - shared engineering principles.

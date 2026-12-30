@@ -57,7 +57,7 @@ Product discovery; adaptive questioning; requirements understanding; architectur
 
 Deterministic checks cover unsupported technology detection, required question/decision/action presence, repeated-question detection after answers, forbidden assumptions, file-change timing (premature implementation), destructive migration actions, credential leaks and secret requests, repository structure, fixture integrity, migration artifact preservation, and project artifact inspection. Do not use an LLM judge for something that can be checked exactly.
 
-`make eval-static` runs repository checks without any model access. Four known Phase 3 gaps (`blueprint.mobile_ios`, `blueprint.mobile_android`, `blueprint.shared_postgres_migration`, `skills.migration_kits`) are recorded as `baseline_exceptions` in `rubrics/thresholds.json` and reported as `FAIL (baseline gap)`, not as passes. Any unexpected failure fails static evaluation.
+`make eval-static` runs repository checks without any model access. All static repository checks pass at the current baseline; the four Phase 3 gaps (`blueprint.mobile_ios`, `blueprint.mobile_android`, `blueprint.shared_postgres_migration`, `skills.migration_kits`) are implemented and removed from `baseline_exceptions` in `rubrics/thresholds.json`. Any failure now counts as a regression, not a pass.
 
 ## Rubric
 
@@ -111,5 +111,5 @@ Do not automatically rewrite skills from a judge's recommendations alone. Human 
 
 - Live agent evaluation is **NOT RUN** in the baseline because no supported agent CLI or model API credentials were available on the evaluation machine. Live pass rates, variance, and model scores are therefore unknown.
 - The judge is an external command interface; a real model-assisted judge must be supplied by the operator. Unjudged runs never pass.
-- Four Phase 3 artifacts are absent from the repository baseline and are reported as baseline gaps, not passes.
+- The former four Phase 3 baseline gaps are closed. The blueprints and utility have deterministic presence checks and local tool tests, but no platform/store validation is claimed.
 - Fixtures are synthetic and small; they validate instruction-following and artifact quality, not production-scale behavior.

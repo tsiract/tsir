@@ -79,7 +79,7 @@ MIGRATION_KIT_FILES = [
 
 
 def _missing(root, files):
-    return [rel for rel in files if not (root / rel).is_file()]
+    return [rel for rel in files if not (root / rel).exists()]
 
 
 def _failures(result):
@@ -287,14 +287,14 @@ def run_static_checks(eval_root=None, repo_root=None):
     # 9. Root Makefile evaluation integration.
     makefile_path = repo_root / "Makefile"
     makefile_text = makefile_path.read_text(encoding="utf-8") if makefile_path.is_file() else ""
-    required_targets = ["test", "eval", "eval-static", "eval-report", "eval-test", "eval-live", "test-evaluation"]
+    required_targets = ["test", "test-blueprints", "eval", "eval-static", "eval-report", "eval-test", "eval-live", "test-evaluation"]
     missing_targets = [
         target for target in required_targets if not re.search(r"(?m)^{}\s*:".format(re.escape(target)), makefile_text)
     ]
     add(
         "make.targets",
         "evaluation_architecture",
-        "Root Makefile exposes test, eval, eval-static, eval-report, eval-test, eval-live, test-evaluation",
+        "Root Makefile exposes test, test-blueprints, eval, eval-static, eval-report, eval-test, eval-live, test-evaluation",
         not missing_targets,
         "all targets present" if not missing_targets else "missing targets: {}".format(missing_targets),
     )

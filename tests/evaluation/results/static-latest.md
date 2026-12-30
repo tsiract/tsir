@@ -1,10 +1,10 @@
 # TSIR Static Evaluation
 
-- Generated: `2026-12-30T07:40:53Z`
-- TSIR commit: `58607cf1f105d7ec2131abc707ff53d7fdb15c66` (dirty: True)
+- Generated: `2026-12-30T09:04:39Z`
+- TSIR commit: `744fbb4e964afa58d02b8e3ada193f670fef9806` (dirty: True)
 - Status: **PASS**
-- Checks: 18/22 passed, 4 failed
-- Accepted baseline gaps: skills.migration_kits, blueprint.mobile_ios, blueprint.mobile_android, blueprint.shared_postgres_migration
+- Checks: 22/22 passed, 0 failed
+- Accepted baseline gaps: none
 - Unexpected failures: none
 
 These are deterministic repository checks. They are not live agent performance scores.
@@ -24,13 +24,13 @@ These are deterministic repository checks. They are not live agent performance s
 | `eval.fixtures` | fixtures | PASS | missing=[] missing_synthetic_marker=[] secret_hits=[] |
 | `fixtures.migration_baseline` | legacy_migration | PASS | deletions=[] modifications=[] additions=[] |
 | `skills.integrity` | skills | PASS | exit=0 \| 16/16 static skill checks passed |
-| `skills.migration_kits` | legacy_migration | FAIL (baseline gap) | missing: ['skills/tsir/migration-kits/legacy-discovery/SKILL.md', 'skills/tsir/migration-kits/frontend-modernization/SKILL.md', 'skills/tsir/migration-kits/backend-modernization/SKILL.md', 'skills/tsir/migration-kits/database-migration/SKIL |
+| `skills.migration_kits` | legacy_migration | PASS | all 5 kits present |
 | `make.targets` | evaluation_architecture | PASS | all targets present |
 | `blueprint.web_cloudflare` | new_project_generation | PASS | complete |
 | `blueprint.web_rust` | new_project_generation | PASS | complete |
-| `blueprint.mobile_ios` | pwa_native_decisions | FAIL (baseline gap) | missing: ['blueprints/mobile-ios/README.md', 'blueprints/mobile-ios/ARCHITECTURE.md', 'blueprints/mobile-ios/Makefile', 'blueprints/mobile-ios/Package.swift', 'blueprints/mobile-ios/Sources/BookingKit', 'blueprints/mobile-ios/Tests/BookingK |
-| `blueprint.mobile_android` | pwa_native_decisions | FAIL (baseline gap) | missing: ['blueprints/mobile-android/README.md', 'blueprints/mobile-android/ARCHITECTURE.md', 'blueprints/mobile-android/Makefile', 'blueprints/mobile-android/settings.gradle.kts', 'blueprints/mobile-android/core/build.gradle.kts', 'bluepri |
-| `blueprint.shared_postgres_migration` | database_decisions | FAIL (baseline gap) | missing: ['blueprints/shared/migrations/sqlite-to-postgres/README.md', 'blueprints/shared/migrations/sqlite-to-postgres/migrate.ts'] |
+| `blueprint.mobile_ios` | pwa_native_decisions | PASS | complete |
+| `blueprint.mobile_android` | pwa_native_decisions | PASS | complete |
+| `blueprint.shared_postgres_migration` | database_decisions | PASS | complete |
 | `blueprint.reference_artifact_quality` | new_project_generation | PASS | checked ['web-cloudflare', 'web-rust'] |
 | `blueprint.boundaries` | technology_boundary | PASS | clean |
 | `blueprint.database_boundaries` | database_decisions | PASS | clean |

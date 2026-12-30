@@ -23,14 +23,17 @@ Release candidate. Not published as a GitHub release.
 - Twelve on-demand engineering subskills: `rust-systems`, `go-networking`, `rust-networking`, `tauri-desktop`, `game-engine-selection`, `godot-game-development`, `bevy-game-development`, `unity-game-development`, `unreal-game-development`, `defold-game-development`, `embedded-c-development`, and `embedded-platform-selection`.
 - Deterministic Phase 6 standards and audit checks (`make test-standards`) integrated into `make test`.
 - Task inventory (`TASKS.md`) with existing implementation audit findings, actionable open tasks, dependencies, and migration risks.
-- Tested web reference blueprints under `blueprints/`: Svelte 5 + Cloudflare Workers + Hono, and Svelte 5 + Rust + Tokio + Axum, plus shared API contracts and PWA guidance. Blueprints remain outside the release archive allowlist.
+- Tested reference blueprints under `blueprints/`: Svelte 5 + Cloudflare Workers + Hono, Svelte 5 + Rust + Tokio + Axum, native iOS with Swift 6 and SwiftUI (`BookingKit`), and native Android with Kotlin and Jetpack Compose (`:core` JVM client plus app sources), plus shared API contracts and PWA guidance.
+- Shared SQLite-to-PostgreSQL migration utility under `blueprints/shared/migrations/sqlite-to-postgres/` with explicit type mapping, empty-target guard, transactional copy, full verification, dry run, and backup/rollback runbook.
+- Five migration-kit skills under `skills/tsir/migration-kits/`: `legacy-discovery`, `frontend-modernization`, `backend-modernization`, `database-migration`, and `incremental-migration`.
+- Root `make test-blueprints` runner for all blueprints. It prints `SKIP` for missing toolchains and `PARTIAL` when some checks are skipped; it does not report skipped work as a pass.
 
 ### Changed
 
 - Expanded TSIR scope from web and mobile to web, mobile, desktop, systems, networking, game, and embedded software. Existing fixed web and mobile boundaries remain unchanged.
 - Updated orchestrator `skills/tsir/SKILL.md`, README, shared principles and checklists, product discovery, architecture, project planning, core engineering, backend Rust, frontend Svelte 5, testing, verification, and maintenance documentation for the new categories and strong-default policy.
 - Documented skill source (`skills/tsir/`) versus install destination (`.agents/skills/tsir/` or `.claude/skills/tsir/`).
-- Release archive now includes the expanded skill set (55 files).
+- Release archive now includes the expanded skill set (60 files).
 
 ### Removed or renamed
 
@@ -48,8 +51,8 @@ Release candidate. Not published as a GitHub release.
 
 - Live agent evaluation and live acceptance runs are NOT RUN because no supported agent CLI or model API credentials were available on the verification machine.
 - No desktop package, exported game, networking service, or embedded firmware was built or tested on target platforms or hardware in Phase 6. Existing implementations were audited; missing reference implementations are tracked in `TASKS.md`.
-- Phase 3 is incomplete: `blueprints/mobile-ios`, `blueprints/mobile-android`, the shared SQLite-to-PostgreSQL utility, and the migration kits are not present. The tested web blueprints are committed under `blueprints/` but are not part of the release archive.
-- Audit tasks remain open in `TASKS.md`, including the `make test-blueprints` reference mismatch and Phase 6 evaluation coverage.
+- The Android blueprint app module needs an Android SDK and was not built here; the Android core JVM tests passed. The iOS host build and tests passed; iOS simulator/device runs need Xcode and were not run. Blueprints remain outside the release archive allowlist.
+- Open follow-up tasks in `TASKS.md`: Phase 6 category evaluation coverage (`P6-AUDIT-05`) and Phase 6 reference implementations (`P6-AUDIT-06`).
 - Release is not published and no tag exists.
 
 ## [1.0.0-rc.1] - 2026-12-30

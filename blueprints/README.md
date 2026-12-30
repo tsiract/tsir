@@ -8,11 +8,11 @@ Blueprints are not templates to copy without thought. They are references. Inspe
 
 | Blueprint | Path | Backend | Frontend / UI | Verified with |
 | --- | --- | --- | --- | --- |
-| Web: Cloudflare Workers | `web-cloudflare/` | Hono + TypeScript on Workers, D1 (SQLite), Bun tooling, Wrangler | Svelte 5, TS strict, Vite multi-page SSG, client islands | `make test-blueprints` (format, typecheck, tests, build, dev/kill smoke) |
-| Web: Rust | `web-rust/` | Rust stable, Tokio, Axum, SQLite via rusqlite, adapter boundary | Svelte 5, TS strict, Vite multi-page SSG, client islands | `make test-blueprints` (Rust tests, frontend typecheck/tests/build, dev/kill smoke) |
-| Mobile: iOS | `mobile-ios/` | API contract client (`BookingKit`) | Swift 6, SwiftUI, Keychain token storage, URLSession, XCTest | `swift build`, `swift test` |
-| Mobile: Android | `mobile-android/` | API contract client (`core` JVM module) | Kotlin, Jetpack Compose app sources, DataStore/Keystore wrappers | Gradle `:core:test`; Android app needs Android SDK |
-| Shared | `shared/` | API contract (OpenAPI), PWA guidance, SQLite-to-PostgreSQL migration utility | - | Migration utility verified against PostgreSQL |
+| Web: Cloudflare Workers | `web-cloudflare/` | Hono + TypeScript on Workers, D1 (SQLite), Bun tooling, Wrangler | Svelte 5, TS strict, Vite multi-page SSG, client islands | `make test-blueprints` (format, typecheck, tests, build) |
+| Web: Rust | `web-rust/` | Rust stable, Tokio, Axum, SQLite via rusqlite, adapter boundary | Svelte 5, TS strict, Vite multi-page SSG, client islands | `make test-blueprints` (Rust fmt, clippy, tests, build; frontend typecheck, tests, build) |
+| Mobile: iOS | `mobile-ios/` | API contract client (`BookingKit`) | Swift 6, SwiftUI, Keychain token storage, URLSession | `make test-blueprints` (Swift build, `BookingKitTests` executable) |
+| Mobile: Android | `mobile-android/` | API contract client (`core` JVM module) | Kotlin, Jetpack Compose app sources, DataStore/Keystore wrappers | `make test-blueprints` (Gradle `:core:test`; app build needs Android SDK) |
+| Shared | `shared/` | API contract (OpenAPI), PWA guidance, SQLite-to-PostgreSQL migration utility | - | `make test-blueprints` (Bun tests against a temporary PostgreSQL cluster) |
 
 ## Shared domain
 
@@ -45,16 +45,18 @@ Do not use a blueprint to skip discovery or agreement. Do not keep payment, mark
 
 ## Blueprint rules
 
-Every blueprint has:
+Every application blueprint has:
 
 - `README.md` with setup, development, testing, and deployment.
 - `ARCHITECTURE.md` with boundaries and decisions.
 - `.env.example` and `.dev.vars.example` where applicable.
 - `.gitignore` that keeps secrets untracked.
-- `Makefile` with `make dev`, `make kill`, and `make check`.
+- `Makefile` with `make dev`, `make kill`, and `make check` (games or firmware use meaningful equivalents).
 - Versioned migrations.
 - Automated tests.
 - No real credentials, no empty stubs, and no fake production implementations.
+
+Shared utilities under `shared/` have a `README.md`, `ARCHITECTURE.md`, and a `Makefile` with real test and check targets.
 
 ## Running the checks
 
@@ -65,4 +67,6 @@ make test-blueprints   # build and test all blueprints that this machine can bui
 make test              # deterministic acceptance checks (skills, installer, scenarios)
 ```
 
-`make test-blueprints` skips a blueprint only when its platform toolchain is missing, and prints a clear SKIP line. It does not report a skipped blueprint as passing.
+`make test-blueprints` skips a blueprint only when its platform toolchain is missing, and prints a clear SKIP line. If some checks ran and some were skipped, it prints PARTIAL and does not report the blueprint as a full pass.
+
+The iOS host build and tests are verified with the Swift 6 toolchain. iOS simulator/device runs need Xcode. The Android core tests run on the JVM; the Compose app build needs an Android SDK and reports SKIP without it. These platform gaps are not claimed as validated until they run on the real platform.

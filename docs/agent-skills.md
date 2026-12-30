@@ -9,6 +9,7 @@ Do not create a second copy under `.agents/skills/` inside this repository. That
 - `skills/tsir/SKILL.md`: orchestrator, scope, technology defaults, workflow stages, and subskill index.
 - `skills/tsir/<name>/SKILL.md`: one focused skill with a `## When to use` section.
 - `skills/tsir/reference/`: shared principles and checklists used by many skills.
+- `skills/tsir/migration-kits/<kit>/SKILL.md`: five focused migration kits that extend `migration-and-rewriting`.
 
 Every active subskill folder must have `SKILL.md` and must appear in the main index. Every referenced `reference/*.md` file must exist. Do not create empty skills or skills that only restate their name.
 
@@ -53,6 +54,20 @@ Keep game engine skills engine-specific. Keep embedded skills hardware-aware. Do
 | `embedded-platform-selection` | Choosing or validating MCU, board, SDK, compiler, toolchain, and flash/debug setup |
 
 Other existing skills cover evaluation, design, security, performance, testing, verification, migrations, and maintenance. Use only the skills the current work needs. Follow the main workflow in `skills/tsir/SKILL.md`.
+
+## Migration kits
+
+The five focused kits under `skills/tsir/migration-kits/` are loaded with `migration-and-rewriting` when the current step matches:
+
+| Kit | Use for |
+| --- | --- |
+| `migration-kits/legacy-discovery` | Evidence-based inventory of pages, APIs, data, integrations, and deployment before planning. |
+| `migration-kits/frontend-modernization` | Page mapping and replacement using the Svelte 5 static-page and island standard. |
+| `migration-kits/backend-modernization` | Route, workflow, and job mapping with parity checks and explicit side effects. |
+| `migration-kits/database-migration` | Schema and data moves, including SQLite to PostgreSQL, with backup, verification, and rollback. |
+| `migration-kits/incremental-migration` | Small, reversible slices with feature flags, routing boundaries, and stop conditions. |
+
+The kits do not replace the main migration skill's approval and safety rules, and they do not duplicate its full workflow.
 
 ## Game engine skills
 

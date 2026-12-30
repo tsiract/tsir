@@ -73,7 +73,10 @@ sh tests/acceptance/checks/test_installer.sh
 python3 tests/acceptance/checks/validate_scenarios.py
 python3 tests/acceptance/checks/test_evaluator.py
 python3 tests/acceptance/checks/test_checker.py
+make test-blueprints
 ```
+
+`make test-blueprints` runs each blueprint's real check. It prints `SKIP` when a required toolchain is missing and `PARTIAL` when some checks ran and others were skipped. A skipped or partial blueprint is never reported as a full pass.
 
 ## Run live agent scenarios
 
